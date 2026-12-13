@@ -22,19 +22,124 @@ export const embeddingsFile = function (results, extra = {}) {
   return { name: 'data.json', type: 'application/json', content };
 };
 
+// Where each embedding falls along the two directions in which the
+// embeddings differ most (their first two principal components), as
+// [x, y] pairs scaled to run from 0 to 1. Images with similar embeddings
+// land near each other.
+export const layout = function (vectors) {
+  const size = vectors[0].length;
+  const mean = new Float64Array(size);
+  for (const vector of vectors) {
+    for (let i = 0; i < size; i++) mean[i] += vector[i] / vectors.length;
+  }
+  const centred = vectors.map((vector) => Float64Array.from(vector, (value, i) => value - mean[i]));
+  const along = (vector, direction) => {
+    let sum = 0;
+    for (let i = 0; i < size; i++) sum += vector[i] * direction[i];
+    return sum;
+  };
+
+  // a direction is found by starting anywhere and repeatedly replacing it
+  // with the sum of the embeddings, each weighted by how far it lies along
+  // the direction; the second is kept at right angles to the first
+  const directions = [];
+  for (let found = 0; found < 2; found++) {
+    let direction = Float64Array.from({ length: size }, (_, i) => Math.sin(i + 1 + found));
+    for (let round = 0; round < 60; round++) {
+      const next = new Float64Array(size);
+      for (const vector of centred) {
+        const weight = along(vector, direction);
+        for (let i = 0; i < size; i++) next[i] += weight * vector[i];
+      }
+      for (const earlier of directions) {
+        const shared = along(next, earlier);
+        for (let i = 0; i < size; i++) next[i] -= shared * earlier[i];
+      }
+      const length = Math.sqrt(along(next, next)) || 1;
+      direction = next.map((value) => value / length);
+    }
+    directions.push(direction);
+  }
+
+  const spread = directions.map((direction) => {
+    const places = centred.map((vector) => along(vector, direction));
+    const low = Math.min(...places);
+    const range = Math.max(...places) - low || 1;
+    return places.map((place) => (place - low) / range);
+  });
+  return vectors.map((_, index) => [spread[0][index], spread[1][index]]);
+};
+
+// A square with every image placed by `layout`. Clicking an image calls
+// onChoose with its result.
+const map = function (results, onChoose) {
+  const square = document.createElement('div');
+  square.className = 'embed-map';
+  const side = Math.max(18, Math.min(64, Math.round(560 / Math.sqrt(results.length))));
+  const places = layout(results.map(({ result }) => result));
+
+  results.forEach((entry, index) => {
+    const image = document.createElement('img');
+    image.src = entry.item.url;
+    image.loading = 'lazy';
+    image.alt = '';
+    image.title = entry.item.name;
+    Object.assign(image.style, {
+      width: `${side}px`,
+      height: `${side}px`,
+      left: `calc(${100 * places[index][0]}% - ${places[index][0] * side}px)`,
+      top: `calc(${100 * places[index][1]}% - ${places[index][1] * side}px)`,
+    });
+    image.addEventListener('click', () => onChoose(entry));
+    square.append(image);
+  });
+  return square;
+};
+
 export default {
   annotate: embedImage,
 
-  // the images ordered by how alike they are to the first one; clicking the
-  // number under another image orders them by likeness to that one
+  // Two views of the images. The first orders them by how alike they are
+  // to one of them; clicking the number under another image orders them by
+  // likeness to that one. The second is a map with similar images near each
+  // other; clicking an image there shows the first view for that image.
   finish(output, results) {
-    output.insertAdjacentHTML('beforeend',
-      '<span class="pb-3"><strong>Click any number under one of the images to resort:</strong></span>');
+    output.insertAdjacentHTML('beforeend', `
+      <div class="tabs is-centered is-small is-toggle embed-views">
+        <ul>
+          <li class="is-active" data-view="nearest"><a>Most similar</a></li>
+          <li data-view="map"><a>Map</a></li>
+        </ul>
+      </div>
+      <div data-view="nearest">
+        <span class="pb-3"><strong>Click any number under one of the images to resort:</strong></span>
+      </div>
+      <div data-view="map" hidden>
+        <span class="pb-3"><strong>Similar images are near each other. Click an image to see those most similar to it:</strong></span>
+      </div>`);
+    const nearest = output.querySelector('div[data-view="nearest"]');
+    const mapped = output.querySelector('div[data-view="map"]');
+    const tabs = [...output.querySelectorAll('.embed-views li')];
+
+    const open = function (view) {
+      for (const tab of tabs) tab.classList.toggle('is-active', tab.dataset.view === view);
+      nearest.hidden = view !== 'nearest';
+      mapped.hidden = view !== 'map';
+      // the map is only worked out when it is first looked at
+      if (view === 'map' && !mapped.querySelector('.embed-map')) {
+        mapped.append(map(results, (entry) => {
+          sortBy(entry);
+          open('nearest');
+        }));
+      }
+      output.scrollTop = 0;
+    };
+    for (const tab of tabs) tab.addEventListener('click', () => open(tab.dataset.view));
 
     let grid;
     const sortBy = function (chosen) {
       const scores = results.map(({ result }) => similarity(result, chosen.result));
-      grid = gallery(output, ranked(results, scores), {
+      grid = gallery(nearest, ranked(results, scores), {
         grid,
         highlightFirst: true,
         onScore: (item) => {

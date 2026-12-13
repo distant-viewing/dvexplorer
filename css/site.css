@@ -705,3 +705,28 @@ figcaption {
 .score-slider input {
   flex: 1;
 }
+
+.embed-views {
+  margin: 16px 0 8px;
+}
+
+.embed-map {
+  position: relative;
+  width: min(100% - 48px, 100vh - 190px);
+  aspect-ratio: 1;
+  margin: 12px auto 24px;
+}
+
+.embed-map img {
+  position: absolute;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 120ms;
+}
+
+.embed-map img:hover {
+  transform: scale(2.5);
+  z-index: 2;
+  box-shadow: 0 0 6px rgb(0 0 0 / 50%);
+}

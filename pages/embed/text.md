@@ -3,9 +3,10 @@ Image embeddings are a way to find similarities between two pairs of images
 above). Here, we will run an embedding over a set of images. Then, the
 visualization on the right will allow you to click on an image and sort the
 remainder of the collection based on similarity to the selected image. Scores
-at the bottom range from 0 (no similarity) to 100 (identical). Try any of the
-large example datasets; they have pre-computed embedings making them fast and
-easy to experiment with.
+at the bottom range from 0 (no similarity) to 100 (identical). The Map button
+instead lays out the whole collection at once, with similar images near each
+other. Try any of the large example datasets; they have pre-computed
+embedings making them fast and easy to experiment with.
 
 ### References
 
