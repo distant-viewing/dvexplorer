@@ -1,7 +1,7 @@
 // Where the site lives. Every address is built from the location of this
 // file, so the site works from any folder on any server.
 
-export const ROOT = new URL('../../', import.meta.url);
+const ROOT = new URL('../../', import.meta.url);
 
 // full address of a file given its path from the top of the site
 export const siteUrl = (path) => new URL(path, ROOT).href;

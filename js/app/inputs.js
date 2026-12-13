@@ -104,7 +104,7 @@ const addPrecomputed = function (items, stored, nameOf = (name) => name) {
 const isJson = (name) => name.toLowerCase().endsWith('.json');
 
 // one item for every line of a text that is not empty
-export const itemsFromText = (text, name) =>
+const itemsFromText = (text, name) =>
   text.split(/\r?\n/)
     .map((line) => line.trim())
     .filter((line) => line !== '')

@@ -7,7 +7,6 @@
 // js/app/engines/ that exports load(config, onProgress), returning whatever
 // it needs to keep, and run(state, input, options). Tools use the 'pipeline'
 // engine unless js/tools.js names another.
-
 //
 // A model runs on the graphics card (WebGPU) when the browser offers one
 // and the tool allows it, and otherwise on the processor (WebAssembly),

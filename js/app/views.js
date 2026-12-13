@@ -27,7 +27,7 @@ export function imageCard(item, output) {
 }
 
 // Colours for overlays (boxes, masks), as [red, green, blue].
-export const COLOURS = [
+const COLOURS = [
   [234, 76, 76],   // red
   [28, 180, 129],  // sea green
   [234, 155, 21],  // orange
@@ -39,6 +39,28 @@ export const COLOURS = [
 ];
 
 export const colour = (index) => COLOURS[index % COLOURS.length];
+
+// A box to lay over an image, with a tag at its top-left corner. `box` is
+// { xmin, ymin, xmax, ymax } as fractions of the image's width and height.
+export function boxFrame(box, text, rgb) {
+  const paint = `rgb(${rgb.join(' ')})`;
+  const frame = document.createElement('div');
+  frame.className = 'bounding-box';
+  Object.assign(frame.style, {
+    borderColor: paint,
+    left: `${100 * box.xmin}%`,
+    top: `${100 * box.ymin}%`,
+    width: `${100 * (box.xmax - box.xmin)}%`,
+    height: `${100 * (box.ymax - box.ymin)}%`,
+  });
+
+  const tag = document.createElement('span');
+  tag.className = 'bounding-box-label';
+  tag.textContent = text;
+  tag.style.backgroundColor = paint;
+  frame.append(tag);
+  return frame;
+}
 
 // A canvas to lay over an image, with one segment of the image filled in
 // the given colour. mask is { data, width, height }, where a pixel is 0

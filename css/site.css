@@ -1,10 +1,7 @@
 /*
-    These are the primary values defined in bulma that should be adjusted.
-    Can convert a hex to HSL using:
-
-        res <- plotwidgets::rgb2hsl(col2rgb("#fb4934"))
-        sprintf("%0.0fdeg %0.2f%% %0.2f%%", res[1], 100 * res[2], 100 * res[3])
-
+    The site's colours and fonts, set through the values that Bulma
+    (css/bulma.css) builds everything else from. Each colour is given as
+    hue (-h), saturation (-s) and lightness (-l).
 */
 :root {
   --bulma-primary-h: 6deg;
@@ -72,11 +69,6 @@ p {
   color: inherit !important;
 }
 
-.has-background-image {
-  background-image: url('../icon/camera-light.jpg') !important;
-  background-size: cover;
-}
-
 .is-code {
   font-family: var(--bulma-family-code);
 }
@@ -100,31 +92,6 @@ progress.is-warning {
   --bulma-progress-value-background-color: var(--bulma-warning);
 }
 
-.loader-image {
-  animation: spinAround 2000ms infinite linear;
-  border: 10px solid;
-  border-radius: var(--bulma-radius-rounded);
-  border-right-color: transparent;
-  border-top-color: transparent;
-  content: '';
-  height: 8em;
-  position: absolute;
-  width: 8em;
-  left: calc(50% - 4em);
-  top: 4em;
-}
-
-.loader-text {
-  position: absolute;
-  left: calc(50% - 3em);
-  top: 7em;
-  text-align: center;
-}
-
-.is-opacity {
-  opacity: 0.2;
-}
-
 /* Special Logic for the Models */
 
 .image-container {
@@ -132,48 +99,6 @@ progress.is-warning {
   margin-top: 30px;
   position: relative;
   text-align: center;
-}
-
-.image-container-depth {
-  width: 100%;
-  margin-top: 30px;
-  position: relative;
-  text-align: center;
-  display: grid;
-  margin: 0 auto;
-}
-
-.inner-image-depth {
-  position: relative;
-}
-
-.inner-image-img-depth {
-  max-height: 500px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.inner-image-img-depth-1 {
-  z-index: 1;
-}
-
-.inner-image-img-depth-2 {
-  z-index: 2;
-  opacity: 1;
-  transition: opacity 2s;
-}
-
-.inner-image-img-depth-2:hover {
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 2s;
 }
 
 .inner-image-img {
@@ -201,11 +126,6 @@ progress.is-warning {
   margin-left: -2px;
   padding: 1px;
   white-space: nowrap;
-}
-
-.video-out {
-  width: 100%;
-  margin-top: 20px;
 }
 
 .file-cta {
@@ -251,11 +171,6 @@ figure {
   margin: auto;
 }
 
-.inner-container-search img:hover {
-  transition-duration: 250ms;
-  opacity: 70%;
-}
-
 figure > img {
   object-fit: cover !important;
   height: 128px !important;
@@ -267,8 +182,7 @@ figcaption {
 }
 
 /* Properties for the audio tracking */
-#videoPlayer,
-#videoPlayer2 {
+#videoPlayer {
   width: 100%;
   height: auto;
   display: block;
@@ -363,52 +277,15 @@ figcaption {
   box-shadow: none;
 }
 
-.file-cta-custom {
-  border-style: solid;
-  border-color: black;
-  border-width: 1px;
-  background-color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    calc(var(--bulma-light-l))
-  ) !important;
-  box-shadow: none;
-  opacity: 1;
-  color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    var(--bulma-success-invert-l)
-  ) !important;
-}
-
-.file-cta-custom:hover {
-  background-color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    calc(var(--bulma-light-l) - 20%)
-  ) !important;
-}
-
 .btn-custom {
   border-style: solid;
   border-color: black;
   border-width: 1px;
 }
 
-.has-no-left-border {
-  border-left: 0px solid;
-}
-
 #annotation-output {
   overflow-y: auto;
   height: calc(100vh - 60px);
-}
-
-#upload-file {
-/*  border: 2px solid var(--bulma-loading-color);
-  border-radius: var(--bulma-radius-rounded);
-  border-right-color: transparent;
-  border-top-color: transparent;*/
 }
 
 .output-label {
@@ -450,13 +327,7 @@ figcaption {
   width: 1em;
 }
 
-.output-result,
-.output-result-classify {
-  display: block;
-  font-size: 0.75em;
-}
-
-.output-result-segment {
+.output-result {
   display: block;
   font-size: 0.75em;
 }
@@ -472,28 +343,6 @@ figcaption {
 .output-paragraph {
   line-height: 1.25em;
   font-size: 1.25em;
-}
-
-.container-label {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  position: relative;
-  gap: 0.4rem;
-
-  width: 100%;
-
-  overflow: hidden;
-  cursor: pointer;
-
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  font-size: 18px;
-
-  margin: 0 auto;
 }
 
 .segment-canvas {

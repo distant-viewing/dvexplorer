@@ -1,4 +1,4 @@
-import { imageCard, colour } from '../app/views.js';
+import { imageCard, colour, boxFrame } from '../app/views.js';
 
 // A page that draws a box around each thing a model finds. The model is
 // asked for every box it is at all sure of, and a slider under the buttons
@@ -25,25 +25,9 @@ export function detectionTool({ threshold, nothing }) {
 
     for (const { label, score, box } of shown) {
       counts.set(label, (counts.get(label) ?? 0) + 1);
-      const rgb = `rgb(${colour(labels.indexOf(label)).join(' ')})`;
-
-      const frame = document.createElement('div');
-      frame.className = 'bounding-box';
-      Object.assign(frame.style, {
-        borderColor: rgb,
-        left: `${100 * box.xmin}%`,
-        top: `${100 * box.ymin}%`,
-        width: `${100 * (box.xmax - box.xmin)}%`,
-        height: `${100 * (box.ymax - box.ymin)}%`,
-      });
-
-      const tag = document.createElement('span');
-      tag.className = 'bounding-box-label';
-      tag.textContent = `${label} ${score.toFixed(2)}`;
-      tag.style.backgroundColor = rgb;
-
-      frame.append(tag);
-      card.frame.append(frame);
+      card.frame.append(
+        boxFrame(box, `${label} ${score.toFixed(2)}`, colour(labels.indexOf(label))),
+      );
     }
 
     card.result.textContent = shown.length === 0

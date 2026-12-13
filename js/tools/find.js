@@ -1,4 +1,4 @@
-import { imageCard, colour, maskCanvas } from '../app/views.js';
+import { imageCard, colour, maskCanvas, boxFrame } from '../app/views.js';
 import { masksArchive } from '../app/download.js';
 
 const COLUMNS = ['path', 'label', 'score', 'xmin', 'ymin', 'xmax', 'ymax', 'proportion'];
@@ -39,28 +39,13 @@ const measure = function ({ data, width, height }) {
 // an entry in the list under the image. Returns the three elements.
 const draw = function (card, { label, score, box, mask }, rgb) {
   const canvas = maskCanvas(mask, rgb);
-  const paint = `rgb(${rgb.join(' ')})`;
-
-  const frame = document.createElement('div');
-  frame.className = 'bounding-box';
-  Object.assign(frame.style, {
-    borderColor: paint,
-    left: `${100 * box.xmin}%`,
-    top: `${100 * box.ymin}%`,
-    width: `${100 * (box.xmax - box.xmin)}%`,
-    height: `${100 * (box.ymax - box.ymin)}%`,
-  });
-  const tag = document.createElement('span');
-  tag.className = 'bounding-box-label';
-  tag.textContent = `${label} ${score.toFixed(2)}`;
-  tag.style.backgroundColor = paint;
-  frame.append(tag);
+  const frame = boxFrame(box, `${label} ${score.toFixed(2)}`, rgb);
   card.frame.append(canvas, frame);
 
   const entry = document.createElement('span');
   entry.className = 'found-item';
   entry.innerHTML = '<span class="found-swatch"></span><span></span>';
-  entry.firstChild.style.backgroundColor = paint;
+  entry.firstChild.style.backgroundColor = `rgb(${rgb.join(' ')})`;
   entry.lastChild.textContent = `${label} ${score.toFixed(2)}`;
   card.list.append(entry);
   return { canvas, frame, entry };
