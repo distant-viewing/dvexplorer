@@ -715,3 +715,12 @@ figcaption .score-bar {
 .seek.is-spoken {
   background-color: hsl(var(--bulma-warning-h), var(--bulma-warning-s), 80%);
 }
+
+#elemNavbarTop .navbar-item img {
+  max-height: 40px;
+}
+
+#elemNavbarTop .navbar-item {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
