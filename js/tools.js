@@ -13,7 +13,8 @@
 //   gpu      form of the model used on the graphics card (WebGPU) when the
 //            browser has one: 'fp16' unless stated; false to never use it.
 //            (For the 'siglip' engine, dtype and gpu may each be
-//            { vision, text } to load its two halves in different forms.)
+//            { vision, text } to load its two halves in different forms,
+//            and for 'florence' a form for each of the model's files.)
 //   engine   file in js/app/engines/ that loads and runs the model
 //            ('pipeline' unless stated)
 //   segmenter  a second Hugging Face model id, for the 'grounded' engine
@@ -239,11 +240,15 @@ export const SECTIONS = [
         id: 'caption',
         title: 'Image Caption',
         input: 'image',
-        task: 'image-to-text',
-        model: 'Xenova/vit-gpt2-image-captioning',
-        options: { max_length: 30, num_beams: 4 },
-        // its fp16 form does not load, and its full form is close to 1 GB
-        gpu: false,
+        engine: 'florence',
+        model: 'onnx-community/Florence-2-base-ft',
+        // the half-precision form of the part that writes does not load
+        gpu: {
+          vision_encoder: 'fp16',
+          embed_tokens: 'fp16',
+          encoder_model: 'fp16',
+          decoder_model_merged: 'fp32',
+        },
         starter: 'shepherd',
         python: 'caption.html',
       },
