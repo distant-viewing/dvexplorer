@@ -13,7 +13,7 @@ of curated computer vision models directly to any dataset of interest while
 also providing a pathway for working with larger datasets and additional
 models using additional tools and resources.
 
-We currently support 15 different models that address various needs and data
+We currently support 18 different tools that address various needs and data
 types. All of the models have been trained on contemporary datasets, with the
 image-based models trained entirely on digital photography. While some models
 generalize well to historical data and other formats, in many cases, they do
