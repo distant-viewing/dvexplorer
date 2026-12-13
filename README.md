@@ -30,6 +30,7 @@ the page is reloaded.
 | `js/app/worker.js` | Runs the model away from the page, so the page stays responsive |
 | `js/extern/` | The two libraries the site uses, kept as files (see its README) |
 | `pages/<id>/` | The words on each page, as Markdown (see `pages/README.md`) |
+| `notebooks/` | Python notebooks, one for a page, opened in Google Colab by the page's Python tag (`notebook` in `js/tools.js`) |
 | `info/examples.json` | The example collections offered by the Load Example button |
 | `stored/<id>/` | Results for the examples, worked out ahead of time so that a page can show them before its model is loaded |
 | `img/`, `video/`, `text/`, `data/` | The examples themselves, and the colour lists of the Color page |

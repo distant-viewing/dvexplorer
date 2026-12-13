@@ -33,9 +33,16 @@
 //            for tools that show a result on every image, where a large
 //            set adds little and its stored results would be very large
 //   examples restricts the example list to these keys of info/examples.json
-//   python   page of the Python tutorial linked from the 'Python' tag
+//   notebook file in notebooks/ that shows how to do the same in Python;
+//            the 'Python' tag opens it in Google Colab
+//   python   for pages that have no notebook yet: page of the older Python
+//            tutorial site linked from the 'Python' tag instead
 
 const PYTHON = 'https://distantviewing.org/dvscripts/';
+
+// Colab opens a notebook straight from GitHub when given its place there.
+const COLAB =
+  'https://colab.research.google.com/github/distant-viewing/dvexplorer/blob/main/notebooks/';
 
 // SigLIP 2, used by the Embedding and Zero-Shot pages. Its image half gives
 // wrong numbers at half precision on a graphics card and in its smallest
@@ -116,6 +123,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         options: { threshold: 0.05 },
         starter: 'shepherd',
+        notebook: 'dvexplorer-image-heads.ipynb',
       },
       {
         id: 'depth',
@@ -290,7 +298,8 @@ export const SECTIONS = [
 ];
 
 // Fill in the derived fields: the section number ('2.3'), the full title
-// ('2.3 Image Classification') and the complete Python link.
+// ('2.3 Image Classification') and the complete Python link (a notebook
+// in Colab when the page has one).
 SECTIONS.forEach((section, sectionIndex) => {
   let count = 0;
   for (const page of section.pages) {
@@ -302,7 +311,8 @@ SECTIONS.forEach((section, sectionIndex) => {
     page.kind ??= 'tool';
     page.dtype ??= 'q8';
     page.gpu ??= 'fp16';
-    if (page.python) page.python = PYTHON + page.python;
+    if (page.notebook) page.python = COLAB + page.notebook;
+    else if (page.python) page.python = PYTHON + page.python;
   }
 });
 

@@ -42,6 +42,21 @@ The Embedding and Zero-Shot models feature an additional layer of
 interactivity, allowing users to further search and explore the results after
 they are produced. Instructions for these are given on the individual pages.
 
-If you find a specific model useful and want to learn more about how to apply
-and adapt it in a coding environment, the Python button under the model name
-will open a page with additional code.
+### Going further with Python
+
+The Explorer is meant for trying a model out on a handful of files. If you
+find a specific model useful and want to apply it to a larger collection, or
+adapt it, the Python tag under the model name is the next step. It opens a
+notebook in [Google Colab](https://colab.research.google.com/), a free
+service that runs Python in your browser on Google's computers, so there is
+nothing to install; you only need a Google account. Each notebook runs the
+same model as its page using our Python library, the
+[Distant Viewing Toolkit](https://github.com/distant-viewing/dvt) (**dvt**),
+on the same example collections or on files that you upload, and returns the
+results as tables that you can save. No prior knowledge of Python is assumed:
+the notebooks explain each step and can be run by clicking through them.
+
+We are moving the Python material to these notebooks one page at a time.
+Until a page has its notebook, its Python tag opens the page for that model
+in our earlier set of tutorials,
+[Distant Viewing Scripts](https://distantviewing.org/dvscripts/).

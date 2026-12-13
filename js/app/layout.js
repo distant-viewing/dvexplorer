@@ -43,7 +43,9 @@ const toolPanel = (tool) => `
       <div class="tags">
         <span class="tag is-warning is-hoverable is-rounded" id="modal-info-open">Learn More</span>
         ${tool.python ? `<a href="${tool.python}" target="_blank" rel="noopener noreferrer">
-          <span class="tag is-link is-hoverable is-rounded">Python</span>
+          <span class="tag is-link is-hoverable is-rounded"
+            title="${tool.notebook ? 'Open a Python notebook for this page in Google Colab' : 'Python code for this page'}"
+            >Python</span>
         </a>` : ''}
       </div>
       <div id="annotation-description"></div>
