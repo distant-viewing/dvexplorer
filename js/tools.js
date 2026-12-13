@@ -14,6 +14,7 @@
 //            browser has one: 'fp16' unless stated; false to never use it
 //   engine   file in js/app/engines/ that loads and runs the model
 //            ('pipeline' unless stated)
+//   segmenter  a second Hugging Face model id, for the 'grounded' engine
 //   options  extra arguments passed to the model with every input
 //   starter  the input run automatically once the model has loaded: a name
 //            from STARTERS in js/app/inputs.js, or an example collection and
@@ -205,6 +206,15 @@ export const SECTIONS = [
         starter: 'met/long',
         precomputed: true,
         python: 'zeroshot.html',
+      },
+      {
+        id: 'find',
+        title: 'Find Anything',
+        input: 'image',
+        engine: 'grounded',
+        model: 'onnx-community/grounding-dino-tiny-ONNX',
+        segmenter: 'onnx-community/sam2.1-hiera-tiny-ONNX',
+        starter: 'shepherd',
       },
       {
         id: 'caption',

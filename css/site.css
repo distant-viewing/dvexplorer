@@ -200,6 +200,7 @@ progress.is-warning {
   margin-top: -16px;
   margin-left: -2px;
   padding: 1px;
+  white-space: nowrap;
 }
 
 .video-out {
@@ -666,4 +667,25 @@ figcaption {
   font-size: 1.3em;
   font-weight: bold;
   text-align: center !important;
+}
+
+.find-options {
+  font-size: 0.85em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.find-options label {
+  flex-shrink: 0;
+}
+
+#find-phrases {
+  flex: 1 1 12em;
+}
+
+#find-threshold {
+  width: 5em;
 }

@@ -1,0 +1,35 @@
+{
+  "page": "find",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 2.2,
+  "autoRun": true,
+  "totalSeconds": 3.7,
+  "timeLabel": "Finished in 0.9 seconds.",
+  "output": {
+    "textLength": 233,
+    "textHead": "horse 0.93\nperson 0.91\ndog 0.73\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nFound: horse (1); person (1); dog (1). Click on the image to outline whatever is at that spot.",
+    "elements": {
+      "img": 1,
+      "canvas": 3,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": "Look for:\nLowest score:\nSearch"
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 577,
+      "lines": 4,
+      "head": "path,label,score,xmin,ymin,xmax,ymax,proportion\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"horse\",\"0.9289263306198166\",\"0.143310546875\",\"0.18505859375\",\"0.997314453125\",\"0.95947265625\",\"0.22409312055276462\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.9127477534452755\",\"0.5164794921875\",\"0.07470703125\",\"0.7843017578125\",\"0.63232421875\",\"0.06924612922140695\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"dog\",\"0.7312505391412322\",\"0.0609130859375\",\"0.6607666015625\",\"0.2518310546875\",\"0.9271240234375\",\"0.030007448376412418\""
+    }
+  ]
+}

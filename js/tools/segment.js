@@ -1,22 +1,5 @@
-import { imageCard, colour } from '../app/views.js';
+import { imageCard, colour, maskCanvas } from '../app/views.js';
 import { escapeHtml } from '../app/site.js';
-
-// mask: { data, width, height } where a pixel is 0 outside the segment;
-// returns a canvas with the segment filled in the given colour
-const maskCanvas = function (mask, [red, green, blue]) {
-  const canvas = document.createElement('canvas');
-  canvas.className = 'segment-canvas';
-  canvas.width = mask.width;
-  canvas.height = mask.height;
-
-  const context = canvas.getContext('2d');
-  const image = context.createImageData(mask.width, mask.height);
-  for (let i = 0; i < mask.data.length; i++) {
-    if (mask.data[i] !== 0) image.data.set([red, green, blue, 255], 4 * i);
-  }
-  context.putImageData(image, 0, 0);
-  return canvas;
-};
 
 export default {
   // the card gets one extra line, which names the segment under the pointer

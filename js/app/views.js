@@ -40,6 +40,24 @@ export const COLOURS = [
 
 export const colour = (index) => COLOURS[index % COLOURS.length];
 
+// A canvas to lay over an image, with one segment of the image filled in
+// the given colour. mask is { data, width, height }, where a pixel is 0
+// outside the segment.
+export function maskCanvas(mask, [red, green, blue]) {
+  const canvas = document.createElement('canvas');
+  canvas.className = 'segment-canvas';
+  canvas.width = mask.width;
+  canvas.height = mask.height;
+
+  const context = canvas.getContext('2d');
+  const image = context.createImageData(mask.width, mask.height);
+  for (let i = 0; i < mask.data.length; i++) {
+    if (mask.data[i] !== 0) image.data.set([red, green, blue, 255], 4 * i);
+  }
+  context.putImageData(image, 0, 0);
+  return canvas;
+}
+
 // A grid of thumbnails, each with a number under it, in the order given.
 // Clicking a thumbnail opens the image at full size.
 //

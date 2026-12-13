@@ -54,11 +54,17 @@ const requests = {
   },
 };
 
-onmessage = async ({ data }) => {
-  try {
-    const result = await requests[data.type](data);
-    postMessage({ id: data.id, type: 'done', result });
-  } catch (error) {
-    postMessage({ id: data.id, type: 'error', message: error?.message ?? String(error) });
-  }
+// Requests are answered one at a time, in the order they arrive: a model
+// cannot start on a second input while it is busy with the first.
+let last = Promise.resolve();
+
+onmessage = ({ data }) => {
+  last = last.then(async () => {
+    try {
+      const result = await requests[data.type](data);
+      postMessage({ id: data.id, type: 'done', result });
+    } catch (error) {
+      postMessage({ id: data.id, type: 'error', message: error?.message ?? String(error) });
+    }
+  });
 };
