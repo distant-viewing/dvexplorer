@@ -3,9 +3,9 @@ import { similarity, embedImage, embeddingsFile } from './embed.js';
 
 // SigLIP turns the likeness of an image and a text into the probability
 // that the text describes the image with these two constants, which are
-// part of the trained model (Xenova/siglip-base-patch16-224).
-const LOGIT_SCALE = 117.330765;
-const LOGIT_BIAS = -12.932437;
+// part of the trained model (google/siglip2-base-patch16-224).
+const LOGIT_SCALE = 112.668902;
+const LOGIT_BIAS = -16.771725;
 
 const probability = (image, text) =>
   1 / (1 + Math.exp(-(LOGIT_SCALE * similarity(image, text) + LOGIT_BIAS)));

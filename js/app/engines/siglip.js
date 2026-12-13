@@ -8,15 +8,19 @@ import {
   AutoTokenizer, AutoProcessor, SiglipTextModel, SiglipVisionModel, RawImage,
 } from '../../extern/transformers.min.js';
 
+// dtype is the form of the model to load, or { vision, text } when the two
+// halves need different forms.
 export async function load({ task, model, dtype, device }, onProgress) {
-  const settings = { dtype, device, progress_callback: onProgress };
+  const settings = (half) => ({
+    dtype: dtype[half] ?? dtype, device, progress_callback: onProgress,
+  });
   const withText = task === 'image-text-embedding';
 
   const [processor, vision, tokenizer, text] = await Promise.all([
-    AutoProcessor.from_pretrained(model, settings),
-    SiglipVisionModel.from_pretrained(model, settings),
-    withText ? AutoTokenizer.from_pretrained(model, settings) : null,
-    withText ? SiglipTextModel.from_pretrained(model, settings) : null,
+    AutoProcessor.from_pretrained(model, settings('vision')),
+    SiglipVisionModel.from_pretrained(model, settings('vision')),
+    withText ? AutoTokenizer.from_pretrained(model, settings('text')) : null,
+    withText ? SiglipTextModel.from_pretrained(model, settings('text')) : null,
   ]);
   return { processor, vision, tokenizer, text };
 }
@@ -26,7 +30,10 @@ export async function load({ task, model, dtype, device }, onProgress) {
 export async function run(state, input, options = {}) {
   let output;
   if (options.kind === 'text') {
-    const tokens = state.tokenizer([input], { padding: 'max_length', truncation: true });
+    // the model was trained on lower-case text, 64 pieces at a time
+    const tokens = state.tokenizer([input.toLowerCase()], {
+      padding: 'max_length', max_length: 64, truncation: true,
+    });
     output = await state.text(tokens);
   } else {
     const image = await RawImage.fromURL(input);

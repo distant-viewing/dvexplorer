@@ -11,7 +11,9 @@
 //   dtype    form of the model used on the processor (WebAssembly): 'q8',
 //            the smallest, unless stated
 //   gpu      form of the model used on the graphics card (WebGPU) when the
-//            browser has one: 'fp16' unless stated; false to never use it
+//            browser has one: 'fp16' unless stated; false to never use it.
+//            (For the 'siglip' engine, dtype and gpu may each be
+//            { vision, text } to load its two halves in different forms.)
 //   engine   file in js/app/engines/ that loads and runs the model
 //            ('pipeline' unless stated)
 //   segmenter  a second Hugging Face model id, for the 'grounded' engine
@@ -25,6 +27,18 @@
 //   python   page of the Python tutorial linked from the 'Python' tag
 
 const PYTHON = 'https://distantviewing.org/dvscripts/';
+
+// SigLIP 2, used by the Embedding and Zero-Shot pages. Its image half gives
+// wrong numbers at half precision on a graphics card and in its smallest
+// form anywhere (their likeness to the true embeddings is 0.57 and 0.74,
+// where 1 is identical), so it is loaded in forms that agree with the
+// embeddings stored with the examples.
+const SIGLIP = {
+  engine: 'siglip',
+  model: 'onnx-community/siglip2-base-patch16-224-ONNX',
+  dtype: 'fp16',
+  gpu: { vision: 'fp32', text: 'fp16' },
+};
 
 export const SECTIONS = [
   {
@@ -90,7 +104,7 @@ export const SECTIONS = [
         title: 'Depth Estimation',
         input: 'image',
         task: 'depth-estimation',
-        model: 'Xenova/depth-anything-base-hf',
+        model: 'onnx-community/depth-anything-v2-small-ONNX',
         starter: 'shepherd',
         python: 'depth.html',
       },
@@ -107,9 +121,8 @@ export const SECTIONS = [
         id: 'embed',
         title: 'Embedding',
         input: 'image-corpus',
-        engine: 'siglip',
+        ...SIGLIP,
         task: 'image-embedding',
-        model: 'Xenova/siglip-base-patch16-224',
         starter: 'met/long',
         precomputed: true,
         python: 'embed.html',
@@ -131,7 +144,7 @@ export const SECTIONS = [
         title: 'Transcription',
         input: 'audiovideo',
         task: 'automatic-speech-recognition',
-        model: 'Xenova/whisper-base',
+        model: 'onnx-community/whisper-small_timestamped',
         python: 'transcription.html',
       },
       {
@@ -200,9 +213,8 @@ export const SECTIONS = [
         id: 'zeroshot',
         title: 'Zero-Shot Model',
         input: 'image-corpus',
-        engine: 'siglip',
+        ...SIGLIP,
         task: 'image-text-embedding',
-        model: 'Xenova/siglip-base-patch16-224',
         starter: 'met/long',
         precomputed: true,
         python: 'zeroshot.html',

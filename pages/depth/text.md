@@ -9,12 +9,10 @@ depth-predicted images.
 ### References
 
 ```
-@misc{yang2024depth,
-      title={Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data}, 
-      author={Lihe Yang and Bingyi Kang and Zilong Huang and Xiaogang Xu and Jiashi Feng and Hengshuang Zhao},
-      year={2024},
-      eprint={2401.10891},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV}
+@article{yang2024depthv2,
+      title={Depth Anything V2},
+      author={Lihe Yang and Bingyi Kang and Zilong Huang and Zhen Zhao and Xiaogang Xu and Jiashi Feng and Hengshuang Zhao},
+      journal={arXiv:2406.09414},
+      year={2024}
 }
 ```

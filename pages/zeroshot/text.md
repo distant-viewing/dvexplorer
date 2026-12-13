@@ -6,7 +6,8 @@ search for any categories (however complex) without creating a specialized
 model. Here, we first run an embedding over the entire collection and then, on
 the right, allow for inputting a search string. We suggest starting with the
 large example datasets as they have pre-computed embeddings and quickly show
-the powerful possibilities of this approach.
+the powerful possibilities of this approach. The model understands many
+languages, so the search string does not have to be in English.
 
 ### References
 
@@ -16,6 +17,17 @@ the powerful possibilities of this approach.
       author={Xiaohua Zhai and Basil Mustafa and Alexander Kolesnikov and Lucas Beyer},
       year={2023},
       eprint={2303.15343},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV}
+}
+```
+
+```
+@misc{tschannen2025siglip2,
+      title={SigLIP 2: Multilingual Vision-Language Encoders with Improved Semantic Understanding, Localization, and Dense Features},
+      author={Michael Tschannen and Alexey Gritsenko and Xiao Wang and Muhammad Ferjad Naeem and Ibrahim Alabdulmohsin and Nikhil Parthasarathy and Talfan Evans and Lucas Beyer and Ye Xia and Basil Mustafa and Olivier H{\'e}naff and Jeremiah Harmsen and Andreas Steiner and Xiaohua Zhai},
+      year={2025},
+      eprint={2502.14786},
       archivePrefix={arXiv},
       primaryClass={cs.CV}
 }
