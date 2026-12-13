@@ -497,6 +497,9 @@ figcaption {
 
 .segment-canvas {
   position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 150ms;
   width: 100%;
   height: 100%;
   opacity: 0.6;
@@ -622,4 +625,24 @@ figcaption {
   margin: 2px;
   border: 1px solid black;
   cursor: pointer;
+}
+
+/* depth map drawn over its image; it fades out while the pointer is on it */
+.depth-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 2s;
+}
+
+.depth-overlay:hover {
+  opacity: 0;
+}
+
+.segment-status {
+  min-height: 1.5em;
+  text-align: center !important;
 }

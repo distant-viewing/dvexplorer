@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 4.7,
+  "loadSeconds": 11.1,
   "autoRun": true,
-  "totalSeconds": 6.2,
+  "totalSeconds": 12.6,
   "timeLabel": "Finished in 1.8 seconds.",
   "output": {
     "textLength": 153,
@@ -27,15 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 109,
+      "size": 99,
       "lines": 2,
-      "head": "\"path\",\"caption\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"a man on a horse with a dog\""
-    },
-    {
-      "type": "text/csv;charset=utf-8",
-      "size": 109,
-      "lines": 2,
-      "head": "\"path\",\"caption\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"a man on a horse with a dog\""
+      "head": "path,caption\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"a man on a horse with a dog\""
     }
   ]
 }

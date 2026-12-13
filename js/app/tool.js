@@ -5,7 +5,7 @@
 //
 //   place(item, output)   add the item to the output area before it is
 //                         processed; returns a "slot" with a `result` element
-//   show(slot, result, item)   display the result for the item
+//   show(slot, result, item)   display the result for the item (may be async)
 //   columns, rows(item, result)   the CSV download: column names and the
 //                         rows (arrays of values) each result contributes
 //
@@ -110,7 +110,7 @@ export async function startTool(tool) {
     for (const [index, item] of items.entries()) {
       try {
         const result = await annotate(item);
-        impl.show(slots[index], result, item);
+        await impl.show(slots[index], result, item);
         results.push({ item, result });
       } catch (error) {
         console.error(error);

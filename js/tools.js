@@ -59,6 +59,8 @@ export const SECTIONS = [
         input: 'image',
         task: 'object-detection',
         model: 'Xenova/detr-resnet-50',
+        options: { threshold: 0.8, percentage: true },
+        starter: 'shepherd',
         python: 'object.html',
       },
       {
@@ -67,6 +69,7 @@ export const SECTIONS = [
         input: 'image',
         task: 'depth-estimation',
         model: 'Xenova/depth-anything-base-hf',
+        starter: 'shepherd',
         python: 'depth.html',
       },
       {
@@ -75,6 +78,7 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-segmentation',
         model: 'Xenova/segformer-b0-finetuned-ade-512-512',
+        starter: 'shepherd',
         python: 'segment.html',
       },
       {
@@ -174,6 +178,8 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-to-text',
         model: 'Xenova/vit-gpt2-image-captioning',
+        options: { max_length: 30, num_beams: 4 },
+        starter: 'shepherd',
         python: 'caption.html',
       },
     ],

@@ -6,9 +6,21 @@
 import { pipeline } from '../extern/transformers.min.js';
 
 let model = null;
+let task = null;
+
+// Some tasks return images or tensors wrapped in library objects. Reduce
+// those to plain { data, width, height, channels } before sending them.
+const plainImage = ({ data, width, height, channels }) => ({ data, width, height, channels });
+
+const SIMPLIFY = {
+  'depth-estimation': (output) => plainImage(output.depth),
+  'image-segmentation': (output) =>
+    output.map(({ label, score, mask }) => ({ label, score, mask: plainImage(mask) })),
+};
 
 const requests = {
-  async load({ task, model: name, dtype }) {
+  async load({ task: taskName, model: name, dtype }) {
+    task = taskName;
     model = await pipeline(task, name, {
       dtype,
       device: 'wasm',
@@ -18,7 +30,8 @@ const requests = {
 
   async run({ input, options }) {
     if (model === null) throw new Error('The model has not been loaded.');
-    return model(input, options);
+    const output = await model(input, options);
+    return SIMPLIFY[task] ? SIMPLIFY[task](output) : output;
   },
 };
 

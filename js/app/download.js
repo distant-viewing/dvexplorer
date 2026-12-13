@@ -15,3 +15,23 @@ export const saveFile = function ({ name, type, content }) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 };
+
+// files: [{ name, blob }]; returns the zip archive as a Blob
+export const toZip = async function (files) {
+  const { BlobReader, BlobWriter, ZipWriter } = await import('../extern/zip.min.js');
+  const writer = new ZipWriter(new BlobWriter('application/zip'));
+  for (const { name, blob } of files) {
+    await writer.add(name, new BlobReader(blob));
+  }
+  return writer.close();
+};
+
+// A file name that is safe inside an archive and unique among `taken` (a
+// Set that is updated): 'img/a.jpg' with extension 'png' gives 'a.png'.
+export const archiveName = function (name, extension, taken) {
+  const base = name.split(/[\\/]/).pop().replace(/\.[a-z0-9]+$/i, '').replace(/[^\w.-]+/g, '-');
+  let candidate = `${base}.${extension}`;
+  for (let i = 2; taken.has(candidate); i++) candidate = `${base}-${i}.${extension}`;
+  taken.add(candidate);
+  return candidate;
+};

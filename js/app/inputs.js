@@ -23,14 +23,17 @@ export const INPUT_TYPES = {
 };
 
 // Inputs run automatically after a model loads, named in js/tools.js.
+const shepherd = (file, note) => [{
+  url: `img/fsac/${file}`,
+  caption: 'Russell Lee, August 1942 <i>Shepherd with his horse and dog on ' +
+    `Gravelly Range, Madison County, Montana</i>${note} ` +
+    "<a href='https://www.loc.gov/pictures/collection/fsac/item/2017878800/' " +
+    "target='_blank' rel='noopener noreferrer'>[link]</a>",
+}];
+
 export const STARTERS = {
-  shepherdCropped: [{
-    url: 'img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png',
-    caption: 'Russell Lee, August 1942 <i>Shepherd with his horse and dog on ' +
-      'Gravelly Range, Madison County, Montana</i> (cropped) ' +
-      "<a href='https://www.loc.gov/pictures/collection/fsac/item/2017878800/' " +
-      "target='_blank' rel='noopener noreferrer'>[link]</a>",
-  }],
+  shepherd: shepherd('service-pnp-fsac-1a35000-1a35000-1a35022v.png', ''),
+  shepherdCropped: shepherd('service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png', ' (cropped)'),
 };
 
 // Paths in the example data were written relative to a page two folders

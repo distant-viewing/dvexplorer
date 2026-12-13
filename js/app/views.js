@@ -25,3 +25,17 @@ export function imageCard(item, output) {
     result: root.querySelector('.output-result'),
   };
 }
+
+// Colours for overlays (boxes, masks), as [red, green, blue].
+export const COLOURS = [
+  [234, 76, 76],   // red
+  [28, 180, 129],  // sea green
+  [234, 155, 21],  // orange
+  [67, 132, 243],  // blue
+  [243, 117, 36],  // orange-red
+  [145, 98, 243],  // purple
+  [21, 178, 208],  // cyan
+  [132, 197, 33],  // lime
+];
+
+export const colour = (index) => COLOURS[index % COLOURS.length];
