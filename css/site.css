@@ -689,3 +689,19 @@ figcaption {
 #find-threshold {
   width: 5em;
 }
+
+.score-slider {
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+}
+
+.score-slider label {
+  white-space: nowrap;
+}
+
+.score-slider input {
+  flex: 1;
+}

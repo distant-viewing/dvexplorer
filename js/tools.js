@@ -92,7 +92,9 @@ export const SECTIONS = [
         // at half precision it finds nothing on a graphics card
         dtype: 'fp16',
         gpu: 'fp32',
-        options: { threshold: 0.5 },
+        // every box the model is at all sure of; the page's slider chooses
+        // which of them are shown
+        options: { threshold: 0.05 },
         starter: 'shepherd',
         python: 'object.html',
       },
@@ -104,7 +106,7 @@ export const SECTIONS = [
         model: 'distant-viewing/yolo26l-heads-ONNX',
         // the smaller form misses heads and is no faster
         dtype: 'fp16',
-        options: { threshold: 0.25 },
+        options: { threshold: 0.05 },
         starter: 'shepherd',
       },
       {
