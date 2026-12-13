@@ -1,3 +1,7 @@
+Run from the top of the repository. The development files (`tests/`) and the
+notes for editors (`README.md`, this file) are not uploaded.
+
 ```
-rsync -avz /Users/admin/gh/dvexplorer/* taylorar@distantviewing.org:/home/taylorar/public_html/distantviewing/dvexplorer
+rsync -avz --include='pages/*/text.md' --exclude='.*' --exclude='tests' --exclude='*.md' \
+  ./ taylorar@distantviewing.org:/home/taylorar/public_html/distantviewing/dvexplorer
 ```

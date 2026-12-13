@@ -35,7 +35,8 @@
 // list of items, and one that runs the current inputs again.
 
 import { buildPage, openDialog, closeDialogs } from './layout.js';
-import { fetchJson, escapeHtml } from './site.js';
+import { fetchText, escapeHtml } from './site.js';
+import { toHtml, introduction } from './markdown.js';
 import { Model } from './model.js';
 import { toCsv, saveFile } from './download.js';
 import {
@@ -312,9 +313,10 @@ export async function startTool(tool) {
 
   $('modal-info-open').addEventListener('click', () => openDialog('modal-info'));
 
-  fetchJson(`info/${tool.id}.json`).then((info) => {
-    $('annotation-description').innerHTML = info.short;
-    $('modal-info-content').innerHTML = info.long;
+  // the words on the page: see pages/README.md
+  fetchText(`pages/${tool.id}/text.md`).then((text) => {
+    $('annotation-description').innerHTML = toHtml(introduction(text));
+    $('modal-info-content').innerHTML = toHtml(text);
   }).catch((error) => console.error(error));
 
   $('annotation-download').addEventListener('click', async () => {

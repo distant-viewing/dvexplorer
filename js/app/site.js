@@ -24,6 +24,12 @@ export const escapeHtml = (text) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 
+export const fetchText = async function (path) {
+  const response = await fetch(siteUrl(path));
+  if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+  return response.text();
+};
+
 export const fetchJson = async function (path) {
   const response = await fetch(siteUrl(path));
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);

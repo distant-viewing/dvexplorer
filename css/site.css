@@ -590,6 +590,16 @@ figcaption {
   flex-grow: 1;
 }
 
+.welcome-logo {
+  padding-bottom: 6px;
+  margin-bottom: 1.5em;
+  border-bottom: 4px solid black;
+}
+
+.welcome-logo img {
+  height: 160px;
+}
+
 .photo-row {
   padding-top: 0.2em;
   padding: 0.2em;
