@@ -8,7 +8,7 @@ const navbar = () => `
   <nav id="elemNavbarTop" class="navbar is-fixed-top has-text-white-ter">
     <div class="navbar-brand">
       <a class="navbar-item" href="${pageUrl('welcome')}">
-        <img src="${siteUrl('icon/owl3.png')}" alt="" />&nbsp;Distant Viewing Explorer
+        <img src="${siteUrl('icon/dvexplorer_owl.png')}" alt="" />&nbsp;Distant Viewing Explorer
       </a>
     </div>
   </nav>`;
