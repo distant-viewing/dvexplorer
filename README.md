@@ -106,8 +106,12 @@ example, which hold what the model gave when they were made.
 `js/app/stored.js` describes the files. Depth Estimation, Image
 Segmentation, Find Anything and Image Caption offer only the short image
 sets (`longSets: false` in `js/tools.js`): a large set adds little there,
-and its results would be very large or take hours to make. Shot Boundary
-has none (`stored: false`), as its result holds a picture for every shot.
+and its results would be very large or take hours to make.
+
+Shot Boundary is different: the page works nothing out and takes no
+uploads. Its stored files hold the shots that the `dvt` Python module finds
+in the example videos, and are written by `python3 tests/shots.py` (which
+needs `pip install dvt`). Run it again if the example videos change.
 
 **After changing a model, make them again**, or the examples will go on
 showing the old model's results. With the site served by `tests/serve.py`,

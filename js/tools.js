@@ -25,7 +25,10 @@
 //   precomputed  true when the tool can reuse results stored in a .json
 //            file that comes with an example or is uploaded with the images
 //   stored   false when no results for the examples are kept in stored/
-//            (js/app/stored.js)
+//            (js/app/stored.js), or the script that makes them when it is
+//            not tests/store.js
+//   upload   false when the page takes no files, only its examples
+//   note     a line shown under the buttons
 //   longSets false to leave the long example sets out of the example list:
 //            for tools that show a result on every image, where a large
 //            set adds little and its stored results would be very large
@@ -158,8 +161,13 @@ export const SECTIONS = [
         id: 'shotboundary',
         title: 'Shot Boundary',
         input: 'video',
-        // its result holds a full-size picture for every shot
-        stored: false,
+        // The page shows shots that were found ahead of time with the
+        // Python module dvt (tests/shots.py); it works nothing out itself.
+        stored: 'tests/shots.py',
+        upload: false,
+        note: 'This page shows shots found ahead of time in the example ' +
+          'videos. It cannot look for shots in your own files: for that, ' +
+          'we recommend the Python code linked above.',
         python: 'shot.html',
       },
       {

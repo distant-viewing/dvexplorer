@@ -8,13 +8,13 @@
   "loadSeconds": 0,
   "autoRun": false,
   "example": "Steamboat Willie 1928",
-  "totalSeconds": 13,
-  "timeLabel": "Finished in 11.4 seconds.",
+  "totalSeconds": 1.7,
+  "timeLabel": "Showing results that were saved earlier.",
   "output": {
-    "textLength": 70,
-    "textHead": "Total Shots: 2\nAverage Length: 14.01 seconds\n00:00:00.000\n00:00:04.733",
+    "textLength": 57,
+    "textHead": "Total Shots: 1\nAverage Length: 28.02 seconds\n00:00:00.000",
     "elements": {
-      "img": 2,
+      "img": 1,
       "canvas": 0,
       "svg": 0,
       "video": 1,
@@ -28,7 +28,7 @@
   "downloads": [
     {
       "type": "application/zip",
-      "size": 378537
+      "size": 161969
     }
   ]
 }

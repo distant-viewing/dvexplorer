@@ -73,7 +73,8 @@ const run = async function (snap, timeoutMs, example) {
     anchorClick.call(this);
   };
 
-  const finished = () => $('time-label').textContent.includes('Finished');
+  // (the Shot Boundary page only ever shows stored results)
+  const finished = () => /Finished|Showing/.test($('time-label').textContent);
   const idle = () => !$('annotation-example').classList.contains('is-loading');
 
   // Load the model (pages without one have no button for it) and see

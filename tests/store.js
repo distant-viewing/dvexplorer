@@ -113,7 +113,7 @@ const storePage = async function (tool, report, missing) {
 export async function store(ids, { missing = false } = {}) {
   const report = (window.__stored = {});
   const tools = PAGES.filter((page) =>
-    page.kind === 'tool' && page.stored !== false && (!ids || ids.includes(page.id)));
+    page.kind === 'tool' && page.stored === undefined && (!ids || ids.includes(page.id)));
   for (const tool of tools) await storePage(tool, report, missing);
   report.finished = true;
   return report;

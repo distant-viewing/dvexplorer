@@ -51,9 +51,10 @@ const toolPanel = (tool) => `
     <div class="file is-small is-boxed buttons has-addons mb-3">
       ${button('annotation-example', 'fa-cloud-arrow-up', 'Load<br />Example', true)}
       ${tool.model ? button('annotation-load', 'fa-laptop-code', 'Load<br />Model', true) : ''}
-      ${button('annotation-upload', 'fa-file-arrow-up', 'Upload<br />Files…', true)}
+      ${tool.upload === false ? '' : button('annotation-upload', 'fa-file-arrow-up', 'Upload<br />Files…', true)}
       ${button('annotation-download', 'fa-file-arrow-down', 'Download<br />Output', true)}
     </div>
+    ${tool.note ? `<p class="notification is-info is-light p-3 mb-3">${escapeHtml(tool.note)}</p>` : ''}
     <p id="annotation-hint" class="notification is-warning is-light p-3 mb-3" hidden></p>
     <div id="annotation-options"></div>
     <div class="px-3 pt-1 pb-2 my-4 has-background-white-ter is-max-tablet">

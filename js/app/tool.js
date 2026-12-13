@@ -77,7 +77,7 @@ export const current = {};
 // enabled: can be clicked; active: drawn in green; loading: shows a spinner
 const setButton = function (id, { enabled = false, active = false, loading = false } = {}) {
   const button = $(id);
-  if (!button) return;   // tools without a model have no Load Model button
+  if (!button) return;   // not every tool has a Load Model or an Upload Files button
   button.disabled = !enabled;
   button.classList.toggle('is-success', active);
   button.classList.toggle('is-light', active);
@@ -167,7 +167,9 @@ export async function startTool(tool) {
     // Use the stored results when there are some for what the tool's
     // controls say; for a new example, set the controls to suit them.
     const again = newItems === items;
-    const kept = again ? stored : (LIVE ? null : await loadStored(tool, key, newItems));
+    // (?live does not apply to a tool whose stored results are all it has)
+    const live = LIVE && typeof tool.stored !== 'string';
+    const kept = again ? stored : (live ? null : await loadStored(tool, key, newItems));
     if (kept && !again && !((impl.variant?.() ?? '') in kept.variants)) {
       impl.setVariant?.(Object.keys(kept.variants)[0]);
     }
@@ -378,7 +380,7 @@ export async function startTool(tool) {
   $('video-container').hidden = !type.video;
   $('file-video-input').accept = 'video/*';
 
-  $('annotation-upload').addEventListener('click', () => openDialog('modal-upload'));
+  $('annotation-upload')?.addEventListener('click', () => openDialog('modal-upload'));
 
   // read the chosen files, then clear the input so the same files can be
   // chosen again later
