@@ -449,6 +449,7 @@ figcaption {
   width: 1em;
 }
 
+.output-result,
 .output-result-classify {
   display: block;
   font-size: 0.75em;

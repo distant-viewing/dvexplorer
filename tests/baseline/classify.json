@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.4,
+  "loadSeconds": 1.6,
   "autoRun": true,
-  "totalSeconds": 1.9,
+  "totalSeconds": 3.1,
   "timeLabel": "Finished in 0.2 seconds.",
   "output": {
     "textLength": 270,
@@ -27,15 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 557,
+      "size": 527,
       "lines": 6,
-      "head": "path,label,score\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"fire screen, fireguard\",\"0.3854394555091858\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Afghan hound, Afghan\",\"0.14880666136741638\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.06334272772073746\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"overskirt\",\"0.027271192520856857\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"English setter\",\"0.02308688312768936\""
-    },
-    {
-      "type": "text/csv;charset=utf-8",
-      "size": 557,
-      "lines": 6,
-      "head": "path,label,score\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"fire screen, fireguard\",\"0.3854394555091858\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Afghan hound, Afghan\",\"0.14880666136741638\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.06334272772073746\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"overskirt\",\"0.027271192520856857\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"English setter\",\"0.02308688312768936\""
+      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"fire screen, fireguard\",\"0.3854394555091858\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Afghan hound, Afghan\",\"0.14880666136741638\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.06334272772073746\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"overskirt\",\"0.027271192520856857\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"English setter\",\"0.02308688312768936\""
     }
   ]
 }

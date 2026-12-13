@@ -1,6 +1,6 @@
 """Local development server for the Distant Viewing Explorer.
 
-Serves the repository at http://127.0.0.1:8765/dvexplorer/ (the site expects
+Serves the repository at http://127.0.0.1:8766/dvexplorer/ (the site expects
 to live under /dvexplorer) and accepts snapshots posted by tests/snapshot.js,
 which it writes to tests/baseline/<page>.json.
 
@@ -55,7 +55,7 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
     server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print(f"Serving {ROOT} at http://127.0.0.1:{port}{PREFIX}/", flush=True)
     server.serve_forever()

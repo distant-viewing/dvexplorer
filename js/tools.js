@@ -1,0 +1,201 @@
+// The list of every page on the site. The menu, the page titles and the model
+// settings all come from here; to add a tool, add an entry and a matching
+// file in js/tools/.
+//
+//   id       page name: the folder under pages/ and the file in js/tools/
+//   title    shown in the menu and as the page heading
+//   input    what the tool takes: 'image', 'image-corpus', 'video',
+//            'audiovideo' or 'text' (text pages have kind: 'text' instead)
+//   task     transformers.js pipeline task (omit when no model is used)
+//   model    Hugging Face model id       (omit when no model is used)
+//   dtype    model quantization, 'q8' unless stated
+//   options  extra arguments passed to the model with every input
+//   starter  name of the input run automatically once the model has loaded
+//            (see STARTERS in js/app/inputs.js)
+//   examples restricts the example list to these keys of info/examples.json
+//   python   page of the Python tutorial linked from the 'Python' tag
+
+const PYTHON = 'https://distantviewing.org/dvscripts/';
+
+export const SECTIONS = [
+  {
+    title: 'General',
+    icon: 'fa-eye',
+    pages: [
+      { id: 'welcome', title: 'Welcome', kind: 'text', numbered: false },
+      { id: 'started', title: 'Getting Started', kind: 'text' },
+      { id: 'moreinfo', title: 'Further Resources', kind: 'text' },
+      { id: 'citation', title: 'Citation + Funding', kind: 'text' },
+    ],
+  },
+  {
+    title: 'Image',
+    icon: 'fa-image',
+    pages: [
+      {
+        id: 'metrics',
+        title: 'Brightness + Hue',
+        input: 'image-corpus',
+        python: 'tutorial-digital-images.html',
+      },
+      {
+        id: 'color',
+        title: 'Color',
+        input: 'image-corpus',
+        python: 'tutorial-digital-images.html',
+      },
+      {
+        id: 'classify',
+        title: 'Image Classification',
+        input: 'image',
+        task: 'image-classification',
+        model: 'Xenova/resnet-50',
+        starter: 'shepherdCropped',
+        python: 'classification.html',
+      },
+      {
+        id: 'object',
+        title: 'Object Detection',
+        input: 'image',
+        task: 'object-detection',
+        model: 'Xenova/detr-resnet-50',
+        python: 'object.html',
+      },
+      {
+        id: 'depth',
+        title: 'Depth Estimation',
+        input: 'image',
+        task: 'depth-estimation',
+        model: 'Xenova/depth-anything-base-hf',
+        python: 'depth.html',
+      },
+      {
+        id: 'segment',
+        title: 'Image Segmentation',
+        input: 'image',
+        task: 'image-segmentation',
+        model: 'Xenova/segformer-b0-finetuned-ade-512-512',
+        python: 'segment.html',
+      },
+      {
+        id: 'embed',
+        title: 'Embedding',
+        input: 'image-corpus',
+        task: 'image-feature-extraction',
+        model: 'Xenova/vit-base-patch16-224-in21k',
+        python: 'embed.html',
+      },
+    ],
+  },
+  {
+    title: 'Video + Audio',
+    icon: 'fa-video',
+    pages: [
+      {
+        id: 'shotboundary',
+        title: 'Shot Boundary',
+        input: 'video',
+        python: 'shot.html',
+      },
+      {
+        id: 'transcription',
+        title: 'Transcription',
+        input: 'audiovideo',
+        task: 'automatic-speech-recognition',
+        model: 'Xenova/whisper-base',
+        python: 'transcription.html',
+      },
+      {
+        id: 'diarization',
+        title: 'Diarization',
+        input: 'audiovideo',
+        model: 'onnx-community/pyannote-segmentation-3.0',
+        python: 'diarization.html',
+      },
+    ],
+  },
+  {
+    title: 'Text',
+    icon: 'fa-book',
+    pages: [
+      {
+        id: 'sentiment',
+        title: 'Sentiment Analysis',
+        input: 'text',
+        task: 'sentiment-analysis',
+        model: 'Xenova/distilbert-base-uncased-finetuned-sst-2-english',
+        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
+        python: 'sentiment.html',
+      },
+      {
+        id: 'stars',
+        title: 'Review Prediction',
+        input: 'text',
+        task: 'sentiment-analysis',
+        model: 'Xenova/bert-base-multilingual-uncased-sentiment',
+        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
+        python: 'review.html',
+      },
+      {
+        id: 'toxic',
+        title: 'Comment Labels',
+        input: 'text',
+        task: 'sentiment-analysis',
+        model: 'Xenova/toxic-bert',
+        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
+        python: 'comment.html',
+      },
+      {
+        id: 'mask',
+        title: 'Text Mask',
+        input: 'text',
+        task: 'fill-mask',
+        model: 'Xenova/bert-base-cased',
+        examples: ['afimask'],
+        python: 'mask.html',
+      },
+    ],
+  },
+  {
+    title: 'Multimodal',
+    icon: 'fa-pen-nib',
+    pages: [
+      {
+        id: 'zeroshot',
+        title: 'Zero-Shot Model',
+        input: 'image-corpus',
+        task: 'zero-shot-image-classification',
+        model: 'Xenova/siglip-base-patch16-224',
+        python: 'zeroshot.html',
+      },
+      {
+        id: 'caption',
+        title: 'Image Caption',
+        input: 'image',
+        task: 'image-to-text',
+        model: 'Xenova/vit-gpt2-image-captioning',
+        python: 'caption.html',
+      },
+    ],
+  },
+];
+
+// Fill in the derived fields: the section number ('2.3'), the full title
+// ('2.3 Image Classification') and the complete Python link.
+SECTIONS.forEach((section, sectionIndex) => {
+  let count = 0;
+  for (const page of section.pages) {
+    if (page.numbered !== false) {
+      count += 1;
+      page.number = `${sectionIndex + 1}.${count}`;
+    }
+    page.label = page.number ? `${page.number} ${page.title}` : page.title;
+    page.kind ??= 'tool';
+    page.dtype ??= 'q8';
+    if (page.python) page.python = PYTHON + page.python;
+  }
+});
+
+export const PAGES = SECTIONS.flatMap((section) => section.pages);
+
+export const findPage = (id) => PAGES.find((page) => page.id === id);
