@@ -72,7 +72,16 @@ const run = async function (snap, timeoutMs, example) {
   // load the model and see whether the page starts a run by itself
   const t0 = performance.now();
   $('annotation-load').click();
-  if (!(await until(() => finished() || idle(), timeoutMs))) return 'timeout';
+  // a model that cannot be loaded leaves a message and the page as it began
+  const stuck = () =>
+    $('annotation-example').disabled && !$('annotation-load').disabled &&
+    !$('annotation-load').classList.contains('is-loading') &&
+    $('annotation-output').querySelector('.notification.is-danger') !== null;
+  if (!(await until(() => finished() || idle() || stuck(), timeoutMs))) return 'timeout';
+  if (stuck()) {
+    snap.errors.push($('annotation-output').innerText.trim());
+    return 'error';
+  }
   snap.loadSeconds = +((performance.now() - t0) / 1000).toFixed(1);
   await sleep(1500);
   snap.autoRun = finished() || !idle();

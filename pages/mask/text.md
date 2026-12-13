@@ -8,21 +8,18 @@ Learn More link above for a description of projects using this for research.
 ### References
 
 ```
-@article{DBLP:journals/corr/abs-1810-04805,
-  author    = {Jacob Devlin and
-               Ming{-}Wei Chang and
-               Kenton Lee and
-               Kristina Toutanova},
-  title     = {{BERT:} Pre-training of Deep Bidirectional Transformers for Language
-               Understanding},
-  journal   = {CoRR},
-  volume    = {abs/1810.04805},
-  year      = {2018},
-  url       = {http://arxiv.org/abs/1810.04805},
+@misc{warner2024modernbert,
+  title         = {Smarter, Better, Faster, Longer: A Modern Bidirectional
+                   Encoder for Fast, Memory Efficient, and Long Context
+                   Finetuning and Inference},
+  author        = {Benjamin Warner and Antoine Chaffin and Benjamin Clavi{\'e}
+                   and Orion Weller and Oskar Hallstr{\"o}m and Said
+                   Taghadouini and Alexis Gallagher and Raja Biswas and Faisal
+                   Ladhak and Tom Aarsen and Nathan Cooper and Griffin Adams
+                   and Jeremy Howard and Iacopo Poli},
+  year          = {2024},
+  eprint        = {2412.13663},
   archivePrefix = {arXiv},
-  eprint    = {1810.04805},
-  timestamp = {Tue, 30 Oct 2018 20:39:56 +0100},
-  biburl    = {https://dblp.org/rec/journals/corr/abs-1810-04805.bib},
-  bibsource = {dblp computer science bibliography, https://dblp.org}
+  primaryClass  = {cs.CL}
 }
 ```

@@ -12,10 +12,10 @@ export default textTool({
   parts: (words) =>
     words === null
       ? `No ${MASK} found in input.`
-      : words.map(({ token_str, score }) => [token_str, score]),
+      : words.map(({ token_str, score }) => [token_str.trim(), score]),
 
   columns: ['path', 'input', 'score', 'token_id', 'token', 'phrase'],
   rows: (item, words) =>
     (words ?? []).map(({ score, token, token_str, sequence }) =>
-      [item.name, item.text, score, token, token_str, sequence]),
+      [item.name, item.text, score, token, token_str.trim(), sequence]),
 });

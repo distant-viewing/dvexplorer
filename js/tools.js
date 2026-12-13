@@ -75,9 +75,11 @@ export const SECTIONS = [
         title: 'Image Classification',
         input: 'image',
         task: 'image-classification',
-        model: 'Xenova/resnet-50',
-        // in its smallest form it mistakes the uncropped shepherd for a dog
+        model: 'Xenova/convnextv2-tiny-22k-224',
+        // at half precision its answers on a graphics card are wrong, and
+        // its smallest form is less accurate
         dtype: 'fp16',
+        gpu: 'fp32',
         starter: 'shepherdCropped',
         python: 'classification.html',
       },
@@ -119,9 +121,11 @@ export const SECTIONS = [
         title: 'Image Segmentation',
         input: 'image',
         task: 'image-segmentation',
-        model: 'Xenova/segformer-b0-finetuned-ade-512-512',
-        // in its smallest form it loses much of the detail
+        model: 'Xenova/segformer-b2-finetuned-ade-512-512',
+        // its smallest form loses much of the detail, and at half precision
+        // on a graphics card some segments shift
         dtype: 'fp16',
+        gpu: 'fp32',
         starter: 'shepherd',
         python: 'segment.html',
       },
@@ -206,7 +210,12 @@ export const SECTIONS = [
         title: 'Text Mask',
         input: 'text',
         task: 'fill-mask',
-        model: 'Xenova/bert-base-cased',
+        model: 'answerdotai/ModernBERT-base',
+        // At half precision on a graphics card its answers are nonsense,
+        // and at full precision it is a 600 MB download. On the processor
+        // it takes under a tenth of a second for a sentence.
+        dtype: 'fp16',
+        gpu: false,
         starter: 'movieQuoteMasked',
         examples: ['afimask'],
         python: 'mask.html',

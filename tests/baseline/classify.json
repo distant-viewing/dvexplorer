@@ -5,13 +5,13 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.5,
+  "loadSeconds": 0.6,
   "autoRun": true,
-  "totalSeconds": 2,
+  "totalSeconds": 2.1,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
-    "textLength": 342,
-    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana (cropped) [link]\nPredicted Categories: golden retriever (31.15%); collie (19.27%); red wolf, maned wolf, Canis rufus, Canis niger (7.23%); dingo, warrigal, warragal, Canis dingo (4.75%); Shetland sheepdog, Shetland sheep dog, Shetland (3.89%)",
+    "textLength": 279,
+    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana (cropped) [link]\nPredicted Categories: golden retriever (40.86%); collie (33.73%); Border collie (4.70%); Shetland sheepdog, Shetland sheep dog, Shetland (1.56%); Leonberg (1.08%)",
     "elements": {
       "img": 1,
       "canvas": 0,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 599,
+      "size": 536,
       "lines": 6,
-      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.3114899694919586\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"collie\",\"0.19265447556972504\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"red wolf, maned wolf, Canis rufus, Canis niger\",\"0.07227148115634918\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"dingo, warrigal, warragal, Canis dingo\",\"0.047489456832408905\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Shetland sheepdog, Shetland sheep dog, Shetland\",\"0.03891146555542946\""
+      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.408597856760025\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"collie\",\"0.33732300996780396\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Border collie\",\"0.04695204645395279\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Shetland sheepdog, Shetland sheep dog, Shetland\",\"0.015648510307073593\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Leonberg\",\"0.010829677805304527\""
     }
   ]
 }
