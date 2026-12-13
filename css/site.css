@@ -1,10 +1,7 @@
 /*
-    These are the primary values defined in bulma that should be adjusted.
-    Can convert a hex to HSL using:
-
-        res <- plotwidgets::rgb2hsl(col2rgb("#fb4934"))
-        sprintf("%0.0fdeg %0.2f%% %0.2f%%", res[1], 100 * res[2], 100 * res[3])
-
+    The site's colours and fonts, set through the values that Bulma
+    (css/bulma.css) builds everything else from. Each colour is given as
+    hue (-h), saturation (-s) and lightness (-l).
 */
 :root {
   --bulma-primary-h: 6deg;
@@ -72,11 +69,6 @@ p {
   color: inherit !important;
 }
 
-.has-background-image {
-  background-image: url('../icon/camera-light.jpg') !important;
-  background-size: cover;
-}
-
 .is-code {
   font-family: var(--bulma-family-code);
 }
@@ -100,31 +92,6 @@ progress.is-warning {
   --bulma-progress-value-background-color: var(--bulma-warning);
 }
 
-.loader-image {
-  animation: spinAround 2000ms infinite linear;
-  border: 10px solid;
-  border-radius: var(--bulma-radius-rounded);
-  border-right-color: transparent;
-  border-top-color: transparent;
-  content: '';
-  height: 8em;
-  position: absolute;
-  width: 8em;
-  left: calc(50% - 4em);
-  top: 4em;
-}
-
-.loader-text {
-  position: absolute;
-  left: calc(50% - 3em);
-  top: 7em;
-  text-align: center;
-}
-
-.is-opacity {
-  opacity: 0.2;
-}
-
 /* Special Logic for the Models */
 
 .image-container {
@@ -132,48 +99,6 @@ progress.is-warning {
   margin-top: 30px;
   position: relative;
   text-align: center;
-}
-
-.image-container-depth {
-  width: 100%;
-  margin-top: 30px;
-  position: relative;
-  text-align: center;
-  display: grid;
-  margin: 0 auto;
-}
-
-.inner-image-depth {
-  position: relative;
-}
-
-.inner-image-img-depth {
-  max-height: 500px;
-  max-width: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  display: block;
-  margin: 0 auto;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.inner-image-img-depth-1 {
-  z-index: 1;
-}
-
-.inner-image-img-depth-2 {
-  z-index: 2;
-  opacity: 1;
-  transition: opacity 2s;
-}
-
-.inner-image-img-depth-2:hover {
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 2s;
 }
 
 .inner-image-img {
@@ -200,11 +125,7 @@ progress.is-warning {
   margin-top: -16px;
   margin-left: -2px;
   padding: 1px;
-}
-
-.video-out {
-  width: 100%;
-  margin-top: 20px;
+  white-space: nowrap;
 }
 
 .file-cta {
@@ -250,11 +171,6 @@ figure {
   margin: auto;
 }
 
-.inner-container-search img:hover {
-  transition-duration: 250ms;
-  opacity: 70%;
-}
-
 figure > img {
   object-fit: cover !important;
   height: 128px !important;
@@ -266,8 +182,7 @@ figcaption {
 }
 
 /* Properties for the audio tracking */
-#videoPlayer,
-#videoPlayer2 {
+#videoPlayer {
   width: 100%;
   height: auto;
   display: block;
@@ -362,52 +277,15 @@ figcaption {
   box-shadow: none;
 }
 
-.file-cta-custom {
-  border-style: solid;
-  border-color: black;
-  border-width: 1px;
-  background-color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    calc(var(--bulma-light-l))
-  ) !important;
-  box-shadow: none;
-  opacity: 1;
-  color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    var(--bulma-success-invert-l)
-  ) !important;
-}
-
-.file-cta-custom:hover {
-  background-color: hsl(
-    var(--bulma-success-h),
-    var(--bulma-success-s),
-    calc(var(--bulma-light-l) - 20%)
-  ) !important;
-}
-
 .btn-custom {
   border-style: solid;
   border-color: black;
   border-width: 1px;
 }
 
-.has-no-left-border {
-  border-left: 0px solid;
-}
-
 #annotation-output {
   overflow-y: auto;
   height: calc(100vh - 60px);
-}
-
-#upload-file {
-/*  border: 2px solid var(--bulma-loading-color);
-  border-radius: var(--bulma-radius-rounded);
-  border-right-color: transparent;
-  border-top-color: transparent;*/
 }
 
 .output-label {
@@ -449,12 +327,7 @@ figcaption {
   width: 1em;
 }
 
-.output-result-classify {
-  display: block;
-  font-size: 0.75em;
-}
-
-.output-result-segment {
+.output-result {
   display: block;
   font-size: 0.75em;
 }
@@ -472,30 +345,11 @@ figcaption {
   font-size: 1.25em;
 }
 
-.container-label {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  position: relative;
-  gap: 0.4rem;
-
-  width: 100%;
-
-  overflow: hidden;
-  cursor: pointer;
-
-  background-size: 100% 100%;
-  background-position: center;
-  background-repeat: no-repeat;
-  font-size: 18px;
-
-  margin: 0 auto;
-}
-
 .segment-canvas {
   position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 150ms;
   width: 100%;
   height: 100%;
   opacity: 0.6;
@@ -586,6 +440,16 @@ figcaption {
   flex-grow: 1;
 }
 
+.welcome-logo {
+  padding-bottom: 6px;
+  margin-bottom: 1.5em;
+  border-bottom: 4px solid black;
+}
+
+.welcome-logo img {
+  height: 160px;
+}
+
 .photo-row {
   padding-top: 0.2em;
   padding: 0.2em;
@@ -621,4 +485,233 @@ figcaption {
   margin: 2px;
   border: 1px solid black;
   cursor: pointer;
+}
+
+/* depth map drawn over its image; it fades out while the pointer is on it */
+.depth-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  transition: opacity 2s;
+}
+
+.depth-overlay:hover {
+  opacity: 0;
+}
+
+.segment-status {
+  min-height: 1.5em;
+  text-align: center !important;
+}
+
+.palette-grid-item.is-selected {
+  outline: 3px solid black;
+  outline-offset: 1px;
+}
+
+.palette-label {
+  font-size: 1.3em;
+  font-weight: bold;
+  text-align: center !important;
+}
+
+.find-options {
+  font-size: 0.85em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.find-options label {
+  flex-shrink: 0;
+}
+
+#find-phrases {
+  flex: 1 1 12em;
+}
+
+#find-threshold {
+  width: 5em;
+}
+
+.score-slider {
+  font-size: 0.85em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 24px;
+}
+
+.score-slider label {
+  white-space: nowrap;
+}
+
+.score-slider input {
+  flex: 1;
+}
+
+.embed-views {
+  margin: 16px 0 8px;
+}
+
+.embed-map {
+  position: relative;
+  width: min(100% - 48px, 100vh - 190px);
+  aspect-ratio: 1;
+  margin: 12px auto 24px;
+}
+
+.embed-map img {
+  position: absolute;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: transform 120ms, opacity 300ms;
+}
+
+.embed-map img:hover {
+  transform: scale(2.5);
+  z-index: 200 !important;
+  opacity: 1 !important;
+  box-shadow: 0 0 6px rgb(0 0 0 / 50%);
+}
+
+/* a list of labels, each with a bar for its score */
+.score-bars {
+  max-width: 34em;
+  margin-top: 2px;
+}
+
+.score-line {
+  display: grid;
+  grid-template-columns: minmax(0, 13em) minmax(3em, 1fr) 4.5em;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.score-label {
+  overflow-wrap: anywhere;
+}
+
+.score-number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-bar {
+  display: block;
+  height: 0.7em;
+  background-color: hsl(0deg 0% 91%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.score-bar > span {
+  display: block;
+  height: 100%;
+  background-color: var(--bulma-success);
+}
+
+figcaption .score-bar {
+  height: 4px;
+  margin: 2px 14px 0;
+}
+
+.score-line.is-picked {
+  background-color: hsl(0deg 0% 93%);
+}
+
+/* the things found in an image, listed under it */
+.found-list {
+  font-size: 0.8em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  margin: 4px 0;
+}
+
+.found-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid hsl(0deg 0% 80%);
+  border-radius: 10px;
+  cursor: default;
+}
+
+.found-item.is-picked {
+  background-color: hsl(0deg 0% 90%);
+}
+
+.found-swatch {
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+}
+
+.bounding-box.is-dimmed {
+  opacity: 0.15;
+}
+
+/* a strip under the player showing what was found along a recording */
+.timeline {
+  --played: 0%;
+  margin: 10px 0 4px;
+  font-size: 0.75em;
+}
+
+.timeline-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.timeline-name {
+  flex: 0 0 7.5em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.timeline-track {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  background-color: hsl(0deg 0% 93%);
+}
+
+.timeline-part {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 1px;
+  box-shadow: inset -1px 0 0 white;
+}
+
+.timeline-part:hover {
+  filter: brightness(0.85);
+}
+
+/* how far the recording has played */
+.timeline-track::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: var(--played);
+  width: 2px;
+  background-color: black;
+  pointer-events: none;
+}
+
+.seek.is-spoken {
+  background-color: hsl(var(--bulma-warning-h), var(--bulma-warning-s), 80%);
 }

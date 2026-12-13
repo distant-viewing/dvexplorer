@@ -1,0 +1,35 @@
+{
+  "page": "classify",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 0.6,
+  "autoRun": true,
+  "totalSeconds": 2.1,
+  "timeLabel": "Finished in 0.1 seconds.",
+  "output": {
+    "textLength": 264,
+    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana (cropped) [link]\nPredicted Categories\ngolden retriever\n40.86%\ncollie\n33.73%\nBorder collie\n4.70%\nShetland sheepdog, Shetland sheep dog, Shetland\n1.56%\nLeonberg\n1.08%",
+    "elements": {
+      "img": 1,
+      "canvas": 0,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 536,
+      "lines": 6,
+      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.408597856760025\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"collie\",\"0.33732300996780396\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Border collie\",\"0.04695204645395279\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Shetland sheepdog, Shetland sheep dog, Shetland\",\"0.015648510307073593\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Leonberg\",\"0.010829677805304527\""
+    }
+  ]
+}

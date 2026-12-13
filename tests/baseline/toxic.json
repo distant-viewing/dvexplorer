@@ -1,0 +1,35 @@
+{
+  "page": "toxic",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 0.5,
+  "autoRun": true,
+  "totalSeconds": 2,
+  "timeLabel": "Finished in 0.0 seconds.",
+  "output": {
+    "textLength": 128,
+    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Labels\ntoxic\n89.16%\nobscene\n76.38%\ninsult\n3.29%\nsevere_toxic\n1.34%\nthreat\n0.19%",
+    "elements": {
+      "img": 0,
+      "canvas": 0,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 1,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 488,
+      "lines": 6,
+      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8916224837303162\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7638362646102905\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.03289904072880745\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.01342825498431921\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"threat\",\"0.0018748617731034756\""
+    }
+  ]
+}

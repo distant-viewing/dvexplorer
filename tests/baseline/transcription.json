@@ -1,0 +1,36 @@
+{
+  "page": "transcription",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 1.3,
+  "autoRun": false,
+  "example": "Black Journal: Interview with Angela Davis 1972",
+  "totalSeconds": 8.6,
+  "timeLabel": "Finished in 5.7 seconds.",
+  "output": {
+    "textLength": 1049,
+    "textHead": "And Angela, in terms of the sisters and brothers who have worked for your freedom, could you put in context how the activities of those people actually ended up in your being vindicated of those charges? Well, there have been all kinds of activities over the last 22 months. But perhaps I can give one very concrete example of the way in which the involvement of large masses of people, and particularly black people, had a direct impact. on the case itself. A couple of months ago, there was a decision from the California Supreme Court abolishing the death penalty. That meant at that time that we were able to make a motion for bail. There were felony defendants all over the state of California who also made motions for bail. But as it turned out, I was the only one who was immediately released. And I suppose you know that afterwards the Supreme Court modified its original decision and stated that cases that had been capital offenses, that were capital offenses before the abolition of the death penalty would continue to remain unbailable.",
+    "elements": {
+      "img": 0,
+      "canvas": 0,
+      "svg": 0,
+      "video": 1,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": "Select language:\nEnglish\nAfrikaans\nAlbanian\nAmharic\nArabic\nArmenian\nAssamese\nAzerbaijani\nBashkir\nBasque\nBelarusian\nBengali\nBosnian\nBreton\nBulgarian\nCatalan / Valencian\nChinese\nCroatian\nCzech\nDanish\nDutch / Flemish\nEstonian\nFaroese\nFinnish\nFrench\nGalician\nGeorgian\nGerman\nGreek\nGujarati\nHaitian Creole / Haitian\nHausa\nHawaiian\nHebrew\nHindi\nHungarian\nIcelandic\nIndonesian\nItalian\nJapanese\nJavanese\nKannada\nKazakh\nKhmer\nKorean\nLao\nLatin\nLatvian\nLingala\nLithuanian\nLuxembourgish / Letzeburgesch\nMacedonian\nMalagasy\nMalay\nMalayalam\nMaltese\nMaori\nMarathi\nMongolian\nMyanmar / Burmese\nNepali\nNorwegian\nNynorsk\nOccitan\nPashto / Pushto\nPersian\nPolish\nPortuguese\nPunjabi / Panjabi\nRomanian / Moldavian / Moldovan\nRussian\nSanskrit\nSerbian\nShona\nSindhi\nSinhala / Sinhalese\nSlovak\nSlovenian\nSomali\nSpanish / Castilian\nSundanese\nSwahili\nSwedish\nTagalog\nTajik\nTamil\nTatar\nTelugu\nThai\nTibetan\nTurkish\nTurkmen\nUkrainian\nUrdu\nUzbek\nVietnamese\nWelsh\nYiddish\nYoruba"
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 8838,
+      "lines": 185,
+      "head": "path,text,start,end\n\"video/blackjournal.mp4\",\"And\",\"0\",\"0\"\n\"video/blackjournal.mp4\",\"Angela,\",\"0\",\"0.18\"\n\"video/blackjournal.mp4\",\"in\",\"0.18\",\"0.36\"\n\"video/blackjournal.mp4\",\"terms\",\"0.36\",\"0.56\"\n\"video/blackjournal.mp4\",\"of\",\"0.56\",\"0.8\"\n\"video/blackjournal.mp4\",\"the\",\"0.8\",\"0.96\"\n\"video/blackjournal.mp4\",\"sisters\",\"0.96\",\"1.22\"\n\"video/blackjournal.mp4\",\"and\",\"1.22\",\"1.42\"\n\"video/blackjournal.mp4\",\"brothers\",\"1.42\",\"1.62\"\n\"video/blackjournal.mp4\",\"who\",\"1.62\",\"1.8\"\n\"video/blackjournal.mp4\",\"have\",\"1.8\",\"2\"\n\"video/blackjournal.mp4\",\"worked\",\"2\",\"2.22\"\n\"video/blackjournal.mp4\",\"for\",\"2.22\",\"3.1"
+    }
+  ]
+}

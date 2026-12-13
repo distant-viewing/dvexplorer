@@ -1,0 +1,34 @@
+{
+  "page": "shotboundary",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.zip"
+  ],
+  "loadSeconds": 0,
+  "autoRun": false,
+  "example": "Steamboat Willie 1928",
+  "totalSeconds": 13,
+  "timeLabel": "Finished in 11.4 seconds.",
+  "output": {
+    "textLength": 70,
+    "textHead": "Total Shots: 2\nAverage Length: 14.01 seconds\n00:00:00.000\n00:00:04.733",
+    "elements": {
+      "img": 2,
+      "canvas": 0,
+      "svg": 0,
+      "video": 1,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "application/zip",
+      "size": 378537
+    }
+  ]
+}
