@@ -1,11 +1,27 @@
 import { imageCard, colour, maskCanvas, boxFrame } from '../app/views.js';
 import { masksArchive } from '../app/download.js';
+import { packMask, unpackMask } from '../app/stored.js';
 
 const COLUMNS = ['path', 'label', 'score', 'xmin', 'ymin', 'xmax', 'ymax', 'proportion'];
 
 let phrases = null;     // the text box under the buttons
 let threshold = null;   // the lowest score box beside it
-let model = null;       // kept from the latest run, for clicks on an image
+let page = null;        // the page's context, for clicks on an image
+
+// What is looked for in each example when its results are stored, so that
+// the example can be shown before the models are loaded.
+const PRESETS = {
+  starter: 'horse, person, dog',
+  met: 'person, hat, table',
+  usda: 'fruit, leaf, stem',
+  fsaowi: 'person, tree, building',
+  'women-still': 'person, face',
+  documerica: 'person, boat, car',
+  imagenet: 'person, bottle, phone',
+  mscoco: 'person, horse, umbrella',
+};
+
+const lowest = () => Math.min(Math.max(parseFloat(threshold.value) || 0.3, 0.05), 0.95);
 
 // what to look for: the parts of the text box between commas
 const wanted = () =>
@@ -52,7 +68,9 @@ const draw = function (card, { label, score, box, mask }, rgb) {
 };
 
 export default {
-  setup({ options, rerun }) {
+  setup(context) {
+    const { options, rerun } = context;
+    page = context;
     options.innerHTML = `
       <div class="find-options">
         <label for="find-phrases">Look for:</label>
@@ -66,10 +84,8 @@ export default {
     phrases = options.querySelector('#find-phrases');
     threshold = options.querySelector('#find-threshold');
 
-    // search the images of the latest run again, once there has been one
-    const search = () => {
-      if (model) rerun();
-    };
+    // search the images of the latest run again
+    const search = () => rerun();
     options.querySelector('button').addEventListener('click', search);
     for (const input of [phrases, threshold]) {
       input.addEventListener('keydown', (event) => {
@@ -90,10 +106,8 @@ export default {
   // The result is [{ label, score, box, mask, proportion }]: one entry for
   // everything found, with the phrase that found it as its label, and one
   // for every click on the image afterwards.
-  async annotate(item, loaded) {
-    model = loaded;
-    const lowest = Math.min(Math.max(parseFloat(threshold.value) || 0.3, 0.05), 0.95);
-    const found = await model.run(item.url, { phrases: wanted(), threshold: lowest });
+  async annotate(item, model) {
+    const found = await model.run(item.url, { phrases: wanted(), threshold: lowest() });
     return found.map((entry) => ({ ...entry, proportion: measure(entry.mask).proportion }));
   },
 
@@ -128,6 +142,10 @@ export default {
     card.frame.classList.add('is-clickable');
     card.frame.addEventListener('click', async (event) => {
       if (busy) return;
+      if (!page.model) {
+        page.askForModel();
+        return;
+      }
       busy = true;
       const area = card.frame.getBoundingClientRect();
       const point = [
@@ -135,7 +153,7 @@ export default {
         (event.clientY - area.top) / area.height,
       ];
       try {
-        const { score, mask } = await model.run(item.url, { point });
+        const { score, mask } = await page.model.run(item.url, { point });
         clicks += 1;
         const entry = { label: `click ${clicks}`, score, mask, ...measure(mask) };
         found.push(entry);
@@ -147,6 +165,16 @@ export default {
       }
     });
   },
+
+  // what is looked for and the lowest score, as 'horse, dog|0.3'
+  variant: () => `${wanted().join(', ')}|${lowest()}`,
+  setVariant(variant) {
+    [phrases.value, threshold.value] = variant.split('|');
+  },
+  variants: (key) => [`${PRESETS[key.replace(/-(short|long)$/, '')] ?? PRESETS.starter}|0.3`],
+
+  pack: (found) => found.map((entry) => ({ ...entry, mask: packMask(entry.mask) })),
+  unpack: (found) => found.map((entry) => ({ ...entry, mask: unpackMask(entry.mask) })),
 
   // the table of what was found and the outline of each thing
   download: (results) => masksArchive(

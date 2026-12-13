@@ -2,7 +2,8 @@
 
 Serves the repository at http://127.0.0.1:8766/dvexplorer/ (the site expects
 to live under /dvexplorer) and accepts snapshots posted by tests/snapshot.js,
-which it writes to tests/baseline/<page>.json.
+which it writes to tests/baseline/<page>.json, and the results of examples
+posted by tests/store.js, which it writes to stored/<tool>/<key>.json.
 
 Usage: python3 tests/serve.py [port]
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "/dvexplorer"
 BASELINE = ROOT / "tests" / "baseline"
+STORED = ROOT / "stored"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -63,19 +65,27 @@ class Handler(SimpleHTTPRequestHandler):
         return True
 
     def do_POST(self):
-        match = re.fullmatch(PREFIX + r"/__snapshot/([a-z]+)", self.path)
-        if match is None:
+        snapshot = re.fullmatch(PREFIX + r"/__snapshot/([a-z-]+)", self.path)
+        stored = re.fullmatch(PREFIX + r"/__stored/([a-z]+)/([a-z-]+)", self.path)
+        if snapshot is None and stored is None:
             self.send_error(404)
             return
         length = int(self.headers.get("Content-Length", 0))
+        body = self.rfile.read(length)
         try:
-            data = json.loads(self.rfile.read(length))
+            data = json.loads(body)
         except ValueError:
             self.send_error(400, "body is not JSON")
             return
-        BASELINE.mkdir(parents=True, exist_ok=True)
-        target = BASELINE / f"{match.group(1)}.json"
-        target.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        if snapshot:
+            target = BASELINE / f"{snapshot.group(1)}.json"
+            text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
+        else:
+            # results for an example, kept as they were sent (see tests/store.js)
+            target = STORED / stored.group(1) / f"{stored.group(2)}.json"
+            text = body.decode("utf-8") + "\n"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(text, encoding="utf-8")
         self.send_response(204)
         self.end_headers()
 

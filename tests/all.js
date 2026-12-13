@@ -26,7 +26,8 @@ export async function run(ids = TOOLS, { processor = false } = {}) {
     const frame = document.createElement('iframe');
     frame.style.cssText =
       'position:fixed;left:0;top:0;width:1200px;height:800px;opacity:0.01;pointer-events:none';
-    frame.src = `/dvexplorer/pages/${id}/${processor ? '?processor' : ''}`;
+    // ?live: show what the model gives, not the results kept in stored/
+    frame.src = `/dvexplorer/pages/${id}/?live${processor ? '&processor' : ''}`;
     document.body.append(frame);
     await new Promise((resolve) => frame.addEventListener('load', resolve));
     await wait(800);
@@ -42,7 +43,7 @@ export async function run(ids = TOOLS, { processor = false } = {}) {
     await wait(500);
     all[id] = page.__snap
       ? [page.__snap.status, ...page.__snap.errors,
-          page.document.getElementById('model-device').textContent.trim(),
+          page.document.getElementById('model-device')?.textContent.trim(),
           page.document.getElementById('time-label').textContent].filter(Boolean).join(' | ')
       : 'did not start';
     frame.remove();

@@ -140,8 +140,18 @@ export const twoViews = function (output, results, { name, hint, mapHint, onChoo
   return { list, open };
 };
 
+// images that come with their embeddings need no model
+export const allStored = (items) => items.every((item) => item.precomputed);
+
+// an embedding as a plain list of numbers, for stored/, and back
+export const packEmbedding = (vector) => [...vector];
+export const unpackEmbedding = (numbers) => Float32Array.from(numbers);
+
 export default {
   annotate: embedImage,
+  ready: allStored,
+  pack: packEmbedding,
+  unpack: unpackEmbedding,
 
   // Two views of the images. The first orders them by how alike they are
   // to one of them; clicking the number under another image orders them by

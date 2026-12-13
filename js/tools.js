@@ -24,6 +24,8 @@
 //            set such as 'met/long'
 //   precomputed  true when the tool can reuse results stored in a .json
 //            file that comes with an example or is uploaded with the images
+//   stored   'all' when results for the long example sets are kept in
+//            stored/ as well as those for the short ones (js/app/stored.js)
 //   examples restricts the example list to these keys of info/examples.json
 //   python   page of the Python tutorial linked from the 'Python' tag
 
@@ -81,6 +83,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherdCropped',
+        stored: 'all',
         python: 'classification.html',
       },
       {
@@ -96,6 +99,7 @@ export const SECTIONS = [
         // which of them are shown
         options: { threshold: 0.05 },
         starter: 'shepherd',
+        stored: 'all',
         python: 'object.html',
       },
       {
@@ -108,6 +112,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         options: { threshold: 0.05 },
         starter: 'shepherd',
+        stored: 'all',
       },
       {
         id: 'depth',

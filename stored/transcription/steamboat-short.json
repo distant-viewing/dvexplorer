@@ -1,0 +1,1 @@
+{"model":"onnx-community/whisper-small_timestamped","items":["video/steamboat.mp4"],"variants":{"en":[{"chunks":[{"text":" I'm","timestamp":[0,11.66]},{"text":" going","timestamp":[11.66,28]},{"text":" to","timestamp":[28,28]},{"text":" kill","timestamp":[28,28]},{"text":" you.","timestamp":[28,28]}]}]}}

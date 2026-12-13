@@ -4,7 +4,10 @@
 //
 //   (await import('/dvexplorer/tests/snapshot.js')).start()
 //
-// It loads the model, waits for the starter example (or, if the page has no
+//
+// The page must have been opened with ?live in its address, so that it
+// shows what the model gives and not the results kept in stored/. The script
+// loads the model, waits for the starter example (or, if the page has no
 // starter, runs an example from the list: the first, or the one at the index
 // given as start({ example: 2 })), clicks Download Output
 // with the file save intercepted, and posts a summary to the server, which
@@ -71,20 +74,22 @@ const run = async function (snap, timeoutMs, example) {
   };
 
   const finished = () => $('time-label').textContent.includes('Finished');
-  const idle = () => !$('annotation-example').disabled;
+  const idle = () => !$('annotation-example').classList.contains('is-loading');
 
-  // load the model and see whether the page starts a run by itself
+  // Load the model (pages without one have no button for it) and see
+  // whether the page starts a run by itself.
   const t0 = performance.now();
-  $('annotation-load').click();
-  // a model that cannot be loaded leaves a message and the page as it began
-  const stuck = () =>
-    $('annotation-example').disabled && !$('annotation-load').disabled &&
-    !$('annotation-load').classList.contains('is-loading') &&
-    $('annotation-output').querySelector('.notification.is-danger') !== null;
-  if (!(await until(() => finished() || idle() || stuck(), timeoutMs))) return 'timeout';
-  if (stuck()) {
-    snap.errors.push($('annotation-output').innerText.trim());
-    return 'error';
+  const load = $('annotation-load');
+  if (load) {
+    load.click();
+    const loaded = () => load.disabled && !load.classList.contains('is-loading');
+    // a model that cannot be loaded leaves a message and the button as it was
+    const stuck = () => !load.disabled && !load.classList.contains('is-loading');
+    if (!(await until(() => loaded() || stuck(), timeoutMs))) return 'timeout';
+    if (stuck()) {
+      snap.errors.push($('annotation-hint').innerText.trim());
+      return 'error';
+    }
   }
   snap.loadSeconds = +((performance.now() - t0) / 1000).toFixed(1);
   await sleep(1500);

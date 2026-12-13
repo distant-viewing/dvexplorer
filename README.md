@@ -31,6 +31,7 @@ the page is reloaded.
 | `js/extern/` | The two libraries the site uses, kept as files (see its README) |
 | `pages/<id>/` | The words on each page, as Markdown (see `pages/README.md`) |
 | `info/examples.json` | The example collections offered by the Load Example button |
+| `stored/<id>/` | Results for the examples, worked out ahead of time so that a page can show them before its model is loaded |
 | `img/`, `video/`, `text/`, `data/` | The examples themselves, and the colour lists of the Color page |
 | `css/site.css` | The site's own styles, on top of Bulma (`css/bulma.css`) |
 | `tests/` | The page tests |
@@ -61,8 +62,8 @@ card), and compare the results with each other and with what the model
 should give. If they disagree, set `gpu: 'fp32'`, or `dtype: 'fp16'`, as
 several entries already do, and say why in a comment.
 
-Then update the references in the page's `text.md` and its test baseline
-(below).
+Then update the references in the page's `text.md`, its test baseline and
+its stored results (both below).
 
 ## Adding a tool
 
@@ -77,9 +78,10 @@ Then update the references in the page's `text.md` and its test baseline
 
 ## Testing
 
-`tests/snapshot.js` loads a page's model, runs its starting example (or an
-example from the list), presses Download Output and writes a summary of what
-came out to `tests/baseline/<id>.json`. `git diff tests/baseline` then shows
+`tests/snapshot.js` opens a page with `?live` (so that it shows what the
+model gives, not the stored results), loads its model, runs its starting
+example (or an example from the list), presses Download Output and writes a
+summary of what came out to `tests/baseline/<id>.json`. `git diff tests/baseline` then shows
 what a change did to the results. Times differ from run to run; anything
 else that changes should be a change that was meant.
 
@@ -95,6 +97,28 @@ await run(undefined, { processor: true });    // without the graphics card
 
 A run on the processor gives slightly different numbers, so look at its
 results and then put the baselines back with `git checkout tests/baseline`.
+
+## Stored results
+
+A page shows its examples, and lets their output be downloaded, before the
+model is loaded. It does so from files in `stored/<id>/`, one for each
+example, which hold what the model gave when they were made.
+`js/app/stored.js` describes the files and says which examples have one: the
+long image sets only for the tools marked `stored: 'all'` in `js/tools.js`,
+as for the others (depth maps, outlines, captions) the files would be very
+large.
+
+**After changing a model, make them again**, or the examples will go on
+showing the old model's results. With the site served by `tests/serve.py`,
+from the browser console:
+
+```
+const { store } = await import('/dvexplorer/tests/store.js');
+await store();                 // every page; takes a while
+await store(['classify']);     // some of them
+```
+
+Adding `?live` to a page's address makes it ignore the stored results.
 
 ## Updating the libraries
 

@@ -1,0 +1,1 @@
+{"model":"distant-viewing/yolo26l-heads-ONNX","items":["img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png"],"variants":{"":[[{"label":"head","score":0.851074,"box":{"xmin":0.566649,"ymin":0.0725586,"xmax":0.713434,"ymax":0.178027}},{"label":"head","score":0.677246,"box":{"xmin":0.269191,"ymin":0.278711,"xmax":0.314834,"ymax":0.311914}}]]}}
