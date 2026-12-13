@@ -75,6 +75,8 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-classification',
         model: 'Xenova/resnet-50',
+        // in its smallest form it mistakes the uncropped shepherd for a dog
+        dtype: 'fp16',
         starter: 'shepherdCropped',
         python: 'classification.html',
       },
@@ -117,6 +119,8 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-segmentation',
         model: 'Xenova/segformer-b0-finetuned-ade-512-512',
+        // in its smallest form it loses much of the detail
+        dtype: 'fp16',
         starter: 'shepherd',
         python: 'segment.html',
       },
