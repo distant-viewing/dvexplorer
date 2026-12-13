@@ -38,6 +38,25 @@ export const INPUT_TYPES = {
     url: false,
     video: true,
   },
+  video: {
+    files: ['video/'],
+    accept: 'video/*',
+    multiple: false,
+    uploadLabel: 'Upload video file…',
+    instructions: 'Select a video file to upload.',
+    url: false,
+    video: false,
+  },
+  // a recording with sound, as a video or audio file
+  audiovideo: {
+    files: ['video/', 'audio/'],
+    accept: 'video/*,audio/*',
+    multiple: false,
+    uploadLabel: 'Upload video or audio file…',
+    instructions: 'Select a video or audio file to upload.',
+    url: false,
+    video: false,
+  },
   // a text file, of which every line is one input
   text: {
     lines: true,
@@ -135,7 +154,7 @@ export async function itemsFromFiles(files, { input, precomputed = false }) {
   }
 
   const items = files
-    .filter((file) => file.type.startsWith(type.files))
+    .filter((file) => [type.files].flat().some((prefix) => file.type.startsWith(prefix)))
     .map((file) => ({ url: URL.createObjectURL(file), name: file.name, temporary: true }));
 
   if (precomputed) {
@@ -171,7 +190,7 @@ export const formatTime = function (seconds) {
     `.${pad((seconds % 1) * 1000, 3)}`;
 };
 
-const once = (target, event) =>
+export const once = (target, event) =>
   new Promise((resolve) => target.addEventListener(event, resolve, { once: true }));
 
 // One image item for every `interval` seconds of a video file.

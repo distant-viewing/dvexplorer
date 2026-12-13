@@ -29,7 +29,38 @@ class Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             return
         self.path = self.path[len(PREFIX):]
-        super().do_GET()
+        if not self.send_range():
+            super().do_GET()
+
+    def send_range(self):
+        """Answer a request for part of a file, which browsers need in order
+        to move around in a video. Returns False if this is no such request."""
+        match = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
+        path = Path(self.translate_path(self.path))
+        if match is None or not path.is_file():
+            return False
+        size = path.stat().st_size
+        first, last = match.groups()
+        if first == "":                       # the last N bytes
+            start, end = max(0, size - int(last or 0)), size - 1
+        else:
+            start, end = int(first), min(int(last or size - 1), size - 1)
+        if start > end:
+            self.send_error(416)
+            return True
+        self.send_response(206)
+        self.send_header("Content-Type", self.guess_type(str(path)))
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.end_headers()
+        with path.open("rb") as file:
+            file.seek(start)
+            try:
+                self.wfile.write(file.read(end - start + 1))
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+        return True
 
     def do_POST(self):
         match = re.fullmatch(PREFIX + r"/__snapshot/([a-z]+)", self.path)

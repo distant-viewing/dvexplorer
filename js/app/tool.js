@@ -21,8 +21,11 @@
 //
 //   setup(context)        called once when the page opens
 //   begin(context)        called at the start of every run (may be async)
-//   annotate(item, model)   compute the result (default: run the model on
-//                         the item's text or url with the tool's `options`)
+//   annotate(item, model, { slot, progress })   compute the result (default:
+//                         run the model on the item's text or url with the
+//                         tool's `options`). `slot` is what place() returned
+//                         and progress(fraction) reports how far along a
+//                         long computation is, from 0 to 1
 //   download(results)     build the download instead of a CSV; returns
 //                         { name, type, content }
 //
@@ -102,9 +105,9 @@ export async function startTool(tool) {
 
   // ---- running ----------------------------------------------------------
 
-  const annotate = (item) =>
+  const annotate = (item, extras) =>
     impl.annotate
-      ? impl.annotate(item, model)
+      ? impl.annotate(item, model, extras)
       : model.run(item.text ?? item.url, tool.options);
 
   const context = {
@@ -135,9 +138,21 @@ export async function startTool(tool) {
     const slots = impl.place ? items.map((item) => impl.place(item, output)) : [];
     const failed = [];
 
+    // done: how many inputs are finished, counting part of the current one
+    const report = function (done) {
+      $('file-progress-run').value = (100 * done) / items.length;
+      if (done <= 0) return;
+      const remaining = (seconds() / done) * (items.length - done);
+      timeLabel.innerHTML =
+        `Estimated time remaining: <strong>${remaining.toFixed(1)}</strong> seconds.`;
+    };
+
     for (const [index, item] of items.entries()) {
       try {
-        const result = await annotate(item);
+        const result = await annotate(item, {
+          slot: slots[index],
+          progress: (fraction) => report(index + fraction),
+        });
         if (impl.show) await impl.show(slots[index], result, item);
         results.push({ item, result });
       } catch (error) {
@@ -149,11 +164,7 @@ export async function startTool(tool) {
         }
       }
 
-      const done = index + 1;
-      $('file-progress-run').value = (100 * done) / items.length;
-      const remaining = (seconds() / done) * (items.length - done);
-      timeLabel.innerHTML =
-        `Estimated time remaining: <strong>${remaining.toFixed(1)}</strong> seconds.`;
+      report(index + 1);
     }
 
     if (impl.finish) {

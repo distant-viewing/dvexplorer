@@ -5,10 +5,10 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.4,
+  "loadSeconds": 2.6,
   "autoRun": false,
   "example": "Black Journal: Interview with Angela Davis 1972",
-  "totalSeconds": 12.7,
+  "totalSeconds": 14.9,
   "timeLabel": "Finished in 10.8 seconds.",
   "output": {
     "textLength": 1032,
@@ -28,15 +28,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 9833,
+      "size": 8741,
       "lines": 183,
-      "head": "path,text,start,end\n\"../../video/blackjournal.mp4\",\"In\",\"0\",\"0.34\"\n\"../../video/blackjournal.mp4\",\"terms\",\"0.34\",\"0.54\"\n\"../../video/blackjournal.mp4\",\"of\",\"0.54\",\"0.78\"\n\"../../video/blackjournal.mp4\",\"the\",\"0.78\",\"0.94\"\n\"../../video/blackjournal.mp4\",\"sisters\",\"0.94\",\"1.24\"\n\"../../video/blackjournal.mp4\",\"and\",\"1.24\",\"1.44\"\n\"../../video/blackjournal.mp4\",\"brothers\",\"1.44\",\"1.62\"\n\"../../video/blackjournal.mp4\",\"who\",\"1.62\",\"1.82\"\n\"../../video/blackjournal.mp4\",\"have\",\"1.82\",\"1.98\"\n\"../../video/blackjournal.mp4\",\"worked\",\"1.98\",\"2.24\"\n\"../../video/blackjournal.mp4\",\"for\",\"2.24\",\"3.16\"\n\"../../vi"
-    },
-    {
-      "type": "text/csv;charset=utf-8",
-      "size": 9833,
-      "lines": 183,
-      "head": "path,text,start,end\n\"../../video/blackjournal.mp4\",\"In\",\"0\",\"0.34\"\n\"../../video/blackjournal.mp4\",\"terms\",\"0.34\",\"0.54\"\n\"../../video/blackjournal.mp4\",\"of\",\"0.54\",\"0.78\"\n\"../../video/blackjournal.mp4\",\"the\",\"0.78\",\"0.94\"\n\"../../video/blackjournal.mp4\",\"sisters\",\"0.94\",\"1.24\"\n\"../../video/blackjournal.mp4\",\"and\",\"1.24\",\"1.44\"\n\"../../video/blackjournal.mp4\",\"brothers\",\"1.44\",\"1.62\"\n\"../../video/blackjournal.mp4\",\"who\",\"1.62\",\"1.82\"\n\"../../video/blackjournal.mp4\",\"have\",\"1.82\",\"1.98\"\n\"../../video/blackjournal.mp4\",\"worked\",\"1.98\",\"2.24\"\n\"../../video/blackjournal.mp4\",\"for\",\"2.24\",\"3.16\"\n\"../../vi"
+      "head": "path,text,start,end\n\"video/blackjournal.mp4\",\"In\",\"0\",\"0.34\"\n\"video/blackjournal.mp4\",\"terms\",\"0.34\",\"0.54\"\n\"video/blackjournal.mp4\",\"of\",\"0.54\",\"0.78\"\n\"video/blackjournal.mp4\",\"the\",\"0.78\",\"0.94\"\n\"video/blackjournal.mp4\",\"sisters\",\"0.94\",\"1.24\"\n\"video/blackjournal.mp4\",\"and\",\"1.24\",\"1.44\"\n\"video/blackjournal.mp4\",\"brothers\",\"1.44\",\"1.62\"\n\"video/blackjournal.mp4\",\"who\",\"1.62\",\"1.82\"\n\"video/blackjournal.mp4\",\"have\",\"1.82\",\"1.98\"\n\"video/blackjournal.mp4\",\"worked\",\"1.98\",\"2.24\"\n\"video/blackjournal.mp4\",\"for\",\"2.24\",\"3.16\"\n\"video/blackjournal.mp4\",\"your\",\"3.16\",\"3.34\"\n\"video/blackjournal.mp4\",\"fre"
     }
   ]
 }

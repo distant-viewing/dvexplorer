@@ -123,6 +123,7 @@ export const SECTIONS = [
         id: 'diarization',
         title: 'Diarization',
         input: 'audiovideo',
+        engine: 'diarization',
         model: 'onnx-community/pyannote-segmentation-3.0',
         python: 'diarization.html',
       },
