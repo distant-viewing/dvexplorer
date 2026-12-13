@@ -4,7 +4,11 @@ other: the first draws a box around everything that matches each phrase, and
 the second fills in the exact outline of the thing inside each box. Nothing
 has to come from a fixed list of classes, so you can ask for a "cowboy hat" or
 a "traffic light" as easily as for a "person". You can also click anywhere on
-an image to outline whatever is at that spot. The model will sometimes find
+an image to outline whatever is at that spot. Everything found is listed
+under the image, and pointing at an entry of the list picks it out in the
+image. Downloading the results will provide a zip file with the table of what
+was found and each outline as its own image, white inside and black outside.
+The model will sometimes find
 things that are not there, most often when nothing in the image matches the
 phrase; raising the lowest score removes the weaker matches. These are large
 models: on a computer where they cannot use the graphics card, expect to wait

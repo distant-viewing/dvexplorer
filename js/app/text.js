@@ -1,8 +1,8 @@
 // What the text tools share: a box for typing an input, each input shown as
-// a paragraph with its result underneath, and the result written as a list
-// of labels with percentages.
+// a paragraph with its result underneath, and the result drawn as a list
+// of labels with a bar for each score.
 
-import { escapeHtml } from './site.js';
+import { scoreBars } from './views.js';
 
 // `heading` introduces the result ('Predicted Sentiment'). `parts(result)`
 // returns the [label, score] pairs to list, or a message to show instead.
@@ -41,12 +41,14 @@ export const textTool = ({ heading, parts, columns, rows, annotate }) => ({
 
   show(slot, result) {
     const found = parts(result);
-    const list = typeof found === 'string'
-      ? escapeHtml(found)
-      : found.map(([label, score]) =>
-          `<span class="has-text-success">${escapeHtml(label)}</span> ` +
-          `(${(100 * score).toFixed(2)}%)`).join('; ');
-    slot.result.innerHTML = `<strong>${escapeHtml(heading)}</strong>: ${list}`;
+    if (typeof found === 'string') {
+      const title = document.createElement('strong');
+      title.textContent = `${heading}: `;
+      slot.result.replaceChildren(title, found);
+    } else {
+      const rows = found.map(([label, score]) => ({ label, score }));
+      slot.result.replaceChildren(scoreBars(heading, rows).root);
+    }
   },
 });
 

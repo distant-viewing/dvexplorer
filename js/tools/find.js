@@ -1,4 +1,7 @@
 import { imageCard, colour, maskCanvas } from '../app/views.js';
+import { masksArchive } from '../app/download.js';
+
+const COLUMNS = ['path', 'label', 'score', 'xmin', 'ymin', 'xmax', 'ymax', 'proportion'];
 
 let phrases = null;     // the text box under the buttons
 let threshold = null;   // the lowest score box beside it
@@ -32,14 +35,16 @@ const measure = function ({ data, width, height }) {
   };
 };
 
-// draw one found thing on the card: its outline filled in, and its box
+// Draw one found thing on the card: its outline filled in, its box, and
+// an entry in the list under the image. Returns the three elements.
 const draw = function (card, { label, score, box, mask }, rgb) {
-  card.frame.append(maskCanvas(mask, rgb));
+  const canvas = maskCanvas(mask, rgb);
+  const paint = `rgb(${rgb.join(' ')})`;
 
   const frame = document.createElement('div');
   frame.className = 'bounding-box';
   Object.assign(frame.style, {
-    borderColor: `rgb(${rgb.join(' ')})`,
+    borderColor: paint,
     left: `${100 * box.xmin}%`,
     top: `${100 * box.ymin}%`,
     width: `${100 * (box.xmax - box.xmin)}%`,
@@ -48,9 +53,17 @@ const draw = function (card, { label, score, box, mask }, rgb) {
   const tag = document.createElement('span');
   tag.className = 'bounding-box-label';
   tag.textContent = `${label} ${score.toFixed(2)}`;
-  tag.style.backgroundColor = `rgb(${rgb.join(' ')})`;
+  tag.style.backgroundColor = paint;
   frame.append(tag);
-  card.frame.append(frame);
+  card.frame.append(canvas, frame);
+
+  const entry = document.createElement('span');
+  entry.className = 'found-item';
+  entry.innerHTML = '<span class="found-swatch"></span><span></span>';
+  entry.firstChild.style.backgroundColor = paint;
+  entry.lastChild.textContent = `${label} ${score.toFixed(2)}`;
+  card.list.append(entry);
+  return { canvas, frame, entry };
 };
 
 export default {
@@ -80,7 +93,14 @@ export default {
     }
   },
 
-  place: imageCard,
+  // the card gets a list of what was found, above its line of text
+  place(item, output) {
+    const card = imageCard(item, output);
+    card.list = document.createElement('div');
+    card.list.className = 'found-list';
+    card.result.before(card.list);
+    return card;
+  },
 
   // The result is [{ label, score, box, mask, proportion }]: one entry for
   // everything found, with the phrase that found it as its label, and one
@@ -93,25 +113,32 @@ export default {
   },
 
   show(card, found, item) {
-    const labels = wanted();
-    // a colour for each thing, so that neighbours can be told apart
-    found.forEach((entry, index) => draw(card, entry, colour(index)));
+    const drawn = [];
 
-    const describe = function () {
-      const counts = new Map();
-      for (const { label } of found) {
-        if (labels.includes(label)) counts.set(label, (counts.get(label) ?? 0) + 1);
+    // pointing at an entry of the list picks that thing out in the image
+    const pick = function (chosen) {
+      for (const parts of drawn) {
+        parts.canvas.style.opacity = chosen === null ? '' : (parts === chosen ? 0.8 : 0.1);
+        parts.frame.classList.toggle('is-dimmed', chosen !== null && parts !== chosen);
+        parts.entry.classList.toggle('is-picked', parts === chosen);
       }
-      const summary = [...counts].map(([label, count]) => `${label} (${count})`).join('; ');
-      card.result.textContent =
-        `${summary === '' ? 'Nothing was found.' : `Found: ${summary}.`} ` +
-        'Click on the image to outline whatever is at that spot.';
     };
-    describe();
+
+    // a colour for each thing, so that neighbours can be told apart
+    const add = function (entry) {
+      const parts = draw(card, entry, colour(drawn.length));
+      parts.entry.addEventListener('mouseenter', () => pick(parts));
+      parts.entry.addEventListener('mouseleave', () => pick(null));
+      drawn.push(parts);
+    };
+    found.forEach(add);
+
+    card.result.textContent =
+      `${found.length === 0 ? 'Nothing was found. ' : ''}` +
+      'Click on the image to outline whatever is at that spot.';
 
     // a click outlines what is under the pointer and adds it to the result
     let clicks = 0;
-    const before = found.length;
     let busy = false;
     card.frame.classList.add('is-clickable');
     card.frame.addEventListener('click', async (event) => {
@@ -127,8 +154,7 @@ export default {
         clicks += 1;
         const entry = { label: `click ${clicks}`, score, mask, ...measure(mask) };
         found.push(entry);
-        draw(card, entry, colour(before + clicks - 1));
-        describe();
+        add(entry);
       } catch (error) {
         console.error(error);
       } finally {
@@ -137,10 +163,15 @@ export default {
     });
   },
 
-  columns: ['path', 'label', 'score', 'xmin', 'ymin', 'xmax', 'ymax', 'proportion'],
-  rows: (item, found) =>
-    found.length === 0
-      ? [[item.name, 'Nothing found', '', '', '', '', '', '']]
-      : found.map(({ label, score, box, proportion }) =>
-          [item.name, label, score, box.xmin, box.ymin, box.xmax, box.ymax, proportion]),
+  // the table of what was found and the outline of each thing
+  download: (results) => masksArchive(
+    COLUMNS,
+    results.flatMap(({ item, result }) =>
+      result.length === 0
+        ? [[item.name, 'Nothing found', '', '', '', '', '', '']]
+        : result.map(({ label, score, box, proportion }) =>
+            [item.name, label, score, box.xmin, box.ymin, box.xmax, box.ymax, proportion])),
+    results.flatMap(({ item, result }) =>
+      result.map(({ label, mask }) => ({ image: item.name, label, mask }))),
+  ),
 };

@@ -1,15 +1,11 @@
-import { imageCard } from '../app/views.js';
-import { escapeHtml } from '../app/site.js';
+import { imageCard, scoreBars } from '../app/views.js';
 
 export default {
   place: imageCard,
 
   // labels: [{ label, score }, ...], most likely first
   show(card, labels) {
-    const parts = labels.map(({ label, score }) =>
-      `<span class="has-text-success">${escapeHtml(label)}</span> ` +
-      `(${(score * 100).toFixed(2)}%)`);
-    card.result.innerHTML = `<strong>Predicted Categories</strong>: ${parts.join('; ')}`;
+    card.result.replaceChildren(scoreBars('Predicted Categories', labels).root);
   },
 
   columns: ['path', 'label', 'score'],

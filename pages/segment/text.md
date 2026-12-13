@@ -3,7 +3,10 @@ with every pixel of an image. These can be either objects (such as with object
 detection) or regions of “stuff” such as the sky, water, or grass. When the
 output is produced, hovering over the image will show the predicted identity
 of each group of pixels. The overall proportions for each category are shown
-at the bottom of the images.
+at the bottom of the images; pointing at one of them picks it out in the image.
+Downloading the results will provide a zip file with the table of proportions
+and the outline of every segment as its own image, white inside and black
+outside.
 
 ### References
 

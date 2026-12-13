@@ -1,27 +1,11 @@
 import { imageCard } from '../app/views.js';
-import { toZip, archiveName } from '../app/download.js';
-
-// depth: { data, width, height } with one brightness value per pixel
-// (white is closest); returns it as a PNG file
-const toPng = function ({ data, width, height }) {
-  const pixels = new Uint8ClampedArray(4 * width * height);
-  for (let i = 0; i < width * height; i++) {
-    pixels[4 * i] = pixels[4 * i + 1] = pixels[4 * i + 2] = data[i];
-    pixels[4 * i + 3] = 255;
-  }
-
-  const canvas = document.createElement('canvas');
-  canvas.width = width;
-  canvas.height = height;
-  canvas.getContext('2d').putImageData(new ImageData(pixels, width, height), 0, 0);
-  return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
-};
+import { toZip, archiveName, greyPng } from '../app/download.js';
 
 export default {
   place: imageCard,
 
-  // the result is the depth map as a PNG file
-  annotate: async (item, model) => toPng(await model.run(item.url)),
+  // the result is the depth map as a PNG file, in which white is closest
+  annotate: async (item, model) => greyPng(await model.run(item.url)),
 
   // draw the depth map over the image; hovering fades it to show the image
   show(card, png) {

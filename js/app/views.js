@@ -58,16 +58,58 @@ export function maskCanvas(mask, [red, green, blue]) {
   return canvas;
 }
 
+// A list of labels with their scores, each score drawn as a bar.
+//
+//   heading   what the list is ('Predicted Categories')
+//   rows      [{ label, score, rgb }]: score from 0 to 1; rgb, if given, is
+//             the colour of the bar as [red, green, blue]
+//
+// Returns { root, lines }: the element to show and its line for each row.
+export function scoreBars(heading, rows) {
+  const root = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = heading;
+  const list = document.createElement('div');
+  list.className = 'score-bars';
+  root.append(title, list);
+
+  const lines = rows.map(({ label, score, rgb }) => {
+    const line = document.createElement('div');
+    line.className = 'score-line';
+    line.innerHTML = `
+      <span class="score-label"></span>
+      <span class="score-bar"><span></span></span>
+      <span class="score-number">${(100 * score).toFixed(2)}%</span>`;
+    line.querySelector('.score-label').textContent = label;
+    const bar = line.querySelector('.score-bar span');
+    bar.style.width = `${Math.min(Math.max(100 * score, 0), 100)}%`;
+    if (rgb) bar.style.backgroundColor = `rgb(${rgb.join(' ')})`;
+    list.append(line);
+    return line;
+  });
+  return { root, lines };
+}
+
+// show an image at full size, in the dialog every tool page has
+export function enlarge(item) {
+  document.getElementById('modal-image-img').src = item.url;
+  const caption = document.getElementById('modal-image-caption');
+  if (item.caption) caption.innerHTML = item.caption;
+  else caption.textContent = item.name;
+  document.getElementById('modal-image').classList.add('is-active');
+}
+
 // A grid of thumbnails, each with a number under it, in the order given.
 // Clicking a thumbnail opens the image at full size.
 //
 //   entries          [{ item, score }]; a score of undefined shows no number
 //   grid             a grid returned by an earlier call, to redraw it in place
 //   highlightFirst   draw a border around the first thumbnail
+//   bars             draw each score (from 0 to 1) as a bar under its number
 //   onScore(item)    if given, called when the number under an image is clicked
 //
 // Returns the grid element.
-export function gallery(output, entries, { grid, highlightFirst = false, onScore } = {}) {
+export function gallery(output, entries, { grid, highlightFirst = false, bars = false, onScore } = {}) {
   if (!grid) {
     grid = document.createElement('div');
     grid.className = 'media is-flex is-flex-wrap-wrap is-justify-content-center';
@@ -86,16 +128,14 @@ export function gallery(output, entries, { grid, highlightFirst = false, onScore
     const image = cell.querySelector('img');
     image.src = item.url;
     if (highlightFirst && position === 0) image.classList.add('active-image-embed');
-    image.addEventListener('click', () => {
-      document.getElementById('modal-image-img').src = item.url;
-      const caption = document.getElementById('modal-image-caption');
-      if (item.caption) caption.innerHTML = item.caption;
-      else caption.textContent = item.name;
-      document.getElementById('modal-image').classList.add('is-active');
-    });
+    image.addEventListener('click', () => enlarge(item));
 
     const number = cell.querySelector('figcaption');
     if (score !== undefined) number.textContent = (100 * score).toFixed(2);
+    if (bars && score !== undefined) {
+      number.insertAdjacentHTML('beforeend',
+        `<span class="score-bar"><span style="width: ${Math.min(100 * score, 100)}%"></span></span>`);
+    }
     if (onScore) {
       number.classList.add('is-clickable');
       number.addEventListener('click', () => onScore(item));
