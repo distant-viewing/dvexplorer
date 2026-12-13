@@ -1,0 +1,41 @@
+{
+  "page": "color",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 6.6,
+  "autoRun": true,
+  "totalSeconds": 8.1,
+  "timeLabel": "Finished in 6.5 seconds.",
+  "output": {
+    "textLength": 26,
+    "textHead": "Select a color to sort by:",
+    "elements": {
+      "img": 0,
+      "canvas": 0,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": "Select color scheme:\nTertiary and Hues (86)\nLe Corbusier (64)"
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 1034387,
+      "lines": 16169,
+      "head": "path,color,color_name,percentage\n\"../../img/met/436838.jpg\",\"#FE2712\",\"red\",\"0\"\n\"../../img/met/436838.jpg\",\"#FE3D0D\",\"scarlet\",\"0\"\n\"../../img/met/436838.jpg\",\"#FD5308\",\"vermilion\",\"0\"\n\"../../img/met/436838.jpg\",\"#FC7605\",\"persimmon\",\"0\"\n\"../../img/met/436838.jpg\",\"#FB9902\",\"orange\",\"0\"\n\"../../img/met/436838.jpg\",\"#FBAB02\",\"sun\",\"0\"\n\"../../img/met/436838.jpg\",\"#FABC02\",\"amber\",\"0\"\n\"../../img/met/436838.jpg\",\"#FCDD1B\",\"golden\",\"0\"\n\"../../img/met/436838.jpg\",\"#FEFE33\",\"yellow\",\"0\"\n\"../../img/met/436838.jpg\",\"#E7F42F\",\"lemon\",\"0\"\n\"../../img/met/436838.jpg\",\"#D0EA2B\",\"chartreuse\",\"0\"\n\"../../img/met"
+    },
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 1034387,
+      "lines": 16169,
+      "head": "path,color,color_name,percentage\n\"../../img/met/436838.jpg\",\"#FE2712\",\"red\",\"0\"\n\"../../img/met/436838.jpg\",\"#FE3D0D\",\"scarlet\",\"0\"\n\"../../img/met/436838.jpg\",\"#FD5308\",\"vermilion\",\"0\"\n\"../../img/met/436838.jpg\",\"#FC7605\",\"persimmon\",\"0\"\n\"../../img/met/436838.jpg\",\"#FB9902\",\"orange\",\"0\"\n\"../../img/met/436838.jpg\",\"#FBAB02\",\"sun\",\"0\"\n\"../../img/met/436838.jpg\",\"#FABC02\",\"amber\",\"0\"\n\"../../img/met/436838.jpg\",\"#FCDD1B\",\"golden\",\"0\"\n\"../../img/met/436838.jpg\",\"#FEFE33\",\"yellow\",\"0\"\n\"../../img/met/436838.jpg\",\"#E7F42F\",\"lemon\",\"0\"\n\"../../img/met/436838.jpg\",\"#D0EA2B\",\"chartreuse\",\"0\"\n\"../../img/met"
+    }
+  ]
+}

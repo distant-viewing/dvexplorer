@@ -1,0 +1,41 @@
+{
+  "page": "caption",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 4.7,
+  "autoRun": true,
+  "totalSeconds": 6.2,
+  "timeLabel": "Finished in 1.8 seconds.",
+  "output": {
+    "textLength": 153,
+    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nPredicted Caption: a man on a horse with a dog",
+    "elements": {
+      "img": 1,
+      "canvas": 0,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 109,
+      "lines": 2,
+      "head": "\"path\",\"caption\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"a man on a horse with a dog\""
+    },
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 109,
+      "lines": 2,
+      "head": "\"path\",\"caption\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"a man on a horse with a dog\""
+    }
+  ]
+}

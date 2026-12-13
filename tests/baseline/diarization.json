@@ -1,0 +1,42 @@
+{
+  "page": "diarization",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 1,
+  "autoRun": false,
+  "example": "Black Journal: Interview with Angela Davis 1972",
+  "totalSeconds": 3.3,
+  "timeLabel": "Finished in 0.8 seconds.",
+  "output": {
+    "textLength": 716,
+    "textHead": "SPEAKER_2: 0.00 → 2.28 (98.93)\nSPEAKER_2: 2.85 → 3.75 (91.57)\nSPEAKER_2: 4.37 → 5.51 (97.56)\nSPEAKER_2: 5.79 → 7.84 (98.16)\nSPEAKER_2: 8.17 → 11.15 (99.06)\nSPEAKER_3: 12.48 → 16.94 (98.84)\nSPEAKER_3: 17.29 → 22.58 (99.17)\nSPEAKER_3: 23.24 → 26.75 (98.79)\nSPEAKER_3: 27.29 → 28.93 (96.79)\nSPEAKER_3: 29.45 → 30.55 (97.56)\nSPEAKER_3: 31.82 → 33.37 (97.80)\nSPEAKER_3: 34.79 → 39.10 (99.25)\nSPEAKER_3: 39.76 → 43.66 (99.27)\nSPEAKER_3: 44.93 → 45.50 (94.71)\nSPEAKER_3: 46.19 → 50.92 (98.30)\nSPEAKER_3: 52.32 → 60.01 (99.80)\nSPEAKER_3: 60.35 → 61.80 (98.29)\nSPEAKER_3: 62.49 → 64.20 (96.30)\nSPEAKER_3: 64.96 → 67.78 (98.93)\nSPEAKER_3: 67.98 → 70.23 (98.19)\nSPEAKER_3: 70.41 → 72.32 (98.63)\nSPEAKER_3: 72.64 → 73.01 (95.58)",
+    "elements": {
+      "img": 0,
+      "canvas": 0,
+      "svg": 0,
+      "video": 1,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 4711,
+      "lines": 44,
+      "head": "path,id,start,stop,confidence,label\n\"../../video/blackjournal.mp4\",\"2\",\"0\",\"2.28005758305413\",\"0.9893067395014188\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"2.28005758305413\",\"2.85429430767517\",\"0.8795428474653821\",\"NO_SPEAKER\"\n\"../../video/blackjournal.mp4\",\"2\",\"2.85429430767517\",\"3.7494280254667918\",\"0.9156641999997872\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"3.7494280254667918\",\"4.374332696377923\",\"0.9012553558006342\",\"NO_SPEAKER\"\n\"../../video/blackjournal.mp4\",\"2\",\"4.374332696377923\",\"5.505916830189974\",\"0.9756290387707527\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"5.50"
+    },
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 4711,
+      "lines": 44,
+      "head": "path,id,start,stop,confidence,label\n\"../../video/blackjournal.mp4\",\"2\",\"0\",\"2.28005758305413\",\"0.9893067395014188\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"2.28005758305413\",\"2.85429430767517\",\"0.8795428474653821\",\"NO_SPEAKER\"\n\"../../video/blackjournal.mp4\",\"2\",\"2.85429430767517\",\"3.7494280254667918\",\"0.9156641999997872\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"3.7494280254667918\",\"4.374332696377923\",\"0.9012553558006342\",\"NO_SPEAKER\"\n\"../../video/blackjournal.mp4\",\"2\",\"4.374332696377923\",\"5.505916830189974\",\"0.9756290387707527\",\"SPEAKER_2\"\n\"../../video/blackjournal.mp4\",\"0\",\"5.50"
+    }
+  ]
+}

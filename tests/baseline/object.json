@@ -1,0 +1,41 @@
+{
+  "page": "object",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 4.8,
+  "autoRun": true,
+  "totalSeconds": 6.3,
+  "timeLabel": "Finished in 4.6 seconds.",
+  "output": {
+    "textLength": 123,
+    "textHead": "dog\nhorse\nperson\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]",
+    "elements": {
+      "img": 1,
+      "canvas": 0,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 566,
+      "lines": 4,
+      "head": "path,label,score,xmin,ymin,xmax,ymax\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"dog\",\"0.9987848401069641\",\"0.05602747201919556\",\"0.6577000021934509\",\"0.27575868368148804\",\"0.9321305155754089\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"horse\",\"0.9995697140693665\",\"0.12482321262359619\",\"0.18300974369049072\",\"1.0015065670013428\",\"0.9437950849533081\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.9920886754989624\",\"0.5151456892490387\",\"0.070352703332901\",\"0.7906121909618378\",\"0.6364152133464813\""
+    },
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 566,
+      "lines": 4,
+      "head": "path,label,score,xmin,ymin,xmax,ymax\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"dog\",\"0.9987848401069641\",\"0.05602747201919556\",\"0.6577000021934509\",\"0.27575868368148804\",\"0.9321305155754089\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"horse\",\"0.9995697140693665\",\"0.12482321262359619\",\"0.18300974369049072\",\"1.0015065670013428\",\"0.9437950849533081\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.9920886754989624\",\"0.5151456892490387\",\"0.070352703332901\",\"0.7906121909618378\",\"0.6364152133464813\""
+    }
+  ]
+}

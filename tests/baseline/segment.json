@@ -1,0 +1,41 @@
+{
+  "page": "segment",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 1.3,
+  "autoRun": true,
+  "totalSeconds": 2.8,
+  "timeLabel": "Finished in 0.8 seconds.",
+  "output": {
+    "textLength": 145,
+    "textHead": "—\nPredicted Segments: field (37.92%); person (29.40%); sky (25.71%); grass (3.07%); animal (2.65%); earth (0.86%); mountain (0.39%); rock (0.00%)",
+    "elements": {
+      "img": 0,
+      "canvas": 8,
+      "svg": 0,
+      "video": 0,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 0
+    },
+    "options": ""
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 774,
+      "lines": 9,
+      "head": "path,label,proportion\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"field\",\"0.37924121646249664\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.29398900175908466\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"sky\",\"0.2570825607623757\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"grass\",\"0.030683613043639035\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"animal\",\"0.02645230133700998\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"earth\",\"0.008639588384758826\"\n\"../../img/fsac/ser"
+    },
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 774,
+      "lines": 9,
+      "head": "path,label,proportion\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"field\",\"0.37924121646249664\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.29398900175908466\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"sky\",\"0.2570825607623757\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"grass\",\"0.030683613043639035\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"animal\",\"0.02645230133700998\"\n\"../../img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"earth\",\"0.008639588384758826\"\n\"../../img/fsac/ser"
+    }
+  ]
+}
