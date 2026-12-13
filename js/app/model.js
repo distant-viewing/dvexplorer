@@ -36,7 +36,7 @@ export class Model {
     });
   }
 
-  // config: { task, model, dtype }
+  // config: { task, model, dtype, engine }
   load(config) {
     return this.request('load', config);
   }

@@ -4,7 +4,7 @@
 #
 # Pages already moved to the rewritten code (js/main.js and js/tools.js) are
 # no longer listed here: welcome, started, moreinfo, citation, classify,
-# object, depth, segment, caption.
+# object, depth, segment, caption, metrics, color, embed, zeroshot.
 
 library(stringi)
 library(readr)
@@ -22,10 +22,8 @@ template_text <- read_lines("templates/template_text.js")
 
 # these are the names of the pages
 page_anno <- c(
-  "diarization", "embed",
-  "mask", "sentiment", "shotboundary",
-  "stars",  "toxic", "transcription", "zeroshot", "metrics",
-  "color"
+  "diarization", "mask", "sentiment", "shotboundary",
+  "stars",  "toxic", "transcription"
 )
 page_text <- c()
 

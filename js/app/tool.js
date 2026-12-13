@@ -3,25 +3,39 @@
 // and the download. What is specific to a tool lives in js/tools/<id>.js,
 // whose default export provides:
 //
-//   place(item, output)   add the item to the output area before it is
-//                         processed; returns a "slot" with a `result` element
-//   show(slot, result, item)   display the result for the item (may be async)
 //   columns, rows(item, result)   the CSV download: column names and the
 //                         rows (arrays of values) each result contributes
 //
+// then, for tools that show each input with its own result:
+//
+//   place(item, output)   add the item to the output area before it is
+//                         processed; returns a "slot" with a `result` element
+//   show(slot, result, item)   display the result for the item (may be async)
+//
+// or, for tools that show all the inputs together:
+//
+//   finish(output, results, context)   build the display once every input
+//                         has been processed; results is [{ item, result }]
+//
 // and optionally:
 //
+//   setup(context)        called once when the page opens
+//   begin(context)        called at the start of every run (may be async)
 //   annotate(item, model)   compute the result (default: run the model on
 //                         item.url with the tool's `options`)
 //   download(results)     build the download instead of a CSV; returns
 //                         { name, type, content }
+//
+// `context` is { model, options, rerun } : the loaded model (null when the
+// tool has none), the empty area under the buttons for the tool's own
+// controls, and a function that runs the current inputs again.
 
 import { buildPage, openDialog, closeDialogs } from './layout.js';
 import { fetchJson, escapeHtml } from './site.js';
 import { Model } from './model.js';
 import { toCsv, saveFile } from './download.js';
 import {
-  INPUT_TYPES, STARTERS, examplesFor, itemsFromPaths, itemsFromFiles,
+  INPUT_TYPES, starterItems, examplesFor, itemsFromPaths, itemsFromFiles,
   itemFromUrl, itemsFromVideo, releaseItems,
 } from './inputs.js';
 
@@ -73,6 +87,7 @@ export async function startTool(tool) {
   let model = null;
   let items = [];     // inputs of the latest run
   let results = [];   // { item, result } for every input that succeeded
+  let running = false;
 
   let impl;
   try {
@@ -89,13 +104,19 @@ export async function startTool(tool) {
   const annotate = (item) =>
     impl.annotate ? impl.annotate(item, model) : model.run(item.url, tool.options);
 
+  const context = {
+    get model() { return model; },
+    options: $('annotation-options'),
+    rerun: () => runFrom(() => items),
+  };
+
   const run = async function (newItems) {
     if (newItems.length === 0) {
       showMessage('There was nothing to process in that selection.');
       return;
     }
 
-    releaseItems(items);
+    if (newItems !== items) releaseItems(items);
     items = newItems;
     results = [];
     setStage('running');
@@ -105,17 +126,22 @@ export async function startTool(tool) {
 
     const started = performance.now();
     const seconds = () => (performance.now() - started) / 1000;
-    const slots = items.map((item) => impl.place(item, output));
+    await impl.begin?.(context);
+    const slots = impl.place ? items.map((item) => impl.place(item, output)) : [];
+    const failed = [];
 
     for (const [index, item] of items.entries()) {
       try {
         const result = await annotate(item);
-        await impl.show(slots[index], result, item);
+        if (impl.show) await impl.show(slots[index], result, item);
         results.push({ item, result });
       } catch (error) {
         console.error(error);
-        slots[index].result.classList.add('has-text-danger');
-        slots[index].result.textContent = `This input could not be processed (${error.message}).`;
+        failed.push(item.name);
+        if (slots[index]) {
+          slots[index].result.classList.add('has-text-danger');
+          slots[index].result.textContent = `This input could not be processed (${error.message}).`;
+        }
       }
 
       const done = index + 1;
@@ -125,12 +151,26 @@ export async function startTool(tool) {
         `Estimated time remaining: <strong>${remaining.toFixed(1)}</strong> seconds.`;
     }
 
+    if (impl.finish) {
+      if (results.length > 0) await impl.finish(output, results, context);
+      if (failed.length > 0) {
+        const note = document.createElement('p');
+        note.className = 'notification is-danger is-light m-4';
+        note.textContent = results.length > 0
+          ? `${failed.length} of the ${items.length} inputs could not be processed: ${failed.join(', ')}`
+          : 'None of the inputs could be processed.';
+        output.prepend(note);
+      }
+    }
+
     timeLabel.innerHTML = `Finished in <strong>${seconds().toFixed(1)}</strong> seconds.`;
     setStage(results.length > 0 ? 'done' : 'ready');
   };
 
   // start a run from something that may fail or take time to prepare
   const runFrom = async function (prepare) {
+    if (running) return;
+    running = true;
     closeDialogs();
     try {
       await run(await prepare());
@@ -138,6 +178,8 @@ export async function startTool(tool) {
       console.error(error);
       showMessage(error.message);
       setStage('ready');
+    } finally {
+      running = false;
     }
   };
 
@@ -153,7 +195,9 @@ export async function startTool(tool) {
             $('file-progress-load').value = progress.progress;
           }
         });
-        await model.load({ task: tool.task, model: tool.model, dtype: tool.dtype });
+        await model.load({
+          task: tool.task, model: tool.model, dtype: tool.dtype, engine: tool.engine,
+        });
       }
     } catch (error) {
       console.error(error);
@@ -163,7 +207,7 @@ export async function startTool(tool) {
     }
     $('file-progress-load').value = 100;
     setStage('ready');
-    if (tool.starter) runFrom(() => itemsFromPaths(STARTERS[tool.starter]));
+    if (tool.starter) runFrom(() => starterItems(tool));
   });
 
   // ---- examples ---------------------------------------------------------
@@ -193,7 +237,7 @@ export async function startTool(tool) {
         </div>`;
       for (const button of article.querySelectorAll('.btn-use-it')) {
         button.addEventListener('click', () => {
-          runFrom(() => itemsFromPaths(example[button.dataset.set]));
+          runFrom(() => itemsFromPaths(example[button.dataset.set], tool));
         });
       }
       $('example-body').append(article);
@@ -227,7 +271,7 @@ export async function startTool(tool) {
 
   fileInput.addEventListener('change', () => {
     const files = takeFiles(fileInput);
-    runFrom(() => itemsFromFiles(files, `${tool.input}/`));
+    runFrom(() => itemsFromFiles(files, type.files, tool));
   });
 
   $('file-video-input').addEventListener('change', () => {
@@ -247,6 +291,8 @@ export async function startTool(tool) {
   });
 
   // ---- description and download -------------------------------------------
+
+  impl.setup?.(context);
 
   $('modal-info-open').addEventListener('click', () => openDialog('modal-info'));
 

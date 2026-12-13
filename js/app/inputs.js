@@ -1,23 +1,38 @@
 // Turns every way of supplying data (examples, uploads, a URL, frames of a
 // video) into the same thing: a list of items. An item is
 //
-//   { url, name, caption?, temporary? }
+//   { url, name, caption?, temporary?, precomputed? }
 //
 // url       where the data can be read from
 // name      how the item is identified in the downloaded results
 // caption   HTML shown under the item (only set for our own examples)
 // temporary true when the url was created here and should be released later
+// precomputed  a result for this item that was stored in a .json file
+//
+// Stored results are .json files of the form { image: { name: result } },
+// which is also what the tools that can read them offer as their download.
 
 import { siteUrl, fetchJson } from './site.js';
 
 // How the upload dialog is set up for each kind of input.
 export const INPUT_TYPES = {
   image: {
+    files: 'image/',
     accept: 'image/*',
     multiple: true,
     uploadLabel: 'Upload image file(s)…',
     instructions: 'Select one or more image files to upload.',
     url: true,
+    video: true,
+  },
+  // a set of images that is looked at as a whole
+  'image-corpus': {
+    files: 'image/',
+    accept: 'image/*,.json',
+    multiple: true,
+    uploadLabel: 'Upload image file(s)…',
+    instructions: 'Select one or more image files to upload.',
+    url: false,
     video: true,
   },
 };
@@ -40,20 +55,63 @@ export const STARTERS = {
 // down ('../../img/x.jpg'); make them relative to the top of the site.
 const sitePath = (path) => path.replace(/^(\.\.?\/)+/, '');
 
-export const itemsFromPaths = (entries) =>
-  entries
-    .filter(({ url }) => !url.endsWith('.json'))
+// give each item the stored result that has its name, if there is one
+const addPrecomputed = function (items, stored, nameOf = (name) => name) {
+  const byName = new Map(
+    stored.flatMap((data) => Object.entries(data?.image ?? {}))
+      .map(([name, result]) => [nameOf(name), result]),
+  );
+  for (const item of items) {
+    if (byName.has(item.name)) item.precomputed = byName.get(item.name);
+  }
+};
+
+const isJson = (name) => name.toLowerCase().endsWith('.json');
+
+// entries: [{ url, caption }] as listed in info/examples.json. With
+// `precomputed`, results stored in the .json files of the list are attached.
+export async function itemsFromPaths(entries, { precomputed = false } = {}) {
+  const items = entries
+    .filter(({ url }) => !isJson(url))
     .map(({ url, caption }) => ({
       url: siteUrl(sitePath(url)),
       name: sitePath(url),
       caption,
     }));
 
-// files whose type starts with `kind` ('image/', 'video/', ...)
-export const itemsFromFiles = (files, kind) =>
-  [...files]
+  if (precomputed) {
+    const stored = await Promise.all(
+      entries.filter(({ url }) => isJson(url)).map(({ url }) => fetchJson(sitePath(url))),
+    );
+    addPrecomputed(items, stored, sitePath);
+  }
+  return items;
+}
+
+// The files whose type starts with `kind` ('image/', 'video/', ...). With
+// `precomputed`, results stored in any .json files chosen are attached.
+export async function itemsFromFiles(files, kind, { precomputed = false } = {}) {
+  const items = files
     .filter((file) => file.type.startsWith(kind))
     .map((file) => ({ url: URL.createObjectURL(file), name: file.name, temporary: true }));
+
+  if (precomputed) {
+    const stored = await Promise.all(
+      files.filter((file) => isJson(file.name))
+        .map((file) => file.text().then(JSON.parse).catch(() => null)),
+    );
+    addPrecomputed(items, stored);
+  }
+  return items;
+}
+
+// The items a tool runs by itself once its model has loaded.
+export async function starterItems(tool) {
+  if (tool.starter in STARTERS) return itemsFromPaths(STARTERS[tool.starter]);
+  const [key, set] = tool.starter.split('/');
+  const examples = await fetchJson('info/examples.json');
+  return itemsFromPaths(examples[key][set], tool);
+}
 
 export const itemFromUrl = (url) => ({ url, name: url });
 

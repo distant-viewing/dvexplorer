@@ -646,3 +646,14 @@ figcaption {
   min-height: 1.5em;
   text-align: center !important;
 }
+
+.palette-grid-item.is-selected {
+  outline: 3px solid black;
+  outline-offset: 1px;
+}
+
+.palette-label {
+  font-size: 1.3em;
+  font-weight: bold;
+  text-align: center !important;
+}

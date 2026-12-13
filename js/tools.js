@@ -9,9 +9,14 @@
 //   task     transformers.js pipeline task (omit when no model is used)
 //   model    Hugging Face model id       (omit when no model is used)
 //   dtype    model quantization, 'q8' unless stated
+//   engine   file in js/app/engines/ that loads and runs the model
+//            ('pipeline' unless stated)
 //   options  extra arguments passed to the model with every input
-//   starter  name of the input run automatically once the model has loaded
-//            (see STARTERS in js/app/inputs.js)
+//   starter  the input run automatically once the model has loaded: a name
+//            from STARTERS in js/app/inputs.js, or an example collection and
+//            set such as 'met/long'
+//   precomputed  true when the tool can reuse results stored in a .json
+//            file that comes with an example or is uploaded with the images
 //   examples restricts the example list to these keys of info/examples.json
 //   python   page of the Python tutorial linked from the 'Python' tag
 
@@ -36,12 +41,14 @@ export const SECTIONS = [
         id: 'metrics',
         title: 'Brightness + Hue',
         input: 'image-corpus',
+        starter: 'met/long',
         python: 'tutorial-digital-images.html',
       },
       {
         id: 'color',
         title: 'Color',
         input: 'image-corpus',
+        starter: 'met/long',
         python: 'tutorial-digital-images.html',
       },
       {
@@ -85,8 +92,11 @@ export const SECTIONS = [
         id: 'embed',
         title: 'Embedding',
         input: 'image-corpus',
-        task: 'image-feature-extraction',
-        model: 'Xenova/vit-base-patch16-224-in21k',
+        engine: 'siglip',
+        task: 'image-embedding',
+        model: 'Xenova/siglip-base-patch16-224',
+        starter: 'met/long',
+        precomputed: true,
         python: 'embed.html',
       },
     ],
@@ -168,8 +178,11 @@ export const SECTIONS = [
         id: 'zeroshot',
         title: 'Zero-Shot Model',
         input: 'image-corpus',
-        task: 'zero-shot-image-classification',
+        engine: 'siglip',
+        task: 'image-text-embedding',
         model: 'Xenova/siglip-base-patch16-224',
+        starter: 'met/long',
+        precomputed: true,
         python: 'zeroshot.html',
       },
       {

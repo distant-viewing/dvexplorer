@@ -39,3 +39,71 @@ export const COLOURS = [
 ];
 
 export const colour = (index) => COLOURS[index % COLOURS.length];
+
+// A grid of thumbnails, each with a number under it, in the order given.
+// Clicking a thumbnail opens the image at full size.
+//
+//   entries          [{ item, score }]; a score of undefined shows no number
+//   grid             a grid returned by an earlier call, to redraw it in place
+//   highlightFirst   draw a border around the first thumbnail
+//   onScore(item)    if given, called when the number under an image is clicked
+//
+// Returns the grid element.
+export function gallery(output, entries, { grid, highlightFirst = false, onScore } = {}) {
+  if (!grid) {
+    grid = document.createElement('div');
+    grid.className = 'media is-flex is-flex-wrap-wrap is-justify-content-center';
+    output.append(grid);
+  }
+
+  grid.replaceChildren(...entries.map(({ item, score }, position) => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.innerHTML = `
+      <figure class="image is-128x128 mx-3 my-4">
+        <img class="search-img is-clickable" loading="lazy" alt="" />
+        <figcaption class="figcaption-image has-text-success"></figcaption>
+      </figure>`;
+
+    const image = cell.querySelector('img');
+    image.src = item.url;
+    if (highlightFirst && position === 0) image.classList.add('active-image-embed');
+    image.addEventListener('click', () => {
+      document.getElementById('modal-image-img').src = item.url;
+      const caption = document.getElementById('modal-image-caption');
+      if (item.caption) caption.innerHTML = item.caption;
+      else caption.textContent = item.name;
+      document.getElementById('modal-image').classList.add('is-active');
+    });
+
+    const number = cell.querySelector('figcaption');
+    if (score !== undefined) number.textContent = (100 * score).toFixed(2);
+    if (onScore) {
+      number.classList.add('is-clickable');
+      number.addEventListener('click', () => onScore(item));
+    }
+    return cell;
+  }));
+  return grid;
+}
+
+// results paired with their scores, highest score first
+export const ranked = (results, scores) =>
+  results
+    .map(({ item }, index) => ({ item, score: scores[index] }))
+    .sort((a, b) => b.score - a.score);
+
+// The pixels of an image as an ImageData ({ data, width, height }, with
+// four values per pixel: red, green, blue and opacity, each 0 to 255).
+export async function imagePixels(url) {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+
+  const canvas = document.createElement('canvas');
+  canvas.width = image.naturalWidth;
+  canvas.height = image.naturalHeight;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(image, 0, 0);
+  return context.getImageData(0, 0, canvas.width, canvas.height);
+}

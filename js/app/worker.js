@@ -2,36 +2,24 @@
 // Each message is a request { id, type, ... } and gets exactly one reply,
 // { id, type: 'done', result } or { id, type: 'error', message }. While a
 // model loads, { type: 'progress', progress } messages are sent as well.
+//
+// How a model is loaded and run is decided by an "engine", a file in
+// js/app/engines/ that exports load(config, onProgress), returning whatever
+// it needs to keep, and run(state, input, options). Tools use the 'pipeline'
+// engine unless js/tools.js names another.
 
-import { pipeline } from '../extern/transformers.min.js';
-
-let model = null;
-let task = null;
-
-// Some tasks return images or tensors wrapped in library objects. Reduce
-// those to plain { data, width, height, channels } before sending them.
-const plainImage = ({ data, width, height, channels }) => ({ data, width, height, channels });
-
-const SIMPLIFY = {
-  'depth-estimation': (output) => plainImage(output.depth),
-  'image-segmentation': (output) =>
-    output.map(({ label, score, mask }) => ({ label, score, mask: plainImage(mask) })),
-};
+let engine = null;
+let state = null;
 
 const requests = {
-  async load({ task: taskName, model: name, dtype }) {
-    task = taskName;
-    model = await pipeline(task, name, {
-      dtype,
-      device: 'wasm',
-      progress_callback: (progress) => postMessage({ type: 'progress', progress }),
-    });
+  async load(config) {
+    engine = await import(`./engines/${config.engine ?? 'pipeline'}.js`);
+    state = await engine.load(config, (progress) => postMessage({ type: 'progress', progress }));
   },
 
   async run({ input, options }) {
-    if (model === null) throw new Error('The model has not been loaded.');
-    const output = await model(input, options);
-    return SIMPLIFY[task] ? SIMPLIFY[task](output) : output;
+    if (state === null) throw new Error('The model has not been loaded.');
+    return engine.run(state, input, options);
   },
 };
 
