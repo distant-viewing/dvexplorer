@@ -1,10 +1,13 @@
 // Turns every way of supplying data (examples, uploads, a URL, frames of a
 // video) into the same thing: a list of items. An item is
 //
-//   { url, name, caption?, temporary?, precomputed? }
+//   { url, name, caption?, temporary?, precomputed? }     images, video, audio
+//   { text, name }                                        text
 //
 // url       where the data can be read from
-// name      how the item is identified in the downloaded results
+// text      the text itself: one item for every line of a text file
+// name      how the item is identified in the downloaded results (for text,
+//           the file the line came from)
 // caption   HTML shown under the item (only set for our own examples)
 // temporary true when the url was created here and should be released later
 // precomputed  a result for this item that was stored in a .json file
@@ -35,6 +38,16 @@ export const INPUT_TYPES = {
     url: false,
     video: true,
   },
+  // a text file, of which every line is one input
+  text: {
+    lines: true,
+    accept: '.txt,text/plain',
+    multiple: false,
+    uploadLabel: 'Upload text file…',
+    instructions: 'Select a text file to upload, with one entry on each line.',
+    url: false,
+    video: false,
+  },
 };
 
 // Inputs run automatically after a model loads, named in js/tools.js.
@@ -49,6 +62,9 @@ const shepherd = (file, note) => [{
 export const STARTERS = {
   shepherd: shepherd('service-pnp-fsac-1a35000-1a35000-1a35022v.png', ''),
   shepherdCropped: shepherd('service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png', ' (cropped)'),
+  movieQuote: [{ url: 'text/afismall.txt' }],
+  movieQuoteMasked: [{ url: 'text/afimasksmall.txt' }],
+  movieReview: [{ url: 'text/amazonsmall.txt' }],
 };
 
 // Paths in the example data were written relative to a page two folders
@@ -68,9 +84,27 @@ const addPrecomputed = function (items, stored, nameOf = (name) => name) {
 
 const isJson = (name) => name.toLowerCase().endsWith('.json');
 
-// entries: [{ url, caption }] as listed in info/examples.json. With
-// `precomputed`, results stored in the .json files of the list are attached.
-export async function itemsFromPaths(entries, { precomputed = false } = {}) {
+// one item for every line of a text that is not empty
+export const itemsFromText = (text, name) =>
+  text.split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line !== '')
+    .map((line) => ({ text: line, name }));
+
+// entries: [{ url, caption }] as listed in info/examples.json. `tool` is the
+// tool's entry in js/tools.js: for text tools the files are read and split
+// into lines, and with `precomputed` the results stored in the .json files
+// of the list are attached.
+export async function itemsFromPaths(entries, { input, precomputed = false } = {}) {
+  if (INPUT_TYPES[input]?.lines) {
+    const texts = await Promise.all(entries.map(async ({ url }) => {
+      const response = await fetch(siteUrl(sitePath(url)));
+      if (!response.ok) throw new Error(`Could not load ${sitePath(url)} (${response.status})`);
+      return itemsFromText(await response.text(), sitePath(url));
+    }));
+    return texts.flat();
+  }
+
   const items = entries
     .filter(({ url }) => !isJson(url))
     .map(({ url, caption }) => ({
@@ -88,11 +122,20 @@ export async function itemsFromPaths(entries, { precomputed = false } = {}) {
   return items;
 }
 
-// The files whose type starts with `kind` ('image/', 'video/', ...). With
-// `precomputed`, results stored in any .json files chosen are attached.
-export async function itemsFromFiles(files, kind, { precomputed = false } = {}) {
+// The files chosen in the upload dialog that suit the tool: for text tools
+// the lines of the files; otherwise the files whose type matches, with any
+// results stored in .json files attached when the tool is `precomputed`.
+export async function itemsFromFiles(files, { input, precomputed = false }) {
+  const type = INPUT_TYPES[input];
+  if (type.lines) {
+    const texts = await Promise.all(
+      files.map(async (file) => itemsFromText(await file.text(), file.name)),
+    );
+    return texts.flat();
+  }
+
   const items = files
-    .filter((file) => file.type.startsWith(kind))
+    .filter((file) => file.type.startsWith(type.files))
     .map((file) => ({ url: URL.createObjectURL(file), name: file.name, temporary: true }));
 
   if (precomputed) {
@@ -107,7 +150,7 @@ export async function itemsFromFiles(files, kind, { precomputed = false } = {}) 
 
 // The items a tool runs by itself once its model has loaded.
 export async function starterItems(tool) {
-  if (tool.starter in STARTERS) return itemsFromPaths(STARTERS[tool.starter]);
+  if (tool.starter in STARTERS) return itemsFromPaths(STARTERS[tool.starter], tool);
   const [key, set] = tool.starter.split('/');
   const examples = await fetchJson('info/examples.json');
   return itemsFromPaths(examples[key][set], tool);

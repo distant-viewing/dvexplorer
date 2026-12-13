@@ -22,13 +22,14 @@
 //   setup(context)        called once when the page opens
 //   begin(context)        called at the start of every run (may be async)
 //   annotate(item, model)   compute the result (default: run the model on
-//                         item.url with the tool's `options`)
+//                         the item's text or url with the tool's `options`)
 //   download(results)     build the download instead of a CSV; returns
 //                         { name, type, content }
 //
-// `context` is { model, options, rerun } : the loaded model (null when the
-// tool has none), the empty area under the buttons for the tool's own
-// controls, and a function that runs the current inputs again.
+// `context` is { model, options, output, run, rerun }: the loaded model
+// (null when the tool has none), the empty area under the buttons for the
+// tool's own controls, the output area, a function that starts a run on a
+// list of items, and one that runs the current inputs again.
 
 import { buildPage, openDialog, closeDialogs } from './layout.js';
 import { fetchJson, escapeHtml } from './site.js';
@@ -102,11 +103,15 @@ export async function startTool(tool) {
   // ---- running ----------------------------------------------------------
 
   const annotate = (item) =>
-    impl.annotate ? impl.annotate(item, model) : model.run(item.url, tool.options);
+    impl.annotate
+      ? impl.annotate(item, model)
+      : model.run(item.text ?? item.url, tool.options);
 
   const context = {
     get model() { return model; },
     options: $('annotation-options'),
+    output,
+    run: (newItems) => runFrom(() => newItems),
     rerun: () => runFrom(() => items),
   };
 
@@ -271,7 +276,7 @@ export async function startTool(tool) {
 
   fileInput.addEventListener('change', () => {
     const files = takeFiles(fileInput);
-    runFrom(() => itemsFromFiles(files, type.files, tool));
+    runFrom(() => itemsFromFiles(files, tool));
   });
 
   $('file-video-input').addEventListener('change', () => {

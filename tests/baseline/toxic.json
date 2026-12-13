@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 1.7,
+  "loadSeconds": 6.8,
   "autoRun": true,
-  "totalSeconds": 3.2,
+  "totalSeconds": 8.3,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
     "textLength": 150,
@@ -27,15 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 526,
+      "size": 496,
       "lines": 6,
-      "head": "path,input,label,score\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8647729158401489\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7847192287445068\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.052035532891750336\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.015726426616311073\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"identity_hate\",\"0.004087112843990326\""
-    },
-    {
-      "type": "text/csv;charset=utf-8",
-      "size": 526,
-      "lines": 6,
-      "head": "path,input,label,score\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8647729158401489\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7847192287445068\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.052035532891750336\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.015726426616311073\"\n\"../../text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"identity_hate\",\"0.004087112843990326\""
+      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8647729158401489\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7847192287445068\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.052035532891750336\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.015726426616311073\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"identity_hate\",\"0.004087112843990326\""
     }
   ]
 }

@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 2.1,
+  "loadSeconds": 4.8,
   "autoRun": true,
-  "totalSeconds": 3.6,
+  "totalSeconds": 6.3,
   "timeLabel": "Finished in 0.0 seconds.",
   "output": {
     "textLength": 136,
@@ -27,15 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 521,
+      "size": 491,
       "lines": 6,
-      "head": "path,input,label,score\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"5 stars\",\"0.9064551591873169\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"4 stars\",\"0.08341958373785019\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"3 stars\",\"0.0077012223191559315\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"1 star\",\"0.0013467458775267005\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"2 stars\",\"0.0010772640816867352\""
-    },
-    {
-      "type": "text/csv;charset=utf-8",
-      "size": 521,
-      "lines": 6,
-      "head": "path,input,label,score\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"5 stars\",\"0.9064551591873169\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"4 stars\",\"0.08341958373785019\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"3 stars\",\"0.0077012223191559315\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"1 star\",\"0.0013467458775267005\"\n\"../../text/amazonsmall.txt\",\"Love this movie and have for years!\",\"2 stars\",\"0.0010772640816867352\""
+      "head": "path,input,label,score\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"5 stars\",\"0.9064551591873169\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"4 stars\",\"0.08341958373785019\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"3 stars\",\"0.0077012223191559315\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"1 star\",\"0.0013467458775267005\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"2 stars\",\"0.0010772640816867352\""
     }
   ]
 }
