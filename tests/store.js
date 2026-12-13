@@ -10,7 +10,8 @@
 // loaded, and each example is run for every choice of the tool's controls
 // that is to be stored. The server writes the results to
 // stored/<tool>/<key>.json. store(['classify', 'find']) does only those
-// pages. The result (also in window.__stored) lists what was written, in
+// pages, and store(undefined, { missing: true }) only the examples that
+// have no file yet. The result (also in window.__stored) lists what was written, in
 // bytes, and anything that went wrong.
 
 import { PAGES } from '../js/tools.js';
@@ -33,7 +34,7 @@ const toJson = (value) => JSON.stringify(
     ? Number(entry.toPrecision(6)) : entry),
 );
 
-const storePage = async function (tool, report) {
+const storePage = async function (tool, report, missing) {
   const frame = document.createElement('iframe');
   frame.style.cssText =
     'position:fixed;left:0;top:0;width:1200px;height:800px;opacity:0.01;pointer-events:none';
@@ -52,8 +53,12 @@ const storePage = async function (tool, report) {
     const current = page.__current;
     const { impl, context } = current;
 
-    page.document.getElementById('annotation-load').click();
-    await until(() => context.model !== null);
+    // pages without a model have no button for one
+    const load = page.document.getElementById('annotation-load');
+    if (load) {
+      load.click();
+      await until(() => context.model !== null);
+    }
     await wait(500);
     await until(() => !current.busy());
 
@@ -65,7 +70,11 @@ const storePage = async function (tool, report) {
     ].filter((key) => isStored(tool, key));
 
     for (const key of keys) {
-      const file = { model: tool.model, items: null, variants: {} };
+      if (missing) {
+        const there = await fetch(`/dvexplorer/stored/${tool.id}/${key}.json`, { headers: { Range: 'bytes=0-0' } });
+        if (there.ok) continue;
+      }
+      const file = { model: tool.model ?? null, items: null, variants: {} };
       const variants = impl.variants?.(key) ?? [''];
       for (const [index, variant] of variants.entries()) {
         impl.setVariant?.(variant);
@@ -101,11 +110,11 @@ const storePage = async function (tool, report) {
   }
 };
 
-export async function store(ids) {
+export async function store(ids, { missing = false } = {}) {
   const report = (window.__stored = {});
   const tools = PAGES.filter((page) =>
-    page.kind === 'tool' && page.model && (!ids || ids.includes(page.id)));
-  for (const tool of tools) await storePage(tool, report);
+    page.kind === 'tool' && page.stored !== false && (!ids || ids.includes(page.id)));
+  for (const tool of tools) await storePage(tool, report, missing);
   report.finished = true;
   return report;
 }

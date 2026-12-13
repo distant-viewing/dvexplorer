@@ -24,8 +24,11 @@
 //            set such as 'met/long'
 //   precomputed  true when the tool can reuse results stored in a .json
 //            file that comes with an example or is uploaded with the images
-//   stored   'all' when results for the long example sets are kept in
-//            stored/ as well as those for the short ones (js/app/stored.js)
+//   stored   false when no results for the examples are kept in stored/
+//            (js/app/stored.js)
+//   longSets false to leave the long example sets out of the example list:
+//            for tools that show a result on every image, where a large
+//            set adds little and its stored results would be very large
 //   examples restricts the example list to these keys of info/examples.json
 //   python   page of the Python tutorial linked from the 'Python' tag
 
@@ -83,7 +86,6 @@ export const SECTIONS = [
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherdCropped',
-        stored: 'all',
         python: 'classification.html',
       },
       {
@@ -99,7 +101,6 @@ export const SECTIONS = [
         // which of them are shown
         options: { threshold: 0.05 },
         starter: 'shepherd',
-        stored: 'all',
         python: 'object.html',
       },
       {
@@ -112,7 +113,6 @@ export const SECTIONS = [
         dtype: 'fp16',
         options: { threshold: 0.05 },
         starter: 'shepherd',
-        stored: 'all',
       },
       {
         id: 'depth',
@@ -121,6 +121,7 @@ export const SECTIONS = [
         task: 'depth-estimation',
         model: 'onnx-community/depth-anything-v2-small-ONNX',
         starter: 'shepherd',
+        longSets: false,
         python: 'depth.html',
       },
       {
@@ -129,6 +130,7 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-segmentation',
         model: 'Xenova/segformer-b2-finetuned-ade-512-512',
+        longSets: false,
         // its smallest form loses much of the detail, and at half precision
         // on a graphics card some segments shift
         dtype: 'fp16',
@@ -156,6 +158,8 @@ export const SECTIONS = [
         id: 'shotboundary',
         title: 'Shot Boundary',
         input: 'video',
+        // its result holds a full-size picture for every shot
+        stored: false,
         python: 'shot.html',
       },
       {
@@ -250,6 +254,7 @@ export const SECTIONS = [
         engine: 'grounded',
         model: 'onnx-community/grounding-dino-tiny-ONNX',
         segmenter: 'onnx-community/sam2.1-hiera-tiny-ONNX',
+        longSets: false,
         starter: 'shepherd',
       },
       {
@@ -258,6 +263,7 @@ export const SECTIONS = [
         input: 'image',
         engine: 'florence',
         model: 'onnx-community/Florence-2-base-ft',
+        longSets: false,
         // the half-precision form of the part that writes does not load
         gpu: {
           vision_encoder: 'fp16',

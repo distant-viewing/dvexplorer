@@ -16,8 +16,8 @@ The “Load Example” button (a good place to start) shows several example
 datasets you can select. Most pages open with a small example already shown.
 The results for the examples were saved ahead of time, so you can look at
 them, and save them with the “Download Output” button, without downloading
-the model. The image collections have a smaller set and a larger one to choose
-from; for some models only the smaller set has saved results.
+the model. The image collections have a smaller set and, on most pages, a
+larger one to choose from.
 
 To use your own data, or to ask for something that was not saved, click the
 “Load Model” button, which downloads the model files. The first time

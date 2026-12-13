@@ -1,5 +1,5 @@
 // Results worked out ahead of time, so that an example can be shown, and its
-// output downloaded, without loading the model. They are in
+// output downloaded, at once and without loading the model. They are in
 //
 //   stored/<tool>/<key>.json
 //
@@ -15,16 +15,14 @@
 
 import { fetchJson } from './site.js';
 
-// Which runs have stored results. Tools without a model need none. The
-// long example sets are stored only for tools that say stored: 'all' in
-// js/tools.js, as for the others the files would be very large. For the
-// tools marked `precomputed` the long sets, one of which is also what the
-// page opens with, come with their own results, so only the short sets are
-// stored here.
+// Which runs have stored results: every example of every tool, with or
+// without a model, unless the tool says stored: false in js/tools.js. For
+// the tools marked `precomputed` the long sets, one of which is also what
+// the page opens with, come with their own results, so only the short sets
+// are stored here.
 export const isStored = function (tool, key) {
-  if (!tool.model || key === null) return false;
-  if (tool.precomputed) return key.endsWith('-short');
-  return tool.stored === 'all' || !key.endsWith('-long');
+  if (tool.stored === false || key === null) return false;
+  return !tool.precomputed || key.endsWith('-short');
 };
 
 // The stored results for a run of `items`, or null when there are none or

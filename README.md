@@ -103,10 +103,11 @@ results and then put the baselines back with `git checkout tests/baseline`.
 A page shows its examples, and lets their output be downloaded, before the
 model is loaded. It does so from files in `stored/<id>/`, one for each
 example, which hold what the model gave when they were made.
-`js/app/stored.js` describes the files and says which examples have one: the
-long image sets only for the tools marked `stored: 'all'` in `js/tools.js`,
-as for the others (depth maps, outlines, captions) the files would be very
-large.
+`js/app/stored.js` describes the files. Depth Estimation, Image
+Segmentation, Find Anything and Image Caption offer only the short image
+sets (`longSets: false` in `js/tools.js`): a large set adds little there,
+and its results would be very large or take hours to make. Shot Boundary
+has none (`stored: false`), as its result holds a picture for every shot.
 
 **After changing a model, make them again**, or the examples will go on
 showing the old model's results. With the site served by `tests/serve.py`,
@@ -116,6 +117,7 @@ from the browser console:
 const { store } = await import('/dvexplorer/tests/store.js');
 await store();                 // every page; takes a while
 await store(['classify']);     // some of them
+await store(undefined, { missing: true });   // only examples with no file yet
 ```
 
 Adding `?live` to a page's address makes it ignore the stored results.

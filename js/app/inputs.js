@@ -246,6 +246,6 @@ export async function examplesFor(tool) {
       thumbnail: siteUrl(sitePath(example.thm)),
       link: example.link,
       short: example.short,
-      long: example.long,
+      long: tool.longSets === false ? undefined : example.long,
     }));
 }

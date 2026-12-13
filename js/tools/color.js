@@ -116,6 +116,13 @@ export default {
     else label.textContent = 'None of the colors in this scheme were found.';
   },
 
+  // the examples are stored for every palette
+  variant: () => select.value,
+  setVariant(file) {
+    select.value = file;
+  },
+  variants: () => Object.keys(SCHEMES),
+
   columns: ['path', 'color', 'color_name', 'percentage'],
   rows: (item, shares) => shares.map((share, index) =>
     [item.name, scheme[index].hex, scheme[index].name, share]),
