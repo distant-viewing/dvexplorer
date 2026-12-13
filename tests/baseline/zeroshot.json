@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.json"
   ],
-  "loadSeconds": 0.5,
+  "loadSeconds": 0.6,
   "autoRun": true,
-  "totalSeconds": 2,
+  "totalSeconds": 2.1,
   "timeLabel": "Finished in 0.0 seconds.",
   "output": {
     "textLength": 0,

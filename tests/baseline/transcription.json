@@ -5,14 +5,14 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.6,
+  "loadSeconds": 0.7,
   "autoRun": false,
   "example": "Black Journal: Interview with Angela Davis 1972",
-  "totalSeconds": 12.8,
-  "timeLabel": "Finished in 10.6 seconds.",
+  "totalSeconds": 6,
+  "timeLabel": "Finished in 3.8 seconds.",
   "output": {
-    "textLength": 1031,
-    "textHead": "In terms of the system brothers who have worked for your freedom, could you put in context how the activities of those people actually ended up in your being vindicated to those charges? Well, there have been all kinds of activities over the last 22 months, but perhaps I can give one very concrete example of the way in which the involvement of large masses of people and particularly Black people had a direct impact. on the case itself. A couple of months ago, there was a decision from the California Supreme Court abolishing the death penalty. That meant at that time that we were able to make a motion for bail. There were felony defendants all over the state of California who also made motions for bail. But as it turned out, I was the only one who was immediately released. And I suppose you know that afterwards the Supreme Court modified its original decision and stated that cases that had been capital offenses, that were capital offenses before the abolition of the death penalty would continue to remain unbeallable.",
+    "textLength": 1034,
+    "textHead": "In terms of the sisters and brothers who have worked for your freedom, could you put in context how the activities of those people actually ended up in your being vindicated to those charges? Well, there have been all kinds of activities over the last 22 months, but perhaps I can give one very concrete example of the way in which the involvement of large masses of people, and particularly black people, had a direct impact. on the case itself. A couple of months ago, there was a decision from the California Supreme Court abolishing the death penalty. That meant at that time that we were able to make a motion for bail. There were felony defendants all over the state of California who also made motions for bail. But as it turned out, I was the only one who was immediately released. And I suppose you know that afterwards a Supreme Court modified its original decision and stated that cases that had been capital offenses, that were capital offenses before the abolition of the death penalty would continue to remain unbalable.",
     "elements": {
       "img": 0,
       "canvas": 0,
@@ -28,9 +28,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 8725,
-      "lines": 182,
-      "head": "path,text,start,end\n\"video/blackjournal.mp4\",\"In\",\"0\",\"0.34\"\n\"video/blackjournal.mp4\",\"terms\",\"0.34\",\"0.52\"\n\"video/blackjournal.mp4\",\"of\",\"0.52\",\"0.78\"\n\"video/blackjournal.mp4\",\"the\",\"0.78\",\"0.96\"\n\"video/blackjournal.mp4\",\"system\",\"0.96\",\"1.24\"\n\"video/blackjournal.mp4\",\"brothers\",\"1.24\",\"1.58\"\n\"video/blackjournal.mp4\",\"who\",\"1.58\",\"1.82\"\n\"video/blackjournal.mp4\",\"have\",\"1.82\",\"1.96\"\n\"video/blackjournal.mp4\",\"worked\",\"1.96\",\"2.24\"\n\"video/blackjournal.mp4\",\"for\",\"2.24\",\"3.16\"\n\"video/blackjournal.mp4\",\"your\",\"3.16\",\"3.32\"\n\"video/blackjournal.mp4\",\"freedom,\",\"3.32\",\"3.66\"\n\"video/blackjournal.mp4\","
+      "size": 8784,
+      "lines": 183,
+      "head": "path,text,start,end\n\"video/blackjournal.mp4\",\"In\",\"0\",\"0.34\"\n\"video/blackjournal.mp4\",\"terms\",\"0.34\",\"0.52\"\n\"video/blackjournal.mp4\",\"of\",\"0.52\",\"0.78\"\n\"video/blackjournal.mp4\",\"the\",\"0.78\",\"0.96\"\n\"video/blackjournal.mp4\",\"sisters\",\"0.96\",\"1.24\"\n\"video/blackjournal.mp4\",\"and\",\"1.24\",\"1.42\"\n\"video/blackjournal.mp4\",\"brothers\",\"1.42\",\"1.62\"\n\"video/blackjournal.mp4\",\"who\",\"1.62\",\"1.82\"\n\"video/blackjournal.mp4\",\"have\",\"1.82\",\"1.96\"\n\"video/blackjournal.mp4\",\"worked\",\"1.96\",\"2.24\"\n\"video/blackjournal.mp4\",\"for\",\"2.24\",\"3.16\"\n\"video/blackjournal.mp4\",\"your\",\"3.16\",\"3.32\"\n\"video/blackjournal.mp4\",\"fre"
     }
   ]
 }

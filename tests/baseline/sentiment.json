@@ -8,7 +8,7 @@
   "loadSeconds": 0.4,
   "autoRun": true,
   "totalSeconds": 1.9,
-  "timeLabel": "Finished in 0.1 seconds.",
+  "timeLabel": "Finished in 0.0 seconds.",
   "output": {
     "textLength": 77,
     "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Sentiment: NEGATIVE (99.95%)",
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 115,
+      "size": 114,
       "lines": 2,
-      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"NEGATIVE\",\"0.9995099902153015\""
+      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"NEGATIVE\",\"0.999500572681427\""
     }
   ]
 }

@@ -8,8 +8,8 @@ import {
   AutoTokenizer, AutoProcessor, SiglipTextModel, SiglipVisionModel, RawImage,
 } from '../../extern/transformers.min.js';
 
-export async function load({ task, model, dtype }, onProgress) {
-  const settings = { dtype, device: 'wasm', progress_callback: onProgress };
+export async function load({ task, model, dtype, device }, onProgress) {
+  const settings = { dtype, device, progress_callback: onProgress };
   const withText = task === 'image-text-embedding';
 
   const [processor, vision, tokenizer, text] = await Promise.all([

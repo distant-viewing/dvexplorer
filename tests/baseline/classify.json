@@ -5,13 +5,13 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.7,
+  "loadSeconds": 0.5,
   "autoRun": true,
-  "totalSeconds": 2.2,
-  "timeLabel": "Finished in 0.2 seconds.",
+  "totalSeconds": 2,
+  "timeLabel": "Finished in 0.1 seconds.",
   "output": {
-    "textLength": 270,
-    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana (cropped) [link]\nPredicted Categories: fire screen, fireguard (38.54%); Afghan hound, Afghan (14.88%); golden retriever (6.33%); overskirt (2.73%); English setter (2.31%)",
+    "textLength": 342,
+    "textHead": "Russell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana (cropped) [link]\nPredicted Categories: golden retriever (31.15%); collie (19.27%); red wolf, maned wolf, Canis rufus, Canis niger (7.23%); dingo, warrigal, warragal, Canis dingo (4.75%); Shetland sheepdog, Shetland sheep dog, Shetland (3.89%)",
     "elements": {
       "img": 1,
       "canvas": 0,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 527,
+      "size": 599,
       "lines": 6,
-      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"fire screen, fireguard\",\"0.3854394555091858\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Afghan hound, Afghan\",\"0.14880666136741638\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.06334272772073746\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"overskirt\",\"0.027271192520856857\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"English setter\",\"0.02308688312768936\""
+      "head": "path,label,score\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"golden retriever\",\"0.3114899694919586\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"collie\",\"0.19265447556972504\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"red wolf, maned wolf, Canis rufus, Canis niger\",\"0.07227148115634918\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"dingo, warrigal, warragal, Canis dingo\",\"0.047489456832408905\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022vcrop.png\",\"Shetland sheepdog, Shetland sheep dog, Shetland\",\"0.03891146555542946\""
     }
   ]
 }

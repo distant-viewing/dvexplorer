@@ -10,8 +10,8 @@
   "totalSeconds": 2,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
-    "textLength": 150,
-    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Labels: toxic (87.19%); obscene (79.41%); insult (5.13%); severe_toxic (1.66%); identity_hate (0.42%)",
+    "textLength": 143,
+    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Labels: toxic (89.16%); obscene (76.38%); insult (3.29%); severe_toxic (1.34%); threat (0.19%)",
     "elements": {
       "img": 0,
       "canvas": 0,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 496,
+      "size": 488,
       "lines": 6,
-      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8719210624694824\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7940561175346375\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.051267221570014954\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.016631098464131355\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"identity_hate\",\"0.004248290788382292\""
+      "head": "path,input,label,score\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"toxic\",\"0.8916224837303162\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"obscene\",\"0.7638362646102905\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"insult\",\"0.03289904072880745\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"severe_toxic\",\"0.01342825498431921\"\n\"text/afismall.txt\",\"Frankly, my dear, I don't give a damn.\",\"threat\",\"0.0018748617731034756\""
     }
   ]
 }

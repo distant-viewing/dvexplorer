@@ -213,8 +213,11 @@ export async function startTool(tool) {
           }
         });
         await model.load({
-          task: tool.task, model: tool.model, dtype: tool.dtype, engine: tool.engine,
+          task: tool.task, model: tool.model, dtype: tool.dtype, gpu: tool.gpu, engine: tool.engine,
         });
+        $('model-device').textContent = model.device === 'webgpu'
+          ? ' loaded, using graphics card (WebGPU)'
+          : ' loaded, using processor (WebAssembly)';
       }
     } catch (error) {
       console.error(error);

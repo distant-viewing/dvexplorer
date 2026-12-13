@@ -4,13 +4,20 @@
 export class Model {
   // onProgress receives the download progress reports while a model loads
   constructor(onProgress) {
+    this.onProgress = onProgress;
     this.pending = new Map();
     this.nextId = 0;
+    this.start();
+  }
+
+  // start a worker, replacing the current one if there is one
+  start() {
+    this.worker?.terminate();
     this.worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
 
     this.worker.onmessage = ({ data }) => {
       if (data.type === 'progress') {
-        onProgress(data.progress);
+        this.onProgress(data.progress);
         return;
       }
       const { resolve, reject } = this.pending.get(data.id);
@@ -36,9 +43,20 @@ export class Model {
     });
   }
 
-  // config: { task, model, dtype, engine }
-  load(config) {
-    return this.request('load', config);
+  // config: { task, model, dtype, gpu, engine }, as in js/tools.js. Afterwards
+  // `device` says where the model runs: 'webgpu' or 'wasm'.
+  // If the model cannot be loaded on the graphics card, it is loaded for
+  // the processor in a new worker, as the failure can leave the old one
+  // unable to load anything.
+  async load(config) {
+    try {
+      ({ device: this.device } = await this.request('load', config));
+    } catch (error) {
+      if (!config.gpu) throw error;
+      console.warn('Loading on WebGPU failed; using WebAssembly instead.', error);
+      this.start();
+      ({ device: this.device } = await this.request('load', { ...config, gpu: false }));
+    }
   }
 
   run(input, options) {

@@ -56,7 +56,7 @@ const toolPanel = (tool) => `
     </div>
     <div id="annotation-options"></div>
     <div class="px-3 pt-1 pb-2 my-4 has-background-white-ter is-max-tablet">
-      <span class="is-code is-progress-label">Model load progress:</span>
+      <span class="is-code is-progress-label">Model load progress:<span id="model-device"></span></span>
       <progress class="progress is-success" id="file-progress-load" max="100" value="0"></progress>
       <span class="is-code is-progress-label">Model run progress:</span>
       <progress class="progress is-success" id="file-progress-run" max="100" value="0"></progress>

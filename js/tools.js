@@ -8,7 +8,10 @@
 //            'audiovideo' or 'text' (text pages have kind: 'text' instead)
 //   task     transformers.js pipeline task (omit when no model is used)
 //   model    Hugging Face model id       (omit when no model is used)
-//   dtype    model quantization, 'q8' unless stated
+//   dtype    form of the model used on the processor (WebAssembly): 'q8',
+//            the smallest, unless stated
+//   gpu      form of the model used on the graphics card (WebGPU) when the
+//            browser has one: 'fp16' unless stated; false to never use it
 //   engine   file in js/app/engines/ that loads and runs the model
 //            ('pipeline' unless stated)
 //   options  extra arguments passed to the model with every input
@@ -199,6 +202,8 @@ export const SECTIONS = [
         task: 'image-to-text',
         model: 'Xenova/vit-gpt2-image-captioning',
         options: { max_length: 30, num_beams: 4 },
+        // its fp16 form does not load, and its full form is close to 1 GB
+        gpu: false,
         starter: 'shepherd',
         python: 'caption.html',
       },
@@ -218,6 +223,7 @@ SECTIONS.forEach((section, sectionIndex) => {
     page.label = page.number ? `${page.number} ${page.title}` : page.title;
     page.kind ??= 'tool';
     page.dtype ??= 'q8';
+    page.gpu ??= 'fp16';
     if (page.python) page.python = PYTHON + page.python;
   }
 });

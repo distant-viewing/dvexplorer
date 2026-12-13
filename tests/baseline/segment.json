@@ -5,13 +5,13 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 1.4,
+  "loadSeconds": 1,
   "autoRun": true,
-  "totalSeconds": 2.9,
-  "timeLabel": "Finished in 0.8 seconds.",
+  "totalSeconds": 2.5,
+  "timeLabel": "Finished in 0.5 seconds.",
   "output": {
     "textLength": 252,
-    "textHead": "—\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nPredicted Segments: field (38.07%); person (29.53%); sky (25.69%); grass (3.09%); animal (2.44%); earth (0.74%); mountain (0.44%); rock (0.00%)",
+    "textHead": "—\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nPredicted Segments: field (31.66%); person (30.25%); sky (25.65%); grass (8.53%); animal (2.31%); earth (0.99%); mountain (0.61%); rock (0.01%)",
     "elements": {
       "img": 1,
       "canvas": 8,
@@ -29,7 +29,7 @@
       "type": "text/csv;charset=utf-8",
       "size": 722,
       "lines": 9,
-      "head": "path,label,proportion\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"field\",\"0.3806780663803532\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.2952885057289108\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"sky\",\"0.2568633354991733\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"grass\",\"0.030931892257386306\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"animal\",\"0.024376264507165762\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"earth\",\"0.007390268511328399\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\""
+      "head": "path,label,proportion\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"field\",\"0.3166220292335568\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.30253614575574606\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"sky\",\"0.2564829928738583\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"grass\",\"0.08530239879980772\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"animal\",\"0.02305827165972013\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"earth\",\"0.009862495575875712\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\","
     }
   ]
 }

@@ -12,10 +12,10 @@ const SIMPLIFY = {
     output.map(({ label, score, mask }) => ({ label, score, mask: plainImage(mask) })),
 };
 
-export async function load({ task, model, dtype }, onProgress) {
+export async function load({ task, model, dtype, device }, onProgress) {
   const run = await pipeline(task, model, {
     dtype,
-    device: 'wasm',
+    device,
     progress_callback: onProgress,
   });
   return { run, simplify: SIMPLIFY[task] ?? ((output) => output) };

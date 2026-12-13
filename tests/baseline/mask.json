@@ -5,13 +5,13 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 0.5,
+  "loadSeconds": 0.6,
   "autoRun": true,
-  "totalSeconds": 2,
+  "totalSeconds": 2.1,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
     "textLength": 129,
-    "textHead": "Frankly, my dear, I don't give a [MASK].\nPredicted Masks: damn (42.77%); shit (42.05%); fuck (5.53%); crap (3.22%); thing (0.82%)",
+    "textHead": "Frankly, my dear, I don't give a [MASK].\nPredicted Masks: shit (44.25%); damn (39.66%); fuck (6.32%); crap (4.25%); thing (0.52%)",
     "elements": {
       "img": 0,
       "canvas": 0,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 759,
+      "size": 761,
       "lines": 6,
-      "head": "path,input,score,token_id,token,phrase\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.4277288615703583\",\"4477\",\"damn\",\"Frankly, my dear, I don't give a damn.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.4204980134963989\",\"4170\",\"shit\",\"Frankly, my dear, I don't give a shit.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.05534517765045166\",\"9367\",\"fuck\",\"Frankly, my dear, I don't give a fuck.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.03218397498130798\",\"11074\",\"crap\",\"Frankly, my dear, I don't "
+      "head": "path,input,score,token_id,token,phrase\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.44247111678123474\",\"4170\",\"shit\",\"Frankly, my dear, I don't give a shit.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.3966285288333893\",\"4477\",\"damn\",\"Frankly, my dear, I don't give a damn.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.06324794888496399\",\"9367\",\"fuck\",\"Frankly, my dear, I don't give a fuck.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.04246266186237335\",\"11074\",\"crap\",\"Frankly, my dear, I don't"
     }
   ]
 }

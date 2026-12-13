@@ -8,11 +8,11 @@
   "loadSeconds": 0.3,
   "autoRun": false,
   "example": "Black Journal: Interview with Angela Davis 1972",
-  "totalSeconds": 2.7,
-  "timeLabel": "Finished in 0.9 seconds.",
+  "totalSeconds": 2.2,
+  "timeLabel": "Finished in 0.4 seconds.",
   "output": {
     "textLength": 716,
-    "textHead": "SPEAKER_2: 0.00 → 2.28 (98.93)\nSPEAKER_2: 2.85 → 3.75 (91.60)\nSPEAKER_2: 4.37 → 5.51 (97.58)\nSPEAKER_2: 5.79 → 7.84 (98.13)\nSPEAKER_2: 8.17 → 11.15 (99.05)\nSPEAKER_3: 12.48 → 16.94 (98.84)\nSPEAKER_3: 17.29 → 22.58 (99.17)\nSPEAKER_3: 23.24 → 26.75 (98.79)\nSPEAKER_3: 27.29 → 28.93 (96.79)\nSPEAKER_3: 29.45 → 30.55 (97.56)\nSPEAKER_3: 31.82 → 33.37 (97.80)\nSPEAKER_3: 34.79 → 39.10 (99.25)\nSPEAKER_3: 39.76 → 43.66 (99.27)\nSPEAKER_3: 44.93 → 45.50 (94.71)\nSPEAKER_3: 46.19 → 50.92 (98.30)\nSPEAKER_3: 52.32 → 60.01 (99.80)\nSPEAKER_3: 60.35 → 61.80 (98.29)\nSPEAKER_3: 62.49 → 64.20 (96.30)\nSPEAKER_3: 64.96 → 67.78 (98.93)\nSPEAKER_3: 67.98 → 70.23 (98.19)\nSPEAKER_3: 70.41 → 72.32 (98.63)\nSPEAKER_3: 72.64 → 73.01 (95.58)",
+    "textHead": "SPEAKER_2: 0.00 → 2.26 (99.14)\nSPEAKER_2: 2.85 → 3.75 (94.26)\nSPEAKER_2: 4.36 → 5.57 (95.76)\nSPEAKER_2: 5.69 → 7.82 (97.05)\nSPEAKER_2: 8.16 → 11.15 (99.14)\nSPEAKER_3: 12.46 → 16.97 (98.76)\nSPEAKER_3: 17.28 → 22.61 (99.11)\nSPEAKER_3: 23.22 → 26.75 (98.81)\nSPEAKER_3: 27.29 → 28.88 (97.92)\nSPEAKER_3: 29.45 → 30.57 (97.43)\nSPEAKER_3: 31.82 → 33.36 (98.30)\nSPEAKER_3: 34.78 → 39.08 (99.37)\nSPEAKER_3: 39.76 → 43.66 (99.55)\nSPEAKER_3: 44.93 → 45.50 (94.37)\nSPEAKER_3: 46.19 → 50.90 (99.09)\nSPEAKER_3: 52.31 → 60.02 (99.56)\nSPEAKER_3: 60.35 → 61.81 (98.34)\nSPEAKER_3: 62.49 → 64.20 (93.68)\nSPEAKER_3: 64.94 → 67.78 (98.82)\nSPEAKER_3: 67.98 → 70.19 (98.68)\nSPEAKER_3: 70.39 → 72.34 (98.44)\nSPEAKER_3: 72.64 → 73.01 (95.43)",
     "elements": {
       "img": 0,
       "canvas": 0,
@@ -28,9 +28,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 4450,
+      "size": 4458,
       "lines": 44,
-      "head": "path,id,start,stop,confidence,label\n\"video/blackjournal.mp4\",\"2\",\"0\",\"2.28005758305413\",\"0.9892876677968839\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"2.28005758305413\",\"2.85429430767517\",\"0.8804205267533637\",\"NO_SPEAKER\"\n\"video/blackjournal.mp4\",\"2\",\"2.85429430767517\",\"3.7494280254667918\",\"0.9160386214149606\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"3.7494280254667918\",\"4.374332696377923\",\"0.9012994946103772\",\"NO_SPEAKER\"\n\"video/blackjournal.mp4\",\"2\",\"4.374332696377923\",\"5.505916830189974\",\"0.9757556379685608\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"5.505916830189974\",\"5.7930351925004935\","
+      "head": "path,id,start,stop,confidence,label\n\"video/blackjournal.mp4\",\"2\",\"0\",\"2.2631682676240996\",\"0.9914406011664961\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"2.2631682676240996\",\"2.85429430767517\",\"0.8731619911032803\",\"NO_SPEAKER\"\n\"video/blackjournal.mp4\",\"2\",\"2.85429430767517\",\"3.7494280254667918\",\"0.9425674803785818\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"3.7494280254667918\",\"4.357443380947893\",\"0.8664984837649812\",\"NO_SPEAKER\"\n\"video/blackjournal.mp4\",\"2\",\"4.357443380947893\",\"5.573474091910096\",\"0.9576366958222121\",\"SPEAKER_2\"\n\"video/blackjournal.mp4\",\"0\",\"5.573474091910096\",\"5.69169929992031"
     }
   ]
 }
