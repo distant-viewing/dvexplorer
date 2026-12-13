@@ -5,13 +5,13 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 4.8,
+  "loadSeconds": 0.5,
   "autoRun": true,
-  "totalSeconds": 6.3,
-  "timeLabel": "Finished in 0.0 seconds.",
+  "totalSeconds": 2,
+  "timeLabel": "Finished in 0.1 seconds.",
   "output": {
     "textLength": 136,
-    "textHead": "Love this movie and have for years!\nPredicted Stars: 5 stars (90.65%); 4 stars (8.34%); 3 stars (0.77%); 1 star (0.13%); 2 stars (0.11%)",
+    "textHead": "Love this movie and have for years!\nPredicted Stars: 5 stars (90.97%); 4 stars (8.04%); 3 stars (0.74%); 1 star (0.14%); 2 stars (0.10%)",
     "elements": {
       "img": 0,
       "canvas": 0,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 491,
+      "size": 489,
       "lines": 6,
-      "head": "path,input,label,score\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"5 stars\",\"0.9064551591873169\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"4 stars\",\"0.08341958373785019\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"3 stars\",\"0.0077012223191559315\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"1 star\",\"0.0013467458775267005\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"2 stars\",\"0.0010772640816867352\""
+      "head": "path,input,label,score\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"5 stars\",\"0.9097347259521484\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"4 stars\",\"0.08042681217193604\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"3 stars\",\"0.007416733540594578\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"1 star\",\"0.0013798539293929935\"\n\"text/amazonsmall.txt\",\"Love this movie and have for years!\",\"2 stars\",\"0.001041862415149808\""
     }
   ]
 }

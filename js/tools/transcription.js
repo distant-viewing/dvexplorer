@@ -1,6 +1,8 @@
-import { player, audioSamples } from '../app/media.js';
+import { player, audioSamples, splitAtPauses, SAMPLE_RATE } from '../app/media.js';
 
 let language = null;   // the <select> under the buttons
+
+const round = (seconds) => Math.round(seconds * 100) / 100;
 
 export default {
   setup({ options }) {
@@ -23,16 +25,37 @@ export default {
     return { result };
   },
 
-  // the result is { text, chunks: [{ text, timestamp: [start, end] }] },
-  // with one chunk for every word
-  annotate: async (item, model) =>
-    model.run(await audioSamples(item.url), {
-      return_timestamps: 'word',
-      chunk_length_s: 30,
-      stride_length_s: 5,
-      language: language.value,
-      task: 'transcribe',
-    }),
+  // The result is { chunks: [{ text, timestamp: [start, end] }] }, with one
+  // chunk for every word and times in seconds.
+  //
+  // The model hears at most 30 seconds at once, so a longer recording is
+  // cut at pauses and transcribed piece by piece. (The library can do the
+  // cutting itself, with overlapping pieces, but version 4.3.2 then repeats
+  // words where two pieces meet.)
+  async annotate(item, model, { progress }) {
+    const options = { return_timestamps: 'word', language: language.value, task: 'transcribe' };
+    const pieces = splitAtPauses(await audioSamples(item.url));
+    const chunks = [];
+
+    for (const [index, piece] of pieces.entries()) {
+      const { chunks: words } = await model.run(piece.samples, options);
+
+      // Version 4.3.2 of the library reports, as the start of a word, the
+      // moment its first part has been said: for most words, the moment the
+      // word ends. So each word runs from the time reported for the word
+      // before it (or the start of the piece) to the time reported for it.
+      // With an older or corrected library, use the times as they come.
+      let from = piece.start;
+      for (const { text, timestamp: [reported] } of words) {
+        const length = piece.samples.length / SAMPLE_RATE;
+        const to = piece.start + Math.min(reported ?? length, length);
+        chunks.push({ text, timestamp: [round(from), round(Math.max(from, to))] });
+        from = Math.max(from, to);
+      }
+      progress((index + 1) / pieces.length);
+    }
+    return { chunks };
+  },
 
   // the words; click one to hear the recording from there
   show(slot, { chunks }) {

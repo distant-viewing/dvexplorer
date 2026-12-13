@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 4.9,
+  "loadSeconds": 0.5,
   "autoRun": true,
-  "totalSeconds": 6.4,
+  "totalSeconds": 2,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
     "textLength": 129,
@@ -27,9 +27,9 @@
   "downloads": [
     {
       "type": "text/csv;charset=utf-8",
-      "size": 761,
+      "size": 759,
       "lines": 6,
-      "head": "path,input,score,token_id,token,phrase\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.42772966623306274\",\"4477\",\"damn\",\"Frankly, my dear, I don't give a damn.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.4204975664615631\",\"4170\",\"shit\",\"Frankly, my dear, I don't give a shit.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.05534490942955017\",\"9367\",\"fuck\",\"Frankly, my dear, I don't give a fuck.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.03218390792608261\",\"11074\",\"crap\",\"Frankly, my dear, I don't"
+      "head": "path,input,score,token_id,token,phrase\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.4277288615703583\",\"4477\",\"damn\",\"Frankly, my dear, I don't give a damn.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.4204980134963989\",\"4170\",\"shit\",\"Frankly, my dear, I don't give a shit.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.05534517765045166\",\"9367\",\"fuck\",\"Frankly, my dear, I don't give a fuck.\"\n\"text/afimasksmall.txt\",\"Frankly, my dear, I don't give a [MASK].\",\"0.03218397498130798\",\"11074\",\"crap\",\"Frankly, my dear, I don't "
     }
   ]
 }
