@@ -42,9 +42,9 @@ const toolPanel = (tool) => `
       <h2 id="annotation-title">${escapeHtml(tool.label)}</h2>
       <div class="tags">
         <span class="tag is-warning is-hoverable is-rounded" id="modal-info-open">Learn More</span>
-        <a href="${tool.python}" target="_blank" rel="noopener noreferrer">
+        ${tool.python ? `<a href="${tool.python}" target="_blank" rel="noopener noreferrer">
           <span class="tag is-link is-hoverable is-rounded">Python</span>
-        </a>
+        </a>` : ''}
       </div>
       <div id="annotation-description"></div>
     </div>

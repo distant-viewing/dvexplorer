@@ -74,6 +74,17 @@ export const SECTIONS = [
         python: 'object.html',
       },
       {
+        id: 'heads',
+        title: 'Head Detection',
+        input: 'image',
+        engine: 'yolo',
+        model: 'distant-viewing/yolo26l-heads-ONNX',
+        // the smaller form misses heads and is no faster
+        dtype: 'fp16',
+        options: { threshold: 0.25 },
+        starter: 'shepherd',
+      },
+      {
         id: 'depth',
         title: 'Depth Estimation',
         input: 'image',
