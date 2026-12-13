@@ -14,7 +14,10 @@ the description, four buttons are shown with only the “Load Model” button
 initially available. Clicking on this will download the model files. The first
 time downloading the files may take a minute or two to finish, with subsequent
 loading usually faster through cached model versions. The model load progress
-can be seen in the progress directly below the buttons.
+can be seen in the progress directly below the buttons. Models run on your
+computer's graphics card when the browser allows it, which is much faster,
+and on its processor otherwise; the line above the progress bar says which is
+being used.
 
 After the model has loaded, buttons for selecting either an example dataset or
 uploading your own data are shown. The load example (a good place to start)

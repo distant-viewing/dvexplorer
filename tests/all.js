@@ -5,6 +5,11 @@
 //
 // The result (also in window.__all) says how each page ended; the snapshots
 // themselves are written to tests/baseline/ for `git diff`.
+//
+// run(['classify', 'object']) runs only those pages, and
+// run(undefined, { processor: true }) runs every page with its model kept
+// off the graphics card, as on a computer without one. (Its numbers differ
+// a little from the baselines, which were made with a graphics card.)
 
 import { PAGES } from '../js/tools.js';
 
@@ -13,13 +18,15 @@ const EXAMPLE = { transcription: 2, diarization: 2 };
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export async function run(ids = PAGES.filter((page) => page.kind === 'tool').map((page) => page.id)) {
+const TOOLS = PAGES.filter((page) => page.kind === 'tool').map((page) => page.id);
+
+export async function run(ids = TOOLS, { processor = false } = {}) {
   const all = (window.__all = {});
   for (const id of ids) {
     const frame = document.createElement('iframe');
     frame.style.cssText =
       'position:fixed;left:0;top:0;width:1200px;height:800px;opacity:0.01;pointer-events:none';
-    frame.src = `/dvexplorer/pages/${id}/`;
+    frame.src = `/dvexplorer/pages/${id}/${processor ? '?processor' : ''}`;
     document.body.append(frame);
     await new Promise((resolve) => frame.addEventListener('load', resolve));
     await wait(800);

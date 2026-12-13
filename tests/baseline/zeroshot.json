@@ -10,8 +10,8 @@
   "totalSeconds": 2.6,
   "timeLabel": "Finished in 0.0 seconds.",
   "output": {
-    "textLength": 0,
-    "textHead": "",
+    "textLength": 127,
+    "textHead": "Best matches\nMap\nType a description above and press Enter. The numbers are the chance, out of 100, that it describes the image:",
     "elements": {
       "img": 188,
       "canvas": 0,

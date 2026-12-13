@@ -51,16 +51,20 @@ const describeOutput = function () {
 };
 
 const run = async function (snap, timeoutMs, example) {
-  const blobs = [];
+  // keep what Download Output saves, instead of saving it
+  const made = new Map();   // address -> Blob, for every address created
+  const saved = [];
   const createObjectURL = URL.createObjectURL.bind(URL);
   URL.createObjectURL = (obj) => {
-    if (obj instanceof Blob) blobs.push(obj);
-    return createObjectURL(obj);
+    const url = createObjectURL(obj);
+    if (obj instanceof Blob) made.set(url, obj);
+    return url;
   };
   const anchorClick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
     if (this.hasAttribute('download')) {
       snap.downloadNames.push(this.download);
+      if (made.has(this.href)) saved.push(made.get(this.href));
       return;
     }
     anchorClick.call(this);
@@ -106,8 +110,8 @@ const run = async function (snap, timeoutMs, example) {
   snap.output = describeOutput();
 
   $('annotation-download').click();
-  await sleep(1500);
-  snap.downloads = await Promise.all(blobs.slice(-3).map(describeBlob));
+  await until(() => saved.length > 0, 20000);
+  snap.downloads = await Promise.all(saved.map(describeBlob));
   return 'done';
 };
 

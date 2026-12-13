@@ -10,8 +10,8 @@
   "totalSeconds": 1.9,
   "timeLabel": "Finished in 0.0 seconds.",
   "output": {
-    "textLength": 77,
-    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Sentiment: NEGATIVE (99.95%)",
+    "textLength": 74,
+    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Sentiment\nNEGATIVE\n99.95%",
     "elements": {
       "img": 0,
       "canvas": 0,

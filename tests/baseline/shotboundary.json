@@ -8,8 +8,8 @@
   "loadSeconds": 0,
   "autoRun": false,
   "example": "Steamboat Willie 1928",
-  "totalSeconds": 12.4,
-  "timeLabel": "Finished in 10.8 seconds.",
+  "totalSeconds": 13,
+  "timeLabel": "Finished in 11.4 seconds.",
   "output": {
     "textLength": 70,
     "textHead": "Total Shots: 2\nAverage Length: 14.01 seconds\n00:00:00.000\n00:00:04.733",
@@ -26,16 +26,6 @@
     "options": ""
   },
   "downloads": [
-    {
-      "type": "image/png",
-      "size": 218114
-    },
-    {
-      "type": "text/javascript",
-      "size": 45319,
-      "lines": 2,
-      "head": "const{Array:e,Object:t,Number:n,Math:r,Error:s,Uint8Array:i,Uint16Array:o,Uint32Array:c,Int32Array:f,Map:a,DataView:l,Promise:u,TextEncoder:w,crypto:h,postMessage:d,TransformStream:p,ReadableStream:y,WritableStream:m,CompressionStream:b,DecompressionStream:g}=self,k=void 0,v=\"undefined\",S=\"function\";class z{constructor(e){return class extends p{constructor(t,n){const r=new e(n);super({transform(e,t){t.enqueue(r.append(e))},flush(e){const t=r.flush();t&&e.enqueue(t)}})}}}}const C=[];for(let e=0;256>e;e++){let t=e;for(let e=0;8>e;e++)1&t?t=t>>>1^3988292384:t>>>=1;C[e]=t}class x{constructor(e){th"
-    },
     {
       "type": "application/zip",
       "size": 378537

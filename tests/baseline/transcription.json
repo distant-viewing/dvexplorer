@@ -5,10 +5,10 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 1.2,
+  "loadSeconds": 1.3,
   "autoRun": false,
   "example": "Black Journal: Interview with Angela Davis 1972",
-  "totalSeconds": 8.5,
+  "totalSeconds": 8.6,
   "timeLabel": "Finished in 5.7 seconds.",
   "output": {
     "textLength": 1049,

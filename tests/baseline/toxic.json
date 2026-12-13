@@ -8,10 +8,10 @@
   "loadSeconds": 0.5,
   "autoRun": true,
   "totalSeconds": 2,
-  "timeLabel": "Finished in 0.1 seconds.",
+  "timeLabel": "Finished in 0.0 seconds.",
   "output": {
-    "textLength": 143,
-    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Labels: toxic (89.16%); obscene (76.38%); insult (3.29%); severe_toxic (1.34%); threat (0.19%)",
+    "textLength": 128,
+    "textHead": "Frankly, my dear, I don't give a damn.\nPredicted Labels\ntoxic\n89.16%\nobscene\n76.38%\ninsult\n3.29%\nsevere_toxic\n1.34%\nthreat\n0.19%",
     "elements": {
       "img": 0,
       "canvas": 0,

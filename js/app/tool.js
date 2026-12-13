@@ -46,6 +46,11 @@ import {
 
 const $ = (id) => document.getElementById(id);
 
+// Adding ?processor to a page's address keeps its model off the graphics
+// card: for computers on which the graphics card gives trouble, and for
+// testing what visitors without one will see.
+const PROCESSOR_ONLY = new URLSearchParams(location.search).has('processor');
+
 // enabled: can be clicked; active: drawn in green; loading: shows a spinner
 const setButton = function (id, { enabled = false, active = false, loading = false } = {}) {
   const button = $(id);
@@ -214,7 +219,7 @@ export async function startTool(tool) {
         });
         await model.load({
           task: tool.task, model: tool.model, segmenter: tool.segmenter,
-          dtype: tool.dtype, gpu: tool.gpu, engine: tool.engine,
+          dtype: tool.dtype, gpu: PROCESSOR_ONLY ? false : tool.gpu, engine: tool.engine,
         });
         $('model-device').textContent = model.device === 'webgpu'
           ? ' loaded, using graphics card (WebGPU)'

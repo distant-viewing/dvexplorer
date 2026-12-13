@@ -5,9 +5,9 @@
   "downloadNames": [
     "data.csv"
   ],
-  "loadSeconds": 3.6,
+  "loadSeconds": 0.5,
   "autoRun": true,
-  "totalSeconds": 5.1,
+  "totalSeconds": 2,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
     "textLength": 143,

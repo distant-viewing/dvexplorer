@@ -10,8 +10,8 @@
   "totalSeconds": 2.1,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
-    "textLength": 136,
-    "textHead": "Love this movie and have for years!\nPredicted Stars: 5 stars (91.49%); 4 stars (7.65%); 3 stars (0.65%); 1 star (0.12%); 2 stars (0.09%)",
+    "textLength": 121,
+    "textHead": "Love this movie and have for years!\nPredicted Stars\n5 stars\n91.49%\n4 stars\n7.65%\n3 stars\n0.65%\n1 star\n0.12%\n2 stars\n0.09%",
     "elements": {
       "img": 0,
       "canvas": 0,

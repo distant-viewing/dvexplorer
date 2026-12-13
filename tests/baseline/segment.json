@@ -3,15 +3,15 @@
   "status": "done",
   "errors": [],
   "downloadNames": [
-    "data.csv"
+    "data.zip"
   ],
-  "loadSeconds": 1.2,
+  "loadSeconds": 1.1,
   "autoRun": true,
-  "totalSeconds": 2.7,
+  "totalSeconds": 2.6,
   "timeLabel": "Finished in 0.5 seconds.",
   "output": {
-    "textLength": 268,
-    "textHead": "—\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nPredicted Segments: field (35.29%); sky (25.63%); animal (17.52%); person (17.11%); grass (3.19%); fence (0.92%); hill (0.29%); mountain (0.06%); earth (0.00%)",
+    "textLength": 241,
+    "textHead": "—\nRussell Lee, August 1942 Shepherd with his horse and dog on Gravelly Range, Madison County, Montana [link]\nPredicted Segments\nfield\n35.29%\nsky\n25.63%\nanimal\n17.52%\nperson\n17.11%\ngrass\n3.19%\nfence\n0.92%\nhill\n0.29%\nmountain\n0.06%\nearth\n0.00%",
     "elements": {
       "img": 1,
       "canvas": 9,
@@ -26,10 +26,8 @@
   },
   "downloads": [
     {
-      "type": "text/csv;charset=utf-8",
-      "size": 814,
-      "lines": 10,
-      "head": "path,label,proportion\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"field\",\"0.35288135951358407\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"sky\",\"0.2563033866341262\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"animal\",\"0.17519796305393998\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"person\",\"0.17109607349064726\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"grass\",\"0.03186690121128561\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\",\"fence\",\"0.009191613445111805\"\n\"img/fsac/service-pnp-fsac-1a35000-1a35000-1a35022v.png\""
+      "type": "application/zip",
+      "size": 92360
     }
   ]
 }

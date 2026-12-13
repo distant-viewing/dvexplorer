@@ -10,8 +10,8 @@
   "totalSeconds": 2.5,
   "timeLabel": "Finished in 0.1 seconds.",
   "output": {
-    "textLength": 127,
-    "textHead": "Frankly, my dear, I don't give a [MASK].\nPredicted Masks: damn (48.50%); shit (15.73%); fig (7.05%); crap (6.50%); fuck (6.30%)",
+    "textLength": 112,
+    "textHead": "Frankly, my dear, I don't give a [MASK].\nPredicted Masks\ndamn\n48.50%\nshit\n15.73%\nfig\n7.05%\ncrap\n6.50%\nfuck\n6.30%",
     "elements": {
       "img": 0,
       "canvas": 0,
