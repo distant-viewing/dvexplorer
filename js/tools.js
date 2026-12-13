@@ -177,6 +177,7 @@ export const SECTIONS = [
         input: 'audiovideo',
         task: 'automatic-speech-recognition',
         model: 'onnx-community/whisper-small_timestamped',
+        examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
         python: 'transcription.html',
       },
       {
@@ -185,6 +186,7 @@ export const SECTIONS = [
         input: 'audiovideo',
         engine: 'diarization',
         model: 'onnx-community/pyannote-segmentation-3.0',
+        examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
         python: 'diarization.html',
       },
     ],

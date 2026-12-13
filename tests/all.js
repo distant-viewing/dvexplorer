@@ -14,7 +14,7 @@
 import { PAGES } from '../js/tools.js';
 
 // pages with nothing to run on their own use this example from their list
-const EXAMPLE = { transcription: 2, diarization: 2 };
+const EXAMPLE = { transcription: 1, diarization: 1 };
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
