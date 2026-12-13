@@ -165,6 +165,7 @@ export const SECTIONS = [
         // Python module dvt (tests/shots.py); it works nothing out itself.
         stored: 'tests/shots.py',
         upload: false,
+        examples: ['blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
         note: 'This page shows shots found ahead of time in the example ' +
           'videos. It cannot look for shots in your own files: for that, ' +
           'we recommend the Python code linked above.',

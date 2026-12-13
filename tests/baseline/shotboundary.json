@@ -7,14 +7,14 @@
   ],
   "loadSeconds": 0,
   "autoRun": false,
-  "example": "Steamboat Willie 1928",
+  "example": "Black Journal: Interview with Angela Davis 1972",
   "totalSeconds": 1.7,
   "timeLabel": "Showing results that were saved earlier.",
   "output": {
-    "textLength": 57,
-    "textHead": "Total Shots: 1\nAverage Length: 28.02 seconds\n00:00:00.000",
+    "textLength": 83,
+    "textHead": "Total Shots: 3\nAverage Length: 24.34 seconds\n00:00:00.000\n00:00:00.400\n00:00:11.378",
     "elements": {
-      "img": 1,
+      "img": 3,
       "canvas": 0,
       "svg": 0,
       "video": 1,
@@ -28,7 +28,7 @@
   "downloads": [
     {
       "type": "application/zip",
-      "size": 161969
+      "size": 561136
     }
   ]
 }

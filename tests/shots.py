@@ -18,6 +18,9 @@ import dvt
 ROOT = Path(__file__).resolve().parent.parent
 STORED = ROOT / "stored" / "shotboundary"
 
+# the examples the page offers: `examples` of its entry in js/tools.js
+SHOWN = ["blackjournal", "women", "taskmaster", "sotu", "macron"]
+
 
 def main():
     examples = json.loads((ROOT / "info" / "examples.json").read_text())
@@ -25,7 +28,7 @@ def main():
     STORED.mkdir(parents=True, exist_ok=True)
 
     for key, example in examples.items():
-        if example["type"] != "video":
+        if key not in SHOWN:
             continue
         results, names = [], []
         for entry in example["short"]:
