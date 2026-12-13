@@ -3,7 +3,8 @@ different speakers are speaking in an audio recording. It is very useful for
 studying film and television data, often being paired with the transcription
 task. Note that the model used here begins to have trouble when the number of
 speakers is large. The Python code provides some ways of addressing this issue
-with larger datasets.
+with larger datasets. The strip under the recording has a row for each
+speaker; clicking a stretch of speech there, or in the list below, plays it.
 
 ### References
 

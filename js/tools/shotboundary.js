@@ -2,7 +2,8 @@
 // No model is involved: a frame starts a new shot when a very small copy of
 // it differs enough from the small copy of the previous frame.
 
-import { player } from '../app/media.js';
+import { player, timeline } from '../app/media.js';
+import { colour } from '../app/views.js';
 import { formatTime, once } from '../app/inputs.js';
 import { toCsv, toZip } from '../app/download.js';
 
@@ -31,12 +32,13 @@ export default {
   },
 
   place(item, output) {
-    player(item, output);
+    const video = player(item, output);
+    const strip = document.createElement('div');
     const result = document.createElement('ul');
     result.className = 'pt-4';
     const frames = document.createElement('div');
-    output.append(result, frames);
-    return { result, frames };
+    output.append(strip, result, frames);
+    return { video, strip, result, frames };
   },
 
   // Returns { duration, shots: [{ start, end, score, image }] }: times in
@@ -98,7 +100,18 @@ export default {
     return { duration: video.duration, shots };
   },
 
+  // the shots as a strip under the player, in two colours by turns, and
+  // what they add up to
   show(slot, { duration, shots }) {
+    slot.strip.replaceWith(timeline(slot.video, duration, [{
+      name: '',
+      parts: shots.map(({ start, end }, index) => ({
+        start,
+        end,
+        title: `Shot ${index + 1}: ${formatTime(start)} \u2192 ${formatTime(end)}`,
+        rgb: colour(index % 2 === 0 ? 1 : 3),
+      })),
+    }]));
     slot.result.innerHTML = `
       <li><strong>Total Shots</strong>:
         <span class="has-text-success">${shots.length}</span></li>

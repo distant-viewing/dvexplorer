@@ -7,7 +7,9 @@ model. Here, we first run an embedding over the entire collection and then, on
 the right, allow for inputting a search string. We suggest starting with the
 large example datasets as they have pre-computed embeddings and quickly show
 the powerful possibilities of this approach. The model understands many
-languages, so the search string does not have to be in English.
+languages, so the search string does not have to be in English. The Map
+button lays out the whole collection with similar images near each other;
+after a search, the images that match it stand out there and the others fade.
 
 ### References
 

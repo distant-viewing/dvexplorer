@@ -96,6 +96,50 @@ const map = function (results, onChoose) {
   return square;
 };
 
+// Two views of a set of embeddings, with buttons to move between them: a
+// list, which the caller fills in, and the map, which is drawn the first
+// time it is opened.
+//
+//   name, hint        the list's button, and the line of advice above it
+//   mapHint           the line of advice above the map
+//   onChoose(entry)   called when an image on the map is clicked
+//   onMap(square)     called once the map has been drawn
+//
+// Returns { list, open }: the element for the list, and a function that
+// shows the view named 'list' or 'map'.
+export const twoViews = function (output, results, { name, hint, mapHint, onChoose, onMap }) {
+  output.insertAdjacentHTML('beforeend', `
+    <div class="tabs is-centered is-small is-toggle embed-views">
+      <ul>
+        <li class="is-active" data-view="list"><a>${name}</a></li>
+        <li data-view="map"><a>Map</a></li>
+      </ul>
+    </div>
+    <div data-view="list">
+      <span class="pb-3"><strong>${hint}</strong></span>
+    </div>
+    <div data-view="map" hidden>
+      <span class="pb-3"><strong>${mapHint}</strong></span>
+    </div>`);
+  const list = output.querySelector('div[data-view="list"]');
+  const mapped = output.querySelector('div[data-view="map"]');
+  const tabs = [...output.querySelectorAll('.embed-views li')];
+
+  const open = function (view) {
+    for (const tab of tabs) tab.classList.toggle('is-active', tab.dataset.view === view);
+    list.hidden = view !== 'list';
+    mapped.hidden = view !== 'map';
+    if (view === 'map' && !mapped.querySelector('.embed-map')) {
+      const square = map(results, onChoose);
+      mapped.append(square);
+      onMap?.(square);
+    }
+    output.scrollTop = 0;
+  };
+  for (const tab of tabs) tab.addEventListener('click', () => open(tab.dataset.view));
+  return { list, open };
+};
+
 export default {
   annotate: embedImage,
 
@@ -104,42 +148,10 @@ export default {
   // likeness to that one. The second is a map with similar images near each
   // other; clicking an image there shows the first view for that image.
   finish(output, results) {
-    output.insertAdjacentHTML('beforeend', `
-      <div class="tabs is-centered is-small is-toggle embed-views">
-        <ul>
-          <li class="is-active" data-view="nearest"><a>Most similar</a></li>
-          <li data-view="map"><a>Map</a></li>
-        </ul>
-      </div>
-      <div data-view="nearest">
-        <span class="pb-3"><strong>Click any number under one of the images to resort:</strong></span>
-      </div>
-      <div data-view="map" hidden>
-        <span class="pb-3"><strong>Similar images are near each other. Click an image to see those most similar to it:</strong></span>
-      </div>`);
-    const nearest = output.querySelector('div[data-view="nearest"]');
-    const mapped = output.querySelector('div[data-view="map"]');
-    const tabs = [...output.querySelectorAll('.embed-views li')];
-
-    const open = function (view) {
-      for (const tab of tabs) tab.classList.toggle('is-active', tab.dataset.view === view);
-      nearest.hidden = view !== 'nearest';
-      mapped.hidden = view !== 'map';
-      // the map is only worked out when it is first looked at
-      if (view === 'map' && !mapped.querySelector('.embed-map')) {
-        mapped.append(map(results, (entry) => {
-          sortBy(entry);
-          open('nearest');
-        }));
-      }
-      output.scrollTop = 0;
-    };
-    for (const tab of tabs) tab.addEventListener('click', () => open(tab.dataset.view));
-
     let grid;
     const sortBy = function (chosen) {
       const scores = results.map(({ result }) => similarity(result, chosen.result));
-      grid = gallery(nearest, ranked(results, scores), {
+      grid = gallery(views.list, ranked(results, scores), {
         grid,
         highlightFirst: true,
         onScore: (item) => {
@@ -148,6 +160,16 @@ export default {
         },
       });
     };
+
+    const views = twoViews(output, results, {
+      name: 'Most similar',
+      hint: 'Click any number under one of the images to resort:',
+      mapHint: 'Similar images are near each other. Click an image to see those most similar to it:',
+      onChoose: (entry) => {
+        sortBy(entry);
+        views.open('list');
+      },
+    });
     sortBy(results[0]);
   },
 

@@ -3,7 +3,8 @@ it into a machine-readable text of the words being spoken. Most models, as is
 the one here, are language-dependent. You must select your desired language
 from the menu below before getting started. The model output provides a
 timestamp for where a word is spoken. Clicking on a word in the transcript
-will jump the video to the time stamp when it predicts the word being spoken.
+will jump the video to the time stamp when it predicts the word being spoken,
+and the word being said is marked while the video plays.
 
 ### References
 

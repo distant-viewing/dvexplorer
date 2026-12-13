@@ -18,11 +18,11 @@ export default {
   },
 
   place(item, output) {
-    player(item, output);
+    const video = player(item, output);
     const result = document.createElement('p');
     result.className = 'pt-4';
     output.append(result);
-    return { result };
+    return { video, result };
   },
 
   // The result is { chunks: [{ text, timestamp: [start, end] }] }, with one
@@ -57,8 +57,17 @@ export default {
     return { chunks };
   },
 
-  // the words; click one to hear the recording from there
+  // the words; click one to hear the recording from there. While the
+  // recording plays, the word being said is marked.
   show(slot, { chunks }) {
+    slot.video.addEventListener('timeupdate', () => {
+      const now = slot.video.currentTime;
+      [...slot.result.children].forEach((word, index) => {
+        const [start, end] = chunks[index].timestamp;
+        word.classList.toggle('is-spoken', start <= now && now < end);
+      });
+    });
+
     for (const { text, timestamp: [start, end] } of chunks) {
       const word = document.createElement('span');
       word.className = 'seek';

@@ -8,8 +8,8 @@
   "loadSeconds": 0,
   "autoRun": false,
   "example": "Steamboat Willie 1928",
-  "totalSeconds": 12.2,
-  "timeLabel": "Finished in 10.7 seconds.",
+  "totalSeconds": 12.4,
+  "timeLabel": "Finished in 10.8 seconds.",
   "output": {
     "textLength": 70,
     "textHead": "Total Shots: 2\nAverage Length: 14.01 seconds\n00:00:00.000\n00:00:04.733",

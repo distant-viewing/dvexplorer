@@ -722,12 +722,13 @@ figcaption {
   object-fit: cover;
   cursor: pointer;
   border-radius: 2px;
-  transition: transform 120ms;
+  transition: transform 120ms, opacity 300ms;
 }
 
 .embed-map img:hover {
   transform: scale(2.5);
-  z-index: 2;
+  z-index: 200 !important;
+  opacity: 1 !important;
   box-shadow: 0 0 6px rgb(0 0 0 / 50%);
 }
 
@@ -809,4 +810,59 @@ figcaption .score-bar {
 
 .bounding-box.is-dimmed {
   opacity: 0.15;
+}
+
+/* a strip under the player showing what was found along a recording */
+.timeline {
+  --played: 0%;
+  margin: 10px 0 4px;
+  font-size: 0.75em;
+}
+
+.timeline-lane {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.timeline-name {
+  flex: 0 0 7.5em;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.timeline-track {
+  position: relative;
+  flex: 1;
+  height: 18px;
+  background-color: hsl(0deg 0% 93%);
+}
+
+.timeline-part {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 1px;
+  box-shadow: inset -1px 0 0 white;
+}
+
+.timeline-part:hover {
+  filter: brightness(0.85);
+}
+
+/* how far the recording has played */
+.timeline-track::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: var(--played);
+  width: 2px;
+  background-color: black;
+  pointer-events: none;
+}
+
+.seek.is-spoken {
+  background-color: hsl(var(--bulma-warning-h), var(--bulma-warning-s), 80%);
 }

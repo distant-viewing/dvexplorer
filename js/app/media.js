@@ -22,6 +22,51 @@ export function player(item, output) {
   return video;
 }
 
+// A strip under the player that shows what was found along the recording.
+// Clicking a part plays the recording from where the part starts, and a
+// line moves along the strip as the recording plays.
+//
+//   length   how long the recording is, in seconds
+//   lanes    [{ name, parts }], drawn one under the other; name may be
+//            empty. parts is [{ start, end, title, rgb }]: times in seconds,
+//            the words shown when pointing at the part, and its colour as
+//            [red, green, blue]
+export function timeline(video, length, lanes) {
+  const strip = document.createElement('div');
+  strip.className = 'timeline';
+
+  for (const { name, parts } of lanes) {
+    const lane = document.createElement('div');
+    lane.className = 'timeline-lane';
+    const label = document.createElement('span');
+    label.className = 'timeline-name';
+    label.textContent = name;
+    const track = document.createElement('div');
+    track.className = 'timeline-track';
+
+    for (const { start, end, title, rgb } of parts) {
+      const part = document.createElement('span');
+      part.className = 'timeline-part seek';
+      part.dataset.timestamp = start;
+      part.title = title;
+      Object.assign(part.style, {
+        left: `${(100 * start) / length}%`,
+        width: `${(100 * (end - start)) / length}%`,
+        backgroundColor: `rgb(${rgb.join(' ')})`,
+      });
+      track.append(part);
+    }
+    if (name !== '') lane.append(label);
+    lane.append(track);
+    strip.append(lane);
+  }
+
+  video.addEventListener('timeupdate', () => {
+    strip.style.setProperty('--played', `${(100 * video.currentTime) / length}%`);
+  });
+  return strip;
+}
+
 // The sound of a video or audio file as samples at 16 kHz (first channel).
 export async function audioSamples(url) {
   const response = await fetch(url);
