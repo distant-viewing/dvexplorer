@@ -35,10 +35,6 @@
 //   examples restricts the example list to these keys of info/examples.json
 //   notebook file in notebooks/ that shows how to do the same in Python;
 //            the 'Python' tag opens it in Google Colab
-//   python   for pages that have no notebook yet: page of the older Python
-//            tutorial site linked from the 'Python' tag instead
-
-const PYTHON = 'https://distantviewing.org/dvscripts/';
 
 // Colab opens a notebook straight from GitHub when given its place there.
 const COLAB =
@@ -76,14 +72,14 @@ export const SECTIONS = [
         title: 'Brightness + Hue',
         input: 'image-corpus',
         starter: 'met/long',
-        python: 'tutorial-digital-images.html',
+        notebook: 'dvexplorer-image-metrics.ipynb',
       },
       {
         id: 'color',
         title: 'Color',
         input: 'image-corpus',
         starter: 'met/long',
-        python: 'tutorial-digital-images.html',
+        notebook: 'dvexplorer-image-color.ipynb',
       },
       {
         id: 'classify',
@@ -96,7 +92,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherdCropped',
-        python: 'classification.html',
+        notebook: 'dvexplorer-image-classify.ipynb',
       },
       {
         id: 'object',
@@ -111,7 +107,7 @@ export const SECTIONS = [
         // which of them are shown
         options: { threshold: 0.05 },
         starter: 'shepherd',
-        python: 'object.html',
+        notebook: 'dvexplorer-image-object.ipynb',
       },
       {
         id: 'heads',
@@ -133,7 +129,7 @@ export const SECTIONS = [
         model: 'onnx-community/depth-anything-v2-small-ONNX',
         starter: 'shepherd',
         longSets: false,
-        python: 'depth.html',
+        notebook: 'dvexplorer-image-depth.ipynb',
       },
       {
         id: 'segment',
@@ -147,7 +143,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherd',
-        python: 'segment.html',
+        notebook: 'dvexplorer-image-segment.ipynb',
       },
       {
         id: 'embed',
@@ -157,7 +153,7 @@ export const SECTIONS = [
         task: 'image-embedding',
         starter: 'met/long',
         precomputed: true,
-        python: 'embed.html',
+        notebook: 'dvexplorer-image-embed.ipynb',
       },
     ],
   },
@@ -173,7 +169,7 @@ export const SECTIONS = [
         task: 'image-text-embedding',
         starter: 'met/long',
         precomputed: true,
-        python: 'zeroshot.html',
+        notebook: 'dvexplorer-multimodal-zeroshot.ipynb',
       },
       {
         id: 'find',
@@ -184,6 +180,7 @@ export const SECTIONS = [
         segmenter: 'onnx-community/sam2.1-hiera-tiny-ONNX',
         longSets: false,
         starter: 'shepherd',
+        notebook: 'dvexplorer-multimodal-find.ipynb',
       },
       {
         id: 'caption',
@@ -200,7 +197,7 @@ export const SECTIONS = [
           decoder_model_merged: 'fp32',
         },
         starter: 'shepherd',
-        python: 'caption.html',
+        notebook: 'dvexplorer-multimodal-caption.ipynb',
       },
     ],
   },
@@ -220,7 +217,7 @@ export const SECTIONS = [
         note: 'This page shows shots found ahead of time in the example ' +
           'videos. It cannot look for shots in your own files: for that, ' +
           'we recommend the Python code linked above.',
-        python: 'shot.html',
+        notebook: 'dvexplorer-video-shots.ipynb',
       },
       {
         id: 'transcription',
@@ -229,24 +226,26 @@ export const SECTIONS = [
         task: 'automatic-speech-recognition',
         model: 'onnx-community/whisper-small_timestamped',
         examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
-        python: 'transcription.html',
+        notebook: 'dvexplorer-video-transcription.ipynb',
       },
       {
-        id: 'diarization',
-        title: 'Diarization',
+        id: 'phonetics',
+        title: 'Pitch + Voice',
         input: 'audiovideo',
-        engine: 'diarization',
-        model: 'onnx-community/pyannote-segmentation-3.0',
+        // measured on the page itself, with no model (js/app/phonetics.js),
+        // in a second or two; nothing is stored
+        stored: false,
+        starter: 'blackjournal/short',
         examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
-        python: 'diarization.html',
+        notebook: 'dvexplorer-video-phonetics.ipynb',
       },
     ],
   },
 ];
 
 // Fill in the derived fields: the section number ('2.3'), the full title
-// ('2.3 Image Classification') and the complete Python link (a notebook
-// in Colab when the page has one).
+// ('2.3 Image Classification') and the Python link (the page's notebook,
+// opened in Colab).
 SECTIONS.forEach((section, sectionIndex) => {
   let count = 0;
   for (const page of section.pages) {
@@ -259,7 +258,6 @@ SECTIONS.forEach((section, sectionIndex) => {
     page.dtype ??= 'q8';
     page.gpu ??= 'fp16';
     if (page.notebook) page.python = COLAB + page.notebook;
-    else if (page.python) page.python = PYTHON + page.python;
   }
 });
 

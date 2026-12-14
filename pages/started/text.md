@@ -46,14 +46,11 @@ find a specific model useful and want to apply it to a larger collection, or
 adapt it, the Python tag under the model name is the next step. It opens a
 notebook in [Google Colab](https://colab.research.google.com/), a free
 service that runs Python in your browser on Google's computers, so there is
-nothing to install; you only need a Google account. Each notebook runs the
-same model as its page using our Python library, the
-[Distant Viewing Toolkit](https://github.com/distant-viewing/dvt) (**dvt**),
+nothing to install; you only need a Google account. Each notebook runs a
+model like the one on its page, often a larger one, using our Python
+library, the [Distant Viewing Toolkit](https://github.com/distant-viewing/dvt) (**dvt**),
 on the same example collections or on files that you upload, and returns the
-results as tables that you can save. No prior knowledge of Python is assumed:
+results as tables that you can save. The pages that use no model, such as
+Brightness + Hue, have notebooks that work out the same measurements directly
+from the pixels. No prior knowledge of Python is assumed:
 the notebooks explain each step and can be run by clicking through them.
-
-We are moving the Python material to these notebooks one page at a time.
-Until a page has its notebook, its Python tag opens the page for that model
-in our earlier set of tutorials,
-[Distant Viewing Scripts](https://distantviewing.org/dvscripts/).
