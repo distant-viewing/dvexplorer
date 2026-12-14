@@ -99,6 +99,12 @@ await run(undefined, { processor: true });    // without the graphics card
 A run on the processor gives slightly different numbers, so look at its
 results and then put the baselines back with `git checkout tests/baseline`.
 
+Pitch + Voice measures sound with no model, in `js/app/phonetics.js`, which
+follows Praat. `tests/phonetics.py` compares what it gives with Praat's own
+numbers, as the `praat` annotator of `dvt` makes them, on the example videos;
+run it after changing that file, with a Python that has `dvt[voice]`, and
+ffmpeg and node (or, on a Mac, the `jsc` that comes with the system).
+
 ## Stored results
 
 A page shows its examples, and lets their output be downloaded, before the
