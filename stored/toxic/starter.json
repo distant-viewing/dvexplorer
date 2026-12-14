@@ -1,1 +1,0 @@
-{"model":"Xenova/toxic-bert","items":["text/afismall.txt"],"variants":{"":[[{"label":"toxic","score":0.891622},{"label":"obscene","score":0.763836},{"label":"insult","score":0.032899},{"label":"severe_toxic","score":0.0134283},{"label":"threat","score":0.00187486}]]}}

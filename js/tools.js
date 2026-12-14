@@ -4,8 +4,8 @@
 //
 //   id       page name: the folder under pages/ and the file in js/tools/
 //   title    shown in the menu and as the page heading
-//   input    what the tool takes: 'image', 'image-corpus', 'video',
-//            'audiovideo' or 'text' (text pages have kind: 'text' instead)
+//   input    what the tool takes: 'image', 'image-corpus', 'video' or
+//            'audiovideo' (pages of prose have kind: 'text' instead)
 //   task     transformers.js pipeline task (omit when no model is used)
 //   model    Hugging Face model id       (omit when no model is used)
 //   dtype    form of the model used on the processor (WebAssembly): 'q8',
@@ -239,59 +239,6 @@ export const SECTIONS = [
         model: 'onnx-community/pyannote-segmentation-3.0',
         examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
         python: 'diarization.html',
-      },
-    ],
-  },
-  {
-    title: 'Text',
-    icon: 'fa-book',
-    pages: [
-      {
-        id: 'sentiment',
-        title: 'Sentiment Analysis',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/distilbert-base-uncased-finetuned-sst-2-english',
-        starter: 'movieQuote',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'sentiment.html',
-      },
-      {
-        id: 'stars',
-        title: 'Review Prediction',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/bert-base-multilingual-uncased-sentiment',
-        options: { top_k: 5 },
-        starter: 'movieReview',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'review.html',
-      },
-      {
-        id: 'toxic',
-        title: 'Comment Labels',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/toxic-bert',
-        options: { top_k: 5 },
-        starter: 'movieQuote',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'comment.html',
-      },
-      {
-        id: 'mask',
-        title: 'Text Mask',
-        input: 'text',
-        task: 'fill-mask',
-        model: 'answerdotai/ModernBERT-base',
-        // At half precision on a graphics card its answers are nonsense,
-        // and at full precision it is a 600 MB download. On the processor
-        // it takes under a tenth of a second for a sentence.
-        dtype: 'fp16',
-        gpu: false,
-        starter: 'movieQuoteMasked',
-        examples: ['afimask'],
-        python: 'mask.html',
       },
     ],
   },

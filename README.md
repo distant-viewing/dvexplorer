@@ -1,7 +1,7 @@
 # Distant Viewing Explorer
 
-The Distant Viewing Explorer shows what computer vision, audio and text
-models do with visual and audiovisual collections. Every model runs in the
+The Distant Viewing Explorer shows what computer vision, multimodal and
+audio models do with visual and audiovisual collections. Every model runs in the
 visitor's browser: nothing is uploaded, and there is no server beyond one
 that hands out the files in this repository.
 
@@ -33,7 +33,7 @@ the page is reloaded.
 | `notebooks/` | Python notebooks, one for a page, opened in Google Colab by the page's Python tag (`notebook` in `js/tools.js`) |
 | `info/examples.json` | The example collections offered by the Load Example button |
 | `stored/<id>/` | Results for the examples, worked out ahead of time so that a page can show them before its model is loaded |
-| `img/`, `video/`, `text/`, `data/` | The examples themselves, and the colour lists of the Color page |
+| `img/`, `video/`, `data/` | The examples themselves, and the colour lists of the Color page |
 | `css/site.css` | The site's own styles, on top of Bulma (`css/bulma.css`) |
 | `tests/` | The page tests |
 

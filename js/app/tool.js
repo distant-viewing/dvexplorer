@@ -25,7 +25,7 @@
 //   ready(items)          true when these items can be run without the
 //                         model (for example, their results came with them)
 //   annotate(item, model, { slot, progress })   compute the result (default:
-//                         run the model on the item's text or url with the
+//                         run the model on the item's url with the
 //                         tool's `options`). `slot` is what place() returned
 //                         and progress(fraction) reports how far along a
 //                         long computation is, from 0 to 1
@@ -145,7 +145,7 @@ export async function startTool(tool) {
   const annotate = (item, extras) =>
     impl.annotate
       ? impl.annotate(item, model, extras)
-      : model.run(item.text ?? item.url, tool.options);
+      : model.run(item.url, tool.options);
 
   const context = {
     get model() { return model; },
