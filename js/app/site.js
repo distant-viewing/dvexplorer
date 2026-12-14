@@ -24,14 +24,19 @@ export const escapeHtml = (text) =>
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   );
 
+// The server says when a file last changed but not how long to keep it, so
+// a browser may go on using an old copy for days after the site is updated:
+// stored embeddings from an earlier model, for one. 'no-cache' asks the
+// server each time whether the copy is still current (a short answer when
+// it is).
 export const fetchText = async function (path) {
-  const response = await fetch(siteUrl(path));
+  const response = await fetch(siteUrl(path), { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
   return response.text();
 };
 
 export const fetchJson = async function (path) {
-  const response = await fetch(siteUrl(path));
+  const response = await fetch(siteUrl(path), { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
   return response.json();
 };

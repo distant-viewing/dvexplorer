@@ -1,0 +1,9 @@
+# The server gives each file a Last-Modified date but no Cache-Control, so
+# browsers guess how long to keep a copy and can use old scripts and stored
+# results for days after an update. Ask them to check with the server before
+# reusing the site's own code and data; images and video keep the default.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|json|md|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
