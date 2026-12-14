@@ -8,7 +8,7 @@ const navbar = () => `
   <nav id="elemNavbarTop" class="navbar is-fixed-top has-text-white-ter">
     <div class="navbar-brand">
       <a class="navbar-item" href="${pageUrl('welcome')}">
-        <img src="${siteUrl('icon/owl3.png')}" alt="" />&nbsp;Distant Viewing Explorer
+        <img src="${siteUrl('icon/dvexplorer_owl.png')}" alt="" />&nbsp;Distant Viewing Explorer
       </a>
     </div>
   </nav>`;
@@ -43,22 +43,27 @@ const toolPanel = (tool) => `
       <div class="tags">
         <span class="tag is-warning is-hoverable is-rounded" id="modal-info-open">Learn More</span>
         ${tool.python ? `<a href="${tool.python}" target="_blank" rel="noopener noreferrer">
-          <span class="tag is-link is-hoverable is-rounded">Python</span>
+          <span class="tag is-link is-hoverable is-rounded"
+            title="Open a Python notebook for this page in Google Colab"
+            >Python</span>
         </a>` : ''}
       </div>
       <div id="annotation-description"></div>
     </div>
     <div class="file is-small is-boxed buttons has-addons mb-3">
-      ${button('annotation-load', 'fa-laptop-code', 'Load<br />Model', false)}
       ${button('annotation-example', 'fa-cloud-arrow-up', 'Load<br />Example', true)}
-      ${button('annotation-upload', 'fa-file-arrow-up', 'Upload<br />Files…', true)}
+      ${tool.model ? button('annotation-load', 'fa-laptop-code', 'Load<br />Model', true) : ''}
+      ${tool.upload === false ? '' : button('annotation-upload', 'fa-file-arrow-up', 'Upload<br />Files…', true)}
       ${button('annotation-download', 'fa-file-arrow-down', 'Download<br />Output', true)}
     </div>
+    ${tool.note ? `<p class="notification is-info is-light p-3 mb-3">${escapeHtml(tool.note)}</p>` : ''}
+    <p id="annotation-hint" class="notification is-warning is-light p-3 mb-3" hidden></p>
     <div id="annotation-options"></div>
     <div class="px-3 pt-1 pb-2 my-4 has-background-white-ter is-max-tablet">
+      ${tool.model ? `
       <span class="is-code is-progress-label">Model load progress:<span id="model-device"></span></span>
-      <progress class="progress is-success" id="file-progress-load" max="100" value="0"></progress>
-      <span class="is-code is-progress-label">Model run progress:</span>
+      <progress class="progress is-success" id="file-progress-load" max="100" value="0"></progress>` : ''}
+      <span class="is-code is-progress-label">${tool.model ? 'Model run' : 'Run'} progress:</span>
       <progress class="progress is-success" id="file-progress-run" max="100" value="0"></progress>
       <span class="is-progress-label p-5" id="time-label"></span>
     </div>

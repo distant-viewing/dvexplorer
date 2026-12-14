@@ -21,24 +21,39 @@
 //
 //   setup(context)        called once when the page opens
 //   begin(context)        called at the start of every run (may be async)
+//   loaded(context)       called once the model has loaded
+//   ready(items)          true when these items can be run without the
+//                         model (for example, their results came with them)
 //   annotate(item, model, { slot, progress })   compute the result (default:
-//                         run the model on the item's text or url with the
+//                         run the model on the item's url with the
 //                         tool's `options`). `slot` is what place() returned
 //                         and progress(fraction) reports how far along a
 //                         long computation is, from 0 to 1
 //   download(results)     build the download instead of a CSV; returns
 //                         { name, type, content }
 //
-// `context` is { model, options, output, run, rerun }: the loaded model
-// (null when the tool has none), the empty area under the buttons for the
-// tool's own controls, the output area, a function that starts a run on a
-// list of items, and one that runs the current inputs again.
+// and, for the results of examples that are kept in stored/ so that they can
+// be shown before the model is loaded (see js/app/stored.js):
+//
+//   variant()             the tool's own controls as a string, when the
+//                         result depends on them
+//   setVariant(variant)   set the controls from such a string
+//   variants(key)         the variants to store for an example
+//   pack(result), unpack(stored)   to and from a form that JSON can hold,
+//                         when the result is not that already (may be async)
+//
+// `context` is { model, options, output, run, rerun, askForModel }: the
+// loaded model (null when there is none, or not yet), the empty area under
+// the buttons for the tool's own controls, the output area, a function that
+// starts a run on a list of items, one that runs the current inputs again,
+// and one that tells the visitor that what they asked for needs the model.
 
 import { buildPage, openDialog, closeDialogs } from './layout.js';
 import { fetchText, escapeHtml } from './site.js';
 import { toHtml, introduction } from './markdown.js';
 import { Model } from './model.js';
 import { toCsv, saveFile } from './download.js';
+import { loadStored } from './stored.js';
 import {
   INPUT_TYPES, starterItems, examplesFor, itemsFromPaths, itemsFromFiles,
   itemFromUrl, itemsFromVideo, releaseItems,
@@ -49,34 +64,24 @@ const $ = (id) => document.getElementById(id);
 // Adding ?processor to a page's address keeps its model off the graphics
 // card: for computers on which the graphics card gives trouble, and for
 // testing what visitors without one will see.
-const PROCESSOR_ONLY = new URLSearchParams(location.search).has('processor');
+const PARAMETERS = new URLSearchParams(location.search);
+const PROCESSOR_ONLY = PARAMETERS.has('processor');
+
+// Adding ?live makes a page ignore the stored results, so that everything
+// it shows comes from the model. The tests use it.
+const LIVE = PARAMETERS.has('live');
+
+// What the page is doing, for the scripts in tests/: filled in by startTool.
+export const current = {};
 
 // enabled: can be clicked; active: drawn in green; loading: shows a spinner
 const setButton = function (id, { enabled = false, active = false, loading = false } = {}) {
   const button = $(id);
+  if (!button) return;   // not every tool has a Load Model or an Upload Files button
   button.disabled = !enabled;
   button.classList.toggle('is-success', active);
   button.classList.toggle('is-light', active);
   button.classList.toggle('is-loading', loading);
-};
-
-// The four buttons for each stage of the page's life.
-const setStage = function (stage) {
-  const on = { enabled: true, active: true };
-  const busy = { active: true, loading: true };
-  const settings = {
-    //         load model            example / upload   download
-    start:   [on,                    {},                {}],
-    loading: [{ ...on, loading: true }, {},             {}],
-    ready:   [{},                    on,                {}],
-    running: [{},                    busy,              busy],
-    done:    [{},                    on,                on],
-  }[stage];
-
-  setButton('annotation-load', settings[0]);
-  setButton('annotation-example', settings[1]);
-  setButton('annotation-upload', settings[1]);
-  setButton('annotation-download', settings[2]);
 };
 
 const showMessage = function (text) {
@@ -88,16 +93,43 @@ const showMessage = function (text) {
 
 export async function startTool(tool) {
   buildPage(tool);
-  setStage('start');
 
   const output = $('annotation-output');
   const timeLabel = $('time-label');
   const type = INPUT_TYPES[tool.input];
 
   let model = null;
-  let items = [];     // inputs of the latest run
-  let results = [];   // { item, result } for every input that succeeded
+  let loading = false;   // the model is being loaded
+  let items = [];        // inputs of the latest run
+  let source = null;     // the example they are, as a key of stored/, if any
+  let stored = null;     // the stored results for them, if there are any
+  let results = [];      // { item, result } for every input that succeeded
   let running = false;
+  let waiting = null;    // { items, key }: a run that is waiting for the model
+
+  // The four buttons. Examples and uploads can be chosen at any time; what
+  // needs the model waits for it.
+  const refresh = function () {
+    const open = { enabled: !running, active: true, loading: running };
+    setButton('annotation-example', open);
+    setButton('annotation-upload', open);
+    setButton('annotation-load', {
+      enabled: Boolean(tool.model) && !model, active: !model, loading,
+    });
+    setButton('annotation-download', {
+      enabled: !running && results.length > 0, active: running || results.length > 0, loading: running,
+    });
+  };
+  refresh();
+
+  const hint = $('annotation-hint');
+  const askForModel = function () {
+    hint.hidden = false;
+    hint.textContent = loading
+      ? 'This needs the model, and will run as soon as the model has loaded.'
+      : 'This needs the model. Click \u201cLoad Model\u201d and it will run once the model has loaded.';
+    hint.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  };
 
   let impl;
   try {
@@ -105,7 +137,6 @@ export async function startTool(tool) {
   } catch (error) {
     console.error(error);
     showMessage('This page could not be started. Please reload it to try again.');
-    $('annotation-load').disabled = true;
     return;
   }
 
@@ -114,26 +145,53 @@ export async function startTool(tool) {
   const annotate = (item, extras) =>
     impl.annotate
       ? impl.annotate(item, model, extras)
-      : model.run(item.text ?? item.url, tool.options);
+      : model.run(item.url, tool.options);
 
   const context = {
     get model() { return model; },
     options: $('annotation-options'),
     output,
     run: (newItems) => runFrom(() => newItems),
-    rerun: () => runFrom(() => items),
+    rerun: () => runFrom(() => items, source),
+    askForModel,
   };
 
-  const run = async function (newItems) {
+  // key: the example the items are, as a key of stored/ (null for any
+  // other input); quiet: say nothing if they have to wait for the model
+  const run = async function (newItems, key, quiet) {
     if (newItems.length === 0) {
       showMessage('There was nothing to process in that selection.');
       return;
     }
 
-    if (newItems !== items) releaseItems(items);
+    // Use the stored results when there are some for what the tool's
+    // controls say; for a new example, set the controls to suit them.
+    const again = newItems === items;
+    // (?live does not apply to a tool whose stored results are all it has)
+    const live = LIVE && typeof tool.stored !== 'string';
+    const kept = again ? stored : (live ? null : await loadStored(tool, key, newItems));
+    if (kept && !again && !((impl.variant?.() ?? '') in kept.variants)) {
+      impl.setVariant?.(Object.keys(kept.variants)[0]);
+    }
+    const ready = kept?.variants[impl.variant?.() ?? ''] ?? null;
+
+    if (!ready && tool.model && !model && !impl.ready?.(newItems)) {
+      if (waiting && waiting.items !== items && waiting.items !== newItems) {
+        releaseItems(waiting.items);
+      }
+      waiting = { items: newItems, key };
+      if (!quiet) askForModel();
+      return;
+    }
+
+    if (!again) releaseItems(items);
     items = newItems;
+    source = key;
+    stored = kept;
     results = [];
-    setStage('running');
+    hint.hidden = true;
+    running = true;
+    refresh();
     output.replaceChildren();
     timeLabel.textContent = '';
     $('file-progress-run').value = 0;
@@ -155,10 +213,12 @@ export async function startTool(tool) {
 
     for (const [index, item] of items.entries()) {
       try {
-        const result = await annotate(item, {
-          slot: slots[index],
-          progress: (fraction) => report(index + fraction),
-        });
+        const result = ready
+          ? await (impl.unpack?.(ready[index]) ?? ready[index])
+          : await annotate(item, {
+              slot: slots[index],
+              progress: (fraction) => report(index + fraction),
+            });
         if (impl.show) await impl.show(slots[index], result, item);
         results.push({ item, result });
       } catch (error) {
@@ -185,55 +245,86 @@ export async function startTool(tool) {
       }
     }
 
-    timeLabel.innerHTML = `Finished in <strong>${seconds().toFixed(1)}</strong> seconds.`;
-    setStage(results.length > 0 ? 'done' : 'ready');
+    timeLabel.innerHTML = ready
+      ? 'Showing results that were saved earlier.'
+      : `Finished in <strong>${seconds().toFixed(1)}</strong> seconds.`;
   };
 
-  // start a run from something that may fail or take time to prepare
-  const runFrom = async function (prepare) {
-    if (running) return;
-    running = true;
+  // Start a run from something that may fail or take time to prepare.
+  // Returns once the run is over (or was not started).
+  let busy = null;   // the run under way, if any
+  const runFrom = function (prepare, key = null, quiet = false) {
+    if (busy) return busy;
     closeDialogs();
-    try {
-      await run(await prepare());
-    } catch (error) {
-      console.error(error);
-      showMessage(error.message);
-      setStage('ready');
-    } finally {
-      running = false;
-    }
+    busy = (async () => {
+      try {
+        await run(await prepare(), key, quiet);
+      } catch (error) {
+        console.error(error);
+        showMessage(error.message);
+      } finally {
+        running = false;
+        busy = null;
+        refresh();
+      }
+    })();
+    return busy;
   };
+
+  const runStarter = (quiet) => runFrom(() => starterItems(tool), 'starter', quiet);
+
+  Object.assign(current, {
+    tool, impl, context,
+    items: () => items,
+    results: () => results,
+    busy: () => busy !== null || loading,
+  });
 
   // ---- load model -------------------------------------------------------
 
-  $('annotation-load').addEventListener('click', async () => {
-    if ($('annotation-load').classList.contains('is-loading')) return;
-    setStage('loading');
+  $('annotation-load')?.addEventListener('click', async () => {
+    if (loading || model) return;
+    loading = true;
+    refresh();
+    if (!hint.hidden) askForModel();
     try {
-      if (tool.model) {
-        model = new Model((progress) => {
-          if (progress.status === 'progress' && progress.file?.endsWith('onnx')) {
-            $('file-progress-load').value = progress.progress;
-          }
-        });
-        await model.load({
-          task: tool.task, model: tool.model, segmenter: tool.segmenter,
-          dtype: tool.dtype, gpu: PROCESSOR_ONLY ? false : tool.gpu, engine: tool.engine,
-        });
-        $('model-device').textContent = model.device === 'webgpu'
-          ? ' loaded, using graphics card (WebGPU)'
-          : ' loaded, using processor (WebAssembly)';
-      }
+      const fresh = new Model((progress) => {
+        if (progress.status === 'progress' && progress.file?.endsWith('onnx')) {
+          $('file-progress-load').value = progress.progress;
+        }
+      });
+      await fresh.load({
+        task: tool.task, model: tool.model, segmenter: tool.segmenter,
+        dtype: tool.dtype, gpu: PROCESSOR_ONLY ? false : tool.gpu, engine: tool.engine,
+      });
+      $('model-device').textContent = fresh.device === 'webgpu'
+        ? ' loaded, using graphics card (WebGPU)'
+        : ' loaded, using processor (WebAssembly)';
+      model = fresh;
     } catch (error) {
       console.error(error);
-      showMessage(`The model could not be loaded (${error.message}).`);
-      setStage('start');
+      hint.hidden = false;
+      hint.textContent = `The model could not be loaded (${error.message}).`;
+      loading = false;
+      refresh();
       return;
     }
     $('file-progress-load').value = 100;
-    setStage('ready');
-    if (tool.starter) runFrom(() => starterItems(tool));
+    loading = false;
+    hint.hidden = true;
+    refresh();
+    impl.loaded?.(context);
+
+    // run what was waiting for the model; failing that, if the page shows
+    // nothing yet, its starting example
+    await busy;
+    if (waiting) {
+      const { items: held, key } = waiting;
+      waiting = null;
+      runFrom(() => held, key);
+    } else if (results.length === 0 && tool.starter) {
+      runStarter();
+    }
   });
 
   // ---- examples ---------------------------------------------------------
@@ -262,8 +353,12 @@ export async function startTool(tool) {
           </div>
         </div>`;
       for (const button of article.querySelectorAll('.btn-use-it')) {
+        button.dataset.key = `${example.key}-${button.dataset.set}`;
         button.addEventListener('click', () => {
-          runFrom(() => itemsFromPaths(example[button.dataset.set], tool));
+          runFrom(
+            () => itemsFromPaths(example[button.dataset.set], tool),
+            `${example.key}-${button.dataset.set}`,
+          );
         });
       }
       $('example-body').append(article);
@@ -285,7 +380,7 @@ export async function startTool(tool) {
   $('video-container').hidden = !type.video;
   $('file-video-input').accept = 'video/*';
 
-  $('annotation-upload').addEventListener('click', () => openDialog('modal-upload'));
+  $('annotation-upload')?.addEventListener('click', () => openDialog('modal-upload'));
 
   // read the chosen files, then clear the input so the same files can be
   // chosen again later
@@ -306,7 +401,8 @@ export async function startTool(tool) {
     if (!file) return;
     runFrom(() => {
       if (!(interval > 0)) throw new Error('The interval between frames must be above zero.');
-      setStage('running');
+      running = true;
+      refresh();
       return itemsFromVideo(file, interval);
     });
   });
@@ -319,6 +415,9 @@ export async function startTool(tool) {
   // ---- description and download -------------------------------------------
 
   impl.setup?.(context);
+
+  // the page opens with its starting example
+  if (tool.starter) runStarter(true);
 
   $('modal-info-open').addEventListener('click', () => openDialog('modal-info'));
 

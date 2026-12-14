@@ -1,7 +1,7 @@
 # Distant Viewing Explorer
 
-The Distant Viewing Explorer shows what computer vision, audio and text
-models do with visual and audiovisual collections. Every model runs in the
+The Distant Viewing Explorer shows what computer vision, multimodal and
+audio models do with visual and audiovisual collections. Every model runs in the
 visitor's browser: nothing is uploaded, and there is no server beyond one
 that hands out the files in this repository.
 
@@ -30,8 +30,10 @@ the page is reloaded.
 | `js/app/worker.js` | Runs the model away from the page, so the page stays responsive |
 | `js/extern/` | The two libraries the site uses, kept as files (see its README) |
 | `pages/<id>/` | The words on each page, as Markdown (see `pages/README.md`) |
+| `notebooks/` | Python notebooks, one for a page, opened in Google Colab by the page's Python tag (`notebook` in `js/tools.js`) |
 | `info/examples.json` | The example collections offered by the Load Example button |
-| `img/`, `video/`, `text/`, `data/` | The examples themselves, and the colour lists of the Color page |
+| `stored/<id>/` | Results for the examples, worked out ahead of time so that a page can show them before its model is loaded |
+| `img/`, `video/`, `data/` | The examples themselves, and the colour lists of the Color page |
 | `css/site.css` | The site's own styles, on top of Bulma (`css/bulma.css`) |
 | `tests/` | The page tests |
 
@@ -61,8 +63,8 @@ card), and compare the results with each other and with what the model
 should give. If they disagree, set `gpu: 'fp32'`, or `dtype: 'fp16'`, as
 several entries already do, and say why in a comment.
 
-Then update the references in the page's `text.md` and its test baseline
-(below).
+Then update the references in the page's `text.md`, its test baseline and
+its stored results (both below).
 
 ## Adding a tool
 
@@ -77,9 +79,10 @@ Then update the references in the page's `text.md` and its test baseline
 
 ## Testing
 
-`tests/snapshot.js` loads a page's model, runs its starting example (or an
-example from the list), presses Download Output and writes a summary of what
-came out to `tests/baseline/<id>.json`. `git diff tests/baseline` then shows
+`tests/snapshot.js` opens a page with `?live` (so that it shows what the
+model gives, not the stored results), loads its model, runs its starting
+example (or an example from the list), presses Download Output and writes a
+summary of what came out to `tests/baseline/<id>.json`. `git diff tests/baseline` then shows
 what a change did to the results. Times differ from run to run; anything
 else that changes should be a change that was meant.
 
@@ -95,6 +98,40 @@ await run(undefined, { processor: true });    // without the graphics card
 
 A run on the processor gives slightly different numbers, so look at its
 results and then put the baselines back with `git checkout tests/baseline`.
+
+Pitch + Voice measures sound with no model, in `js/app/phonetics.js`, which
+follows Praat. `tests/phonetics.py` compares what it gives with Praat's own
+numbers, as the `praat` annotator of `dvt` makes them, on the example videos;
+run it after changing that file, with a Python that has `dvt[voice]`, and
+ffmpeg and node (or, on a Mac, the `jsc` that comes with the system).
+
+## Stored results
+
+A page shows its examples, and lets their output be downloaded, before the
+model is loaded. It does so from files in `stored/<id>/`, one for each
+example, which hold what the model gave when they were made.
+`js/app/stored.js` describes the files. Depth Estimation, Image
+Segmentation, Find Anything and Image Caption offer only the short image
+sets (`longSets: false` in `js/tools.js`): a large set adds little there,
+and its results would be very large or take hours to make.
+
+Shot Boundary is different: the page works nothing out and takes no
+uploads. Its stored files hold the shots that the `dvt` Python module finds
+in the example videos, and are written by `python3 tests/shots.py` (which
+needs `pip install dvt`). Run it again if the example videos change.
+
+**After changing a model, make them again**, or the examples will go on
+showing the old model's results. With the site served by `tests/serve.py`,
+from the browser console:
+
+```
+const { store } = await import('/dvexplorer/tests/store.js');
+await store();                 // every page; takes a while
+await store(['classify']);     // some of them
+await store(undefined, { missing: true });   // only examples with no file yet
+```
+
+Adding `?live` to a page's address makes it ignore the stored results.
 
 ## Updating the libraries
 

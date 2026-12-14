@@ -79,6 +79,13 @@ export default {
     if (chunks.length === 0) slot.result.textContent = 'No speech was found.';
   },
 
+  // the examples are stored in the language that is spoken in them
+  variant: () => language.value,
+  setVariant(code) {
+    language.value = code;
+  },
+  variants: (key) => [key.startsWith('macron') ? 'fr' : 'en'],
+
   columns: ['path', 'text', 'start', 'end'],
   rows: (item, { chunks }) =>
     chunks.map(({ text, timestamp: [start, end] }) => [item.name, text.trim(), start, end]),

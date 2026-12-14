@@ -1,5 +1,7 @@
 import { gallery, ranked, enlarge } from '../app/views.js';
-import { similarity, embedImage, embeddingsFile, twoViews } from './embed.js';
+import {
+  similarity, embedImage, embeddingsFile, twoViews, allStored, packEmbedding, unpackEmbedding,
+} from './embed.js';
 
 // SigLIP turns the likeness of an image and a text into the probability
 // that the text describes the image with these two constants, which are
@@ -11,6 +13,17 @@ const probability = (image, text) =>
   1 / (1 + Math.exp(-(LOGIT_SCALE * similarity(image, text) + LOGIT_BIAS)));
 
 let searches = {};   // every search of this run: text -> its embedding
+let box = null;      // the search box of this run
+
+// A search needs the model, to turn the words into an embedding; until it
+// has loaded the box is greyed out and says so.
+const openBox = function (model) {
+  if (!box) return;
+  box.disabled = !model;
+  box.placeholder = model
+    ? 'search terms'
+    : 'Searching needs the model: click \u201cLoad Model\u201d to download it';
+};
 
 export default {
   begin() {
@@ -18,16 +31,21 @@ export default {
   },
 
   annotate: embedImage,
+  ready: allStored,
+  pack: packEmbedding,
+  unpack: unpackEmbedding,
+  loaded: ({ model }) => openBox(model),
 
   // A search box and two views of the images. A search puts the images of
   // the first view in order of how well the text describes them, and on
   // the map of the second it fades the images that the text does not suit.
-  finish(output, results, { model }) {
+  finish(output, results, context) {
     output.insertAdjacentHTML('beforeend', `
       <div class="control mx-6">
-        <input class="input is-success" type="text" placeholder="search terms" />
+        <input class="input is-success" type="text" />
       </div>`);
-    const box = output.querySelector('input');
+    box = output.querySelector('input');
+    openBox(context.model);
 
     let scores = null;   // for each image, from the latest search
     let square = null;   // the map, once it has been drawn
@@ -63,7 +81,7 @@ export default {
       box.disabled = true;
       box.parentElement.classList.add('is-loading');
       try {
-        searches[text] ??= await model.run(text, { kind: 'text' });
+        searches[text] ??= await context.model.run(text, { kind: 'text' });
         scores = results.map(({ result }) => probability(result, searches[text]));
         gallery(views.list, ranked(results, scores), { grid, bars: true });
         shade();

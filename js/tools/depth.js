@@ -1,5 +1,6 @@
 import { imageCard } from '../app/views.js';
 import { toZip, archiveName, greyPng } from '../app/download.js';
+import { packBlob, unpackBlob } from '../app/stored.js';
 
 export default {
   place: imageCard,
@@ -16,6 +17,9 @@ export default {
     overlay.addEventListener('load', () => URL.revokeObjectURL(overlay.src), { once: true });
     card.frame.append(overlay);
   },
+
+  pack: packBlob,
+  unpack: unpackBlob,
 
   async download(results) {
     const taken = new Set();

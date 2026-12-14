@@ -1,5 +1,6 @@
 import { imageCard, colour, maskCanvas, scoreBars } from '../app/views.js';
 import { masksArchive } from '../app/download.js';
+import { packMask, unpackMask } from '../app/stored.js';
 
 const COLUMNS = ['path', 'label', 'proportion'];
 
@@ -61,6 +62,9 @@ export default {
       line.addEventListener('mouseleave', () => pick(-1));
     });
   },
+
+  pack: (segments) => segments.map((segment) => ({ ...segment, mask: packMask(segment.mask) })),
+  unpack: (segments) => segments.map((segment) => ({ ...segment, mask: unpackMask(segment.mask) })),
 
   download: (results) => masksArchive(
     COLUMNS,

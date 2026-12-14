@@ -1,6 +1,6 @@
 <div class="welcome-logo">
   <a href="https://distantviewing.org" target="_blank" rel="noopener noreferrer">
-    <img src="./icon/icon_gi.png" alt="Distant Viewing Lab" /></a>
+    <img src="./icon/dvexplorer_logo.png" alt="Distant Viewing Explorer" /></a>
 </div>
 
 Welcome! The Distant Viewing Explorer is a free, open-source, web-based

@@ -4,8 +4,8 @@
 //
 //   id       page name: the folder under pages/ and the file in js/tools/
 //   title    shown in the menu and as the page heading
-//   input    what the tool takes: 'image', 'image-corpus', 'video',
-//            'audiovideo' or 'text' (text pages have kind: 'text' instead)
+//   input    what the tool takes: 'image', 'image-corpus', 'video' or
+//            'audiovideo' (pages of prose have kind: 'text' instead)
 //   task     transformers.js pipeline task (omit when no model is used)
 //   model    Hugging Face model id       (omit when no model is used)
 //   dtype    form of the model used on the processor (WebAssembly): 'q8',
@@ -24,10 +24,21 @@
 //            set such as 'met/long'
 //   precomputed  true when the tool can reuse results stored in a .json
 //            file that comes with an example or is uploaded with the images
+//   stored   false when no results for the examples are kept in stored/
+//            (js/app/stored.js), or the script that makes them when it is
+//            not tests/store.js
+//   upload   false when the page takes no files, only its examples
+//   note     a line shown under the buttons
+//   longSets false to leave the long example sets out of the example list:
+//            for tools that show a result on every image, where a large
+//            set adds little and its stored results would be very large
 //   examples restricts the example list to these keys of info/examples.json
-//   python   page of the Python tutorial linked from the 'Python' tag
+//   notebook file in notebooks/ that shows how to do the same in Python;
+//            the 'Python' tag opens it in Google Colab
 
-const PYTHON = 'https://distantviewing.org/dvscripts/';
+// Colab opens a notebook straight from GitHub when given its place there.
+const COLAB =
+  'https://colab.research.google.com/github/distant-viewing/dvexplorer/blob/main/notebooks/';
 
 // SigLIP 2, used by the Embedding and Zero-Shot pages. Its image half gives
 // wrong numbers at half precision on a graphics card and in its smallest
@@ -61,14 +72,14 @@ export const SECTIONS = [
         title: 'Brightness + Hue',
         input: 'image-corpus',
         starter: 'met/long',
-        python: 'tutorial-digital-images.html',
+        notebook: 'dvexplorer-image-metrics.ipynb',
       },
       {
         id: 'color',
         title: 'Color',
         input: 'image-corpus',
         starter: 'met/long',
-        python: 'tutorial-digital-images.html',
+        notebook: 'dvexplorer-image-color.ipynb',
       },
       {
         id: 'classify',
@@ -81,7 +92,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherdCropped',
-        python: 'classification.html',
+        notebook: 'dvexplorer-image-classify.ipynb',
       },
       {
         id: 'object',
@@ -96,7 +107,7 @@ export const SECTIONS = [
         // which of them are shown
         options: { threshold: 0.05 },
         starter: 'shepherd',
-        python: 'object.html',
+        notebook: 'dvexplorer-image-object.ipynb',
       },
       {
         id: 'heads',
@@ -108,6 +119,7 @@ export const SECTIONS = [
         dtype: 'fp16',
         options: { threshold: 0.05 },
         starter: 'shepherd',
+        notebook: 'dvexplorer-image-heads.ipynb',
       },
       {
         id: 'depth',
@@ -116,7 +128,8 @@ export const SECTIONS = [
         task: 'depth-estimation',
         model: 'onnx-community/depth-anything-v2-small-ONNX',
         starter: 'shepherd',
-        python: 'depth.html',
+        longSets: false,
+        notebook: 'dvexplorer-image-depth.ipynb',
       },
       {
         id: 'segment',
@@ -124,12 +137,13 @@ export const SECTIONS = [
         input: 'image',
         task: 'image-segmentation',
         model: 'Xenova/segformer-b2-finetuned-ade-512-512',
+        longSets: false,
         // its smallest form loses much of the detail, and at half precision
         // on a graphics card some segments shift
         dtype: 'fp16',
         gpu: 'fp32',
         starter: 'shepherd',
-        python: 'segment.html',
+        notebook: 'dvexplorer-image-segment.ipynb',
       },
       {
         id: 'embed',
@@ -139,88 +153,7 @@ export const SECTIONS = [
         task: 'image-embedding',
         starter: 'met/long',
         precomputed: true,
-        python: 'embed.html',
-      },
-    ],
-  },
-  {
-    title: 'Video + Audio',
-    icon: 'fa-video',
-    pages: [
-      {
-        id: 'shotboundary',
-        title: 'Shot Boundary',
-        input: 'video',
-        python: 'shot.html',
-      },
-      {
-        id: 'transcription',
-        title: 'Transcription',
-        input: 'audiovideo',
-        task: 'automatic-speech-recognition',
-        model: 'onnx-community/whisper-small_timestamped',
-        python: 'transcription.html',
-      },
-      {
-        id: 'diarization',
-        title: 'Diarization',
-        input: 'audiovideo',
-        engine: 'diarization',
-        model: 'onnx-community/pyannote-segmentation-3.0',
-        python: 'diarization.html',
-      },
-    ],
-  },
-  {
-    title: 'Text',
-    icon: 'fa-book',
-    pages: [
-      {
-        id: 'sentiment',
-        title: 'Sentiment Analysis',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/distilbert-base-uncased-finetuned-sst-2-english',
-        starter: 'movieQuote',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'sentiment.html',
-      },
-      {
-        id: 'stars',
-        title: 'Review Prediction',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/bert-base-multilingual-uncased-sentiment',
-        options: { top_k: 5 },
-        starter: 'movieReview',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'review.html',
-      },
-      {
-        id: 'toxic',
-        title: 'Comment Labels',
-        input: 'text',
-        task: 'sentiment-analysis',
-        model: 'Xenova/toxic-bert',
-        options: { top_k: 5 },
-        starter: 'movieQuote',
-        examples: ['afi', 'sotu-text', 'amazon', 'macron-text'],
-        python: 'comment.html',
-      },
-      {
-        id: 'mask',
-        title: 'Text Mask',
-        input: 'text',
-        task: 'fill-mask',
-        model: 'answerdotai/ModernBERT-base',
-        // At half precision on a graphics card its answers are nonsense,
-        // and at full precision it is a 600 MB download. On the processor
-        // it takes under a tenth of a second for a sentence.
-        dtype: 'fp16',
-        gpu: false,
-        starter: 'movieQuoteMasked',
-        examples: ['afimask'],
-        python: 'mask.html',
+        notebook: 'dvexplorer-image-embed.ipynb',
       },
     ],
   },
@@ -236,7 +169,7 @@ export const SECTIONS = [
         task: 'image-text-embedding',
         starter: 'met/long',
         precomputed: true,
-        python: 'zeroshot.html',
+        notebook: 'dvexplorer-multimodal-zeroshot.ipynb',
       },
       {
         id: 'find',
@@ -245,7 +178,9 @@ export const SECTIONS = [
         engine: 'grounded',
         model: 'onnx-community/grounding-dino-tiny-ONNX',
         segmenter: 'onnx-community/sam2.1-hiera-tiny-ONNX',
+        longSets: false,
         starter: 'shepherd',
+        notebook: 'dvexplorer-multimodal-find.ipynb',
       },
       {
         id: 'caption',
@@ -253,6 +188,7 @@ export const SECTIONS = [
         input: 'image',
         engine: 'florence',
         model: 'onnx-community/Florence-2-base-ft',
+        longSets: false,
         // the half-precision form of the part that writes does not load
         gpu: {
           vision_encoder: 'fp16',
@@ -261,14 +197,55 @@ export const SECTIONS = [
           decoder_model_merged: 'fp32',
         },
         starter: 'shepherd',
-        python: 'caption.html',
+        notebook: 'dvexplorer-multimodal-caption.ipynb',
+      },
+    ],
+  },
+  {
+    title: 'Video + Audio',
+    icon: 'fa-video',
+    pages: [
+      {
+        id: 'shotboundary',
+        title: 'Shot Boundary',
+        input: 'video',
+        // The page shows shots that were found ahead of time with the
+        // Python module dvt (tests/shots.py); it works nothing out itself.
+        stored: 'tests/shots.py',
+        upload: false,
+        examples: ['blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
+        note: 'This page shows shots found ahead of time in the example ' +
+          'videos. It cannot look for shots in your own files: for that, ' +
+          'we recommend the Python code linked above.',
+        notebook: 'dvexplorer-video-shots.ipynb',
+      },
+      {
+        id: 'transcription',
+        title: 'Transcription',
+        input: 'audiovideo',
+        task: 'automatic-speech-recognition',
+        model: 'onnx-community/whisper-small_timestamped',
+        examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
+        notebook: 'dvexplorer-video-transcription.ipynb',
+      },
+      {
+        id: 'phonetics',
+        title: 'Pitch + Voice',
+        input: 'audiovideo',
+        // measured on the page itself, with no model (js/app/phonetics.js),
+        // in a second or two; nothing is stored
+        stored: false,
+        starter: 'blackjournal/short',
+        examples: ['mctv', 'blackjournal', 'women', 'taskmaster', 'sotu', 'macron'],
+        notebook: 'dvexplorer-video-phonetics.ipynb',
       },
     ],
   },
 ];
 
 // Fill in the derived fields: the section number ('2.3'), the full title
-// ('2.3 Image Classification') and the complete Python link.
+// ('2.3 Image Classification') and the Python link (the page's notebook,
+// opened in Colab).
 SECTIONS.forEach((section, sectionIndex) => {
   let count = 0;
   for (const page of section.pages) {
@@ -280,7 +257,7 @@ SECTIONS.forEach((section, sectionIndex) => {
     page.kind ??= 'tool';
     page.dtype ??= 'q8';
     page.gpu ??= 'fp16';
-    if (page.python) page.python = PYTHON + page.python;
+    if (page.notebook) page.python = COLAB + page.notebook;
   }
 });
 

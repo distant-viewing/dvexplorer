@@ -1,0 +1,35 @@
+{
+  "page": "phonetics",
+  "status": "done",
+  "errors": [],
+  "downloadNames": [
+    "data.csv"
+  ],
+  "loadSeconds": 0,
+  "autoRun": true,
+  "totalSeconds": 1.5,
+  "timeLabel": "Finished in 2.0 seconds.",
+  "output": {
+    "textLength": 473,
+    "textHead": "Pitch, the whole recording\nPitch, 6 seconds around the playhead\nThe vowel space: F1 and F2 of every moment with voice\nSummary\nLength\t1:13.0\nTime with voice\t56.5%\nTypical pitch (median)\t157 Hz\nPitch range (10th to 90th percentile)\t102 to 208 Hz, 12.2 semitones\nLoudness while speaking (median)\t72.0 dB\nHarmonicity (median)\t16.5 dB\nJitter (median)\t1.93%\nShimmer (median)\t8.83%\nFormants F1, F2, F3 (medians)\t422, 1488, 2556 Hz\nCentre of gravity of the spectrum (median)\t368 Hz",
+    "elements": {
+      "img": 0,
+      "canvas": 3,
+      "svg": 0,
+      "video": 1,
+      "audio": 0,
+      "input": 0,
+      "select": 0,
+      "table": 1
+    },
+    "options": "Measure to show:\nPitch\nLoudness\nHarmonicity\nFormants\nCentre of gravity\nSpectral tilt\nJitter\nShimmer"
+  },
+  "downloads": [
+    {
+      "type": "text/csv;charset=utf-8",
+      "size": 1769063,
+      "lines": 7301,
+      "head": "path,time,f0_hz,intensity_db,hnr_db,f1_hz,f2_hz,f3_hz,f4_hz,b1_hz,b2_hz,b3_hz,b4_hz,cog_hz,spectral_sd_hz,spectral_skewness,spectral_kurtosis,spectral_tilt_db_per_khz,jitter_local,shimmer_local\n\"video/blackjournal.mp4\",\"0\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"video/blackjournal.mp4\",\"0.01\",\"\",\"\",\"10.964252\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\",\"\"\n\"video/blackjournal.mp4\",\"0.02\",\"170.755432\",\"\",\"13.691172\",\"553.856018\",\"1971.233887\",\"2605.376709\",\"3854.168457\",\"70.602669\",\"530.937927\",\"356.291748\",\"338.587311\",\"473.575287\",\"373.076294\",\"4.457342\",\"31.524466\",\"-5.27571\",\"0"
+    }
+  ]
+}

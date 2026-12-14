@@ -48,6 +48,13 @@ export default {
     card.result.append(label, written);
   },
 
+  // every kind of writing is stored for the examples
+  variant: () => kind.value,
+  setVariant(task) {
+    kind.value = task;
+  },
+  variants: () => Object.keys(KINDS),
+
   columns: ['path', 'kind', 'caption'],
   rows: (item, { kind: name, text }) => [[item.name, name, text]],
 };

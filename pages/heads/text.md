@@ -7,7 +7,11 @@ Try to test it with various inputs and see how well (or not) it does!
 
 ### In Python
 
-The same model can be run with the
+The Python tag above opens a notebook in Google Colab that runs this model
+on the example collections, or on your own images, with the Distant Viewing
+Toolkit. Nothing needs to be installed.
+
+On your own computer, the same model can also be run directly with the
 [Ultralytics](https://docs.ultralytics.com/) library, installed with
 `pip install ultralytics`. This prints a line for every head found in
 `photo.jpg`:
